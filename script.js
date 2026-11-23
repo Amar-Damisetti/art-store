@@ -253,28 +253,16 @@ function getNumericPrice(priceStr) {
   return parseInt((priceStr || '0').replace(/[^0-9]/g, '')) || 0;
 }
 
+function isProductKakinadaLocalOnly(prod) {
+  if (!prod) return false;
+  if (typeof prod.kakinadaOnly === 'boolean') return prod.kakinadaOnly;
+  return (prod.mainCategory || '').toLowerCase() === 'bakery';
+}
+
 function getBalancedCategoryMix(productList) {
-  const buckets = {};
-  productList.forEach(p => {
-    const key = (p.subCategory || p.mainCategory || 'other').toLowerCase();
-    if (!buckets[key]) buckets[key] = [];
-    buckets[key].push(p);
-  });
-
-  const keys = Object.keys(buckets);
-  const mixed = [];
-  let added = true;
-
-  while (added) {
-    added = false;
-    keys.forEach(key => {
-      if (buckets[key].length > 0) {
-        mixed.push(buckets[key].shift());
-        added = true;
-      }
-    });
-  }
-  return mixed;
+  const artworks = productList.filter(p => !isProductKakinadaLocalOnly(p));
+  const localTreats = productList.filter(p => isProductKakinadaLocalOnly(p));
+  return [...artworks, ...localTreats];
 }
 
 function renderPaginationControls(totalItems) {
@@ -385,6 +373,10 @@ function renderProductGrid() {
     const mainImg = (prod.images && prod.images.length > 0) ? prod.images[0] : 'images/logo1.png';
 
     const isSoldOut = prod.inStock === false;
+    const isLocalOnly = isProductKakinadaLocalOnly(prod);
+    const localPillHtml = isLocalOnly
+      ? `<div style="margin: 4px 0 6px 0;"><span style="display:inline-block; background:#fffbeb; color:#b45309; border:1px solid #fde68a; font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:6px;">📍 Kakinada Local Only</span></div>`
+      : '';
 
     card.innerHTML = `
       <div class="img-wrapper" style="${isSoldOut ? 'opacity: 0.78;' : ''}">
@@ -398,6 +390,7 @@ function renderProductGrid() {
           <span class="cat-label">${prod.mainCategoryName || prod.mainCategory}</span>
           <span class="subcat-label">• ${prod.subCategoryName || prod.subCategory}</span>
         </div>
+        ${localPillHtml}
         <h3>${prod.title}</h3>
         
         <div style="display: flex; align-items: center; justify-content: space-between; margin: 6px 0 8px 0; font-size: 0.75rem;">
@@ -491,6 +484,10 @@ function openQuickView(prod) {
   if (detailTitle) detailTitle.textContent = prod.title;
   if (detailBadge) detailBadge.textContent = prod.discountBadge;
   if (detailDesc) detailDesc.textContent = prod.description;
+  const kakinadaBadge = document.getElementById('detailKakinadaOnlyBadge');
+  if (kakinadaBadge) {
+    kakinadaBadge.style.display = isProductKakinadaLocalOnly(prod) ? 'block' : 'none';
+  }
   if (customPersonalNote) customPersonalNote.value = '';
   updateCareGuideForProduct(prod);
 
@@ -764,6 +761,7 @@ function recalculateCheckoutTotals() {
   if (!currentActiveProduct) return;
 
   const itemPriceNum = getEffectiveUnitPrice(currentActiveProduct) * selectedModalQty;
+  enforceKakinadaLocalDeliveryGuard();
   let deliveryFeeNum = parseInt(deliveryZoneSelect ? deliveryZoneSelect.value : '70') || 0;
   const selectedOption = deliveryZoneSelect ? deliveryZoneSelect.options[deliveryZoneSelect.selectedIndex] : null;
   const zoneName = selectedOption ? (selectedOption.getAttribute('data-name') || 'Courier') : 'Courier';
@@ -950,6 +948,48 @@ function prefillSavedCustomerAddress() {
     }
   } catch (err) {}
 }
+function orderContainsKakinadaOnlyItem() {
+  if (isCartCheckoutMode) {
+    return vyoraCart.some(cartItem => {
+      const fullProd = getProducts().find(p => p.id === cartItem.id);
+      return fullProd ? isProductKakinadaLocalOnly(fullProd) : (cartItem.category || '').toLowerCase().includes('bakery');
+    });
+  }
+  return isProductKakinadaLocalOnly(currentActiveProduct);
+}
+
+function enforceKakinadaLocalDeliveryGuard() {
+  const warningEl = document.getElementById('kakinadaOnlyCheckoutWarning');
+  if (!deliveryZoneSelect) return true;
+
+  const hasLocalOnly = orderContainsKakinadaOnlyItem();
+  const pin = (custPincode ? custPincode.value : '').replace(/[^0-9]/g, '');
+  const isKakinadaPin = KAKINADA_LOCAL_PINCODES.includes(pin);
+  const selectedZoneVal = deliveryZoneSelect.value;
+
+  // Disable state/national courier options when a Kakinada-only item is in the order
+  Array.from(deliveryZoneSelect.options).forEach(opt => {
+    if (opt.value === '70' || opt.value === '130') {
+      opt.disabled = hasLocalOnly;
+    }
+  });
+
+  if (!hasLocalOnly) {
+    if (warningEl) warningEl.style.display = 'none';
+    return true;
+  }
+
+  // If outstation zone was selected, switch to Local Kakinada (+₹40)
+  if (selectedZoneVal === '70' || selectedZoneVal === '130') {
+    deliveryZoneSelect.value = '40';
+  }
+
+  const isValidLocalCheckout = (deliveryZoneSelect.value === '0') || (pin.length === 6 && isKakinadaPin);
+  if (warningEl) {
+    warningEl.style.display = (pin.length === 6 && !isKakinadaPin && deliveryZoneSelect.value !== '0') ? 'block' : 'none';
+  }
+  return isValidLocalCheckout;
+}
 function validateShippingForm() {
   const name = document.getElementById('custName').value.trim();
   const phone = document.getElementById('custPhone').value.trim();
@@ -965,6 +1005,10 @@ function validateShippingForm() {
     alert("Please enter a valid 10-digit mobile phone number.");
     return false;
   }
+  if (!enforceKakinadaLocalDeliveryGuard()) {
+  alert("📍 Fresh chocolates, cookies & local gift hampers are available only for Kakinada pincodes (533001–533033) or Self Pickup.\n\nPlease enter a Kakinada pincode or select Local Self Pickup.");
+  return false;
+}
   return true;
 }
 

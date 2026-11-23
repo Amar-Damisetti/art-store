@@ -605,6 +605,12 @@
             <span><strong>In Stock / Available for Order</strong> (Uncheck to mark as "Sold Out / Restocking Soon")</span>
           </label>
         </div>
+        <div style="background: #fffbeb; border: 1px solid #fde68a; padding: 12px 14px; border-radius: 10px; margin-top: 10px;">
+          <label style="margin: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; color: #b45309;">
+            <input type="checkbox" id="newKakinadaOnly" style="width: auto; accent-color: #d97706;">
+            <span><strong>📍 Kakinada Local Delivery / Pickup Only</strong> (Auto-checked for fresh chocolates/cookies; blocks outstation courier at checkout)</span>
+          </label>
+        </div>
         <div style="background: #fdf2f4; padding: 14px; border-radius: 10px; margin-top: 14px;">
           <label style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px;">
             <input type="checkbox" id="newCustomizable" style="width: auto;">
@@ -1433,6 +1439,7 @@
       document.getElementById('newDesc').value = item.description || '';
       document.getElementById('newHighlights').value = item.highlights ? item.highlights.join(', ') : '';
       document.getElementById('newInStock').checked = item.inStock !== false;
+      document.getElementById('newKakinadaOnly').checked = item.kakinadaOnly === true || item.mainCategory === 'bakery';
       document.getElementById('newCustomizable').checked = !!item.customizable;
       document.getElementById('newCustomOptions').value = item.customOptions ? item.customOptions.join(', ') : '';
       document.getElementById('newPackSizes').value = Array.isArray(item.packSizes)
@@ -1468,6 +1475,7 @@
       const desc = document.getElementById('newDesc').value.trim();
       const rawHighlights = document.getElementById('newHighlights').value.trim();
       const isInStock = document.getElementById('newInStock').checked;
+      const isKakinadaOnly = document.getElementById('newKakinadaOnly').checked;
       const isCustom = document.getElementById('newCustomizable').checked;
       const rawCustomOptions = document.getElementById('newCustomOptions').value.trim();
 
@@ -1503,6 +1511,7 @@
         description: desc,
         highlights: highlights,
         inStock: isInStock,
+        kakinadaOnly: isKakinadaOnly,
         customizable: isCustom,
         customOptions: customOptions,
         customizable: isCustom,
