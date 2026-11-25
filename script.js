@@ -1729,11 +1729,15 @@ const defaultStarterReviews = [
 
 function getStoredReviews() {
   const stored = localStorage.getItem('vyora_customer_reviews');
-  if (!stored) {
+  if (stored === null) {
     localStorage.setItem('vyora_customer_reviews', JSON.stringify(defaultStarterReviews));
     return defaultStarterReviews;
   }
-  return JSON.parse(stored);
+  try {
+    return JSON.parse(stored);
+  } catch (e) {
+    return [];
+  }
 }
 
 function renderReviews() {
@@ -2424,7 +2428,7 @@ updateFloatingCartBadge();
 async function syncStorefrontFromCloud() {
   if (!GOOGLE_SHEET_WEBHOOK_URL) return;
   try {
-    const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL);
+    const res = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?t=${Date.now()}`);
     const data = await res.json();
 
     if (data && data.result === 'success') {
@@ -2433,11 +2437,11 @@ async function syncStorefrontFromCloud() {
         localStorage.setItem('vyora_sync_stamp', CATALOG_SYNC_KEY);
         renderProductGrid();
       }
-      if (Array.isArray(data.reviews) && data.reviews.length > 0) {
+      if (Array.isArray(data.reviews)) {
         localStorage.setItem('vyora_customer_reviews', JSON.stringify(data.reviews));
         renderReviews();
-      }  
-        if (data.promo && typeof data.promo === 'object') {
+      }
+      if (data.promo && typeof data.promo === 'object') {
         localStorage.setItem('vyora_promo_settings', JSON.stringify(data.promo));
         syncStorePromoVisibility();
       }

@@ -2148,7 +2148,7 @@ function renderOrderRow(order) {
 
     function getAdminReviews() {
       const stored = localStorage.getItem('vyora_customer_reviews');
-      if (!stored) {
+      if (stored === null) {
         localStorage.setItem('vyora_customer_reviews', JSON.stringify(defaultStarterReviews));
         return defaultStarterReviews;
       }
