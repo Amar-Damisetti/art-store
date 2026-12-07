@@ -1259,18 +1259,30 @@
 
       try {
         const verifyUrl = `${GOOGLE_SHEET_WEBHOOK_URL}?action=verifyAdminPin&pin=${encodeURIComponent(enteredPin)}&t=${Date.now()}`;
-        const res = await fetch(verifyUrl);
-        const data = await res.json();
+        const res = await fetch(verifyUrl, { redirect: 'follow' });
+        const rawText = await res.text();
+
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error('Non-JSON response from Apps Script: ' + rawText.slice(0, 120));
+        }
 
         if (data && data.valid === true) {
           sessionStorage.setItem('vyora_admin_logged', 'true');
-          unlockDashboard();
+          try {
+            unlockDashboard();
+          } catch (uiErr) {
+            throw new Error('PIN valid, but dashboard UI failed: ' + uiErr.message);
+          }
         } else {
           loginError.style.display = 'block';
           adminPassword.value = '';
         }
       } catch (err) {
-        alert('⚠️ Could not verify PIN right now. Please make sure Code.gs is deployed as a New Version and try again.');
+        console.error('Admin login error:', err);
+        alert('⚠️ Exact Error: ' + (err && err.message ? err.message : String(err)));
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
