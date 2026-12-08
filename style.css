@@ -1,21 +1,21 @@
 /* ==========================================================================
-   VYORA - MODERN RESPONSIVE STOREFRONT STYLESHEET
+   MANA ANGADI (మన అంగడి) - AMALAPURAM FRESH MARKET STOREFRONT STYLESHEET
    ========================================================================== */
 
 :root {
-  --primary: #ff3366;
-  --primary-hover: #e02456;
-  --primary-light: #fff0f3;
-  --secondary: #22223b;
-  --accent: #ff758c;
-  --bg-light: #fbfbfd;
+  --primary: #15803d;
+  --primary-hover: #166534;
+  --primary-light: #f0fdf4;
+  --secondary: #1e293b;
+  --accent: #ea580c;
+  --bg-light: #f8fafc;
   --card-bg: #ffffff;
-  --text-main: #2d3748;
-  --text-muted: #718096;
-  --border-color: #edf2f7;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
   --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
   --shadow-md: 0 10px 25px rgba(0,0,0,0.07);
-  --shadow-lg: 0 18px 40px rgba(255, 51, 102, 0.15);
+  --shadow-lg: 0 18px 40px rgba(21, 128, 61, 0.15);
 }
 
 * {
@@ -30,11 +30,11 @@ body {
   background-color: var(--bg-light);
   color: var(--text-main);
   overflow-x: hidden;
-  padding-bottom: 70px; /* Room for mobile bottom bar */
+  padding-bottom: 70px;
 }
 
 /* ==========================================================================
-   HEADER & BRAND LOGO (BIG LOGO ON TOP, STACKED DUAL-COLOR TITLE UNDER)
+   HEADER & BRAND LOGO
    ========================================================================== */
 .main-header {
   position: sticky;
@@ -53,73 +53,67 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
-/* Top Left Brand Logo Container */
 .brand-logo {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  gap: 12px;
   cursor: pointer;
   user-select: none;
-  gap: 4px;
 }
 
-/* Large, Crisp Square-Rounded Logo */
 .brand-logo-img {
-  width: 65px;
-  height: 65px;
+  width: 56px;
+  height: 56px;
   border-radius: 14px;
   object-fit: cover;
-  box-shadow: 0 4px 14px rgba(255, 51, 102, 0.28);
-  border: 1.5px solid #ffe4ea;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.25);
+  border: 1.5px solid #bbf7d0;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .brand-logo:hover .brand-logo-img {
   transform: scale(1.05);
-  box-shadow: 0 6px 18px rgba(255, 51, 102, 0.38);
 }
 
-/* Stacked Brand Text */
 .brand-text-stack {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
-/* "VYORA" - Bigger, Bold & Vibrant Berry-Rose */
 .brand-title-large {
   font-family: 'Playfair Display', serif;
-  font-size: 1.85rem;
+  font-size: 1.65rem;
   font-weight: 900;
-  color: #ff3366; /* Vibrant Pink */
-  letter-spacing: 1.5px;
+  color: #15803d;
+  letter-spacing: 1px;
   margin: 0;
 }
 
-/* "SHOP-CREATE-CELEBRATE" - Refined & Deep Obsidian Navy */
 .brand-tagline-sub {
   font-family: 'Poppins', sans-serif;
   font-size: 0.68rem;
-  font-weight: 800;
-  color: #22223b; /* Deep Navy */
-  letter-spacing: 2px;
-  margin-top: 1px;
+  font-weight: 700;
+  color: #ea580c;
+  letter-spacing: 1.2px;
+  margin-top: 2px;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .nav-links a {
   text-decoration: none;
   color: var(--secondary);
-  font-size: 0.92rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
   transition: color 0.2s;
 }
 
@@ -127,7 +121,28 @@ body {
   color: var(--primary);
 }
 
-/* Mobile Hamburger Button */
+/* Language Switcher Pill */
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  color: #15803d;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.lang-toggle-btn:hover {
+  background: #15803d;
+  color: #ffffff;
+}
+
 .mobile-nav-toggle {
   display: none;
   background: none;
@@ -138,7 +153,6 @@ body {
   padding: 4px;
 }
 
-/* Slide-out Mobile Menu */
 .mobile-nav-drawer {
   display: none;
   flex-direction: column;
@@ -158,10 +172,9 @@ body {
   font-size: 1rem;
   font-weight: 600;
   padding: 8px 0;
-  border-bottom: 1px solid #f7fafc;
+  border-bottom: 1px solid #f1f5f9;
 }
 
-/* Mobile Bottom Navigation Bar */
 .mobile-bottom-bar {
   display: none;
   position: fixed;
@@ -197,21 +210,21 @@ body {
    ========================================================================== */
 .hero-section {
   position: relative;
-  padding: 50px 20px 35px;
+  padding: 44px 20px 32px;
   text-align: center;
-  background: linear-gradient(180deg, #fff8f9 0%, var(--bg-light) 100%);
+  background: linear-gradient(180deg, #f0fdf4 0%, var(--bg-light) 100%);
 }
 
 .hero-content {
-  max-width: 800px;
+  max-width: 820px;
   margin: 0 auto;
 }
 
 .hero-badge {
   display: inline-block;
   background: #ffffff;
-  color: var(--primary);
-  border: 1px solid #fed7aa;
+  color: #15803d;
+  border: 1.5px solid #bbf7d0;
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 0.8rem;
@@ -222,14 +235,14 @@ body {
 
 .hero-section h1 {
   font-family: 'Playfair Display', serif;
-  font-size: 2.8rem;
+  font-size: 2.65rem;
   color: var(--secondary);
-  line-height: 1.2;
-  margin-bottom: 16px;
+  line-height: 1.22;
+  margin-bottom: 14px;
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--primary), #ff758c);
+  background: linear-gradient(135deg, #15803d, #ea580c);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -237,9 +250,9 @@ body {
 
 .hero-subtitle {
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: 0.98rem;
   line-height: 1.6;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .hero-cta-group {
@@ -247,35 +260,39 @@ body {
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, #15803d, #16a34a);
   color: #fff;
   padding: 12px 24px;
   border-radius: 12px;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(255, 51, 102, 0.3);
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.28);
   transition: transform 0.2s;
   display: inline-block;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
   background: #ffffff;
   color: var(--secondary);
-  border: 1.5px solid var(--border-color);
+  border: 1.5px solid #cbd5e1;
   padding: 12px 22px;
   border-radius: 12px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
 .hero-highlights {
   display: flex;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -286,6 +303,7 @@ body {
   background: #ffffff;
   padding: 10px 16px;
   border-radius: 12px;
+  border: 1px solid #e2e8f0;
   box-shadow: var(--shadow-sm);
   text-align: left;
 }
@@ -339,13 +357,13 @@ body {
   height: 4px;
 }
 .category-bubbles-scroll::-webkit-scrollbar-thumb {
-  background: #ffd6e0;
+  background: #bbf7d0;
   border-radius: 4px;
 }
 
 .category-bubble-card {
   flex: 0 0 auto;
-  width: 105px;
+  width: 108px;
   text-align: center;
   cursor: pointer;
   background: none;
@@ -367,8 +385,8 @@ body {
 }
 
 .category-bubble-card.active .bubble-avatar {
-  border: 2.5px solid var(--primary);
-  box-shadow: 0 4px 14px rgba(255, 51, 102, 0.35);
+  border: 2.5px solid #15803d;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.32);
   transform: scale(1.05);
 }
 
@@ -387,7 +405,7 @@ body {
 }
 
 .category-bubble-card.active .bubble-label {
-  color: var(--primary);
+  color: #15803d;
   font-weight: 700;
 }
 
@@ -407,8 +425,8 @@ body {
 .sub-title {
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--primary);
+  letter-spacing: 1.8px;
+  color: #ea580c;
   text-transform: uppercase;
 }
 
@@ -437,8 +455,8 @@ body {
 .img-wrapper {
   position: relative;
   width: 100%;
-  padding-top: 100%;
-  background: #f7fafc;
+  padding-top: 88%;
+  background: #f1f5f9;
   cursor: pointer;
 }
 
@@ -455,7 +473,7 @@ body {
   position: absolute;
   top: 12px;
   left: 12px;
-  background: rgba(17, 24, 39, 0.8);
+  background: rgba(21, 128, 61, 0.92);
   color: #fff;
   font-size: 0.72rem;
   font-weight: 600;
@@ -477,7 +495,7 @@ body {
   gap: 6px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--primary);
+  color: #ea580c;
   margin-bottom: 6px;
 }
 
@@ -499,7 +517,7 @@ body {
 .discount-price {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #059669;
+  color: #15803d;
 }
 
 .original-price {
@@ -511,8 +529,9 @@ body {
 .discount-badge {
   font-size: 0.7rem;
   font-weight: 700;
-  background: #fef2f2;
-  color: #dc2626;
+  background: #fff7ed;
+  color: #ea580c;
+  border: 1px solid #fed7aa;
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -520,9 +539,9 @@ body {
 .view-details-btn {
   width: 100%;
   padding: 11px;
-  background: #fdf2f4;
-  color: var(--primary);
-  border: 1.5px solid #ffccd5;
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1.5px solid #86efac;
   border-radius: 10px;
   font-weight: 700;
   font-size: 0.88rem;
@@ -531,97 +550,13 @@ body {
 }
 
 .view-details-btn:hover {
-  background: var(--primary);
+  background: #15803d;
   color: #ffffff;
 }
 
 /* ==========================================================================
-   INSTAGRAM SHOWCASE & FLOATING WHATSAPP
+   DELIVERY SLOTS INFO & FLOATING WHATSAPP
    ========================================================================== */
-.instagram-showcase-section {
-  max-width: 1200px;
-  margin: 40px auto 20px;
-  padding: 0 20px;
-}
-
-.insta-header-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.insta-follow-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-  color: #ffffff;
-  padding: 9px 18px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 4px 14px rgba(220, 39, 67, 0.25);
-  transition: transform 0.2s;
-}
-
-.insta-follow-btn:hover {
-  transform: translateY(-2px);
-}
-
-.insta-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.insta-item {
-  position: relative;
-  width: 100%;
-  padding-top: 100%;
-  border-radius: 14px;
-  overflow: hidden;
-  display: block;
-  box-shadow: var(--shadow-sm);
-  background: #f3f4f6;
-}
-
-.insta-item img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.insta-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 700;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.insta-item:hover img {
-  transform: scale(1.06);
-}
-
-.insta-item:hover .insta-overlay {
-  opacity: 1;
-}
-
-/* Floating WhatsApp Button */
 .floating-whatsapp-bubble {
   position: fixed;
   bottom: 80px;
@@ -635,7 +570,7 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-  z-index: 999;
+  z-index: 995;
   text-decoration: none;
   font-size: 2rem;
   transition: transform 0.2s;
@@ -651,7 +586,7 @@ body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(17, 24, 39, 0.65);
+  background: rgba(15, 23, 42, 0.68);
   backdrop-filter: blur(5px);
   display: none;
   justify-content: center;
@@ -680,7 +615,7 @@ body {
   position: absolute;
   top: 16px;
   right: 18px;
-  background: #f3f4f6;
+  background: #f1f5f9;
   border: none;
   width: 32px;
   height: 32px;
@@ -690,7 +625,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #4b5563;
+  color: #475569;
   z-index: 10;
 }
 
@@ -702,10 +637,10 @@ body {
 
 .main-image-container {
   width: 100%;
-  height: 320px;
+  height: 300px;
   border-radius: 14px;
   overflow: hidden;
-  background: #f7fafc;
+  background: #f1f5f9;
 }
 
 .main-image-container img {
@@ -731,7 +666,7 @@ body {
 }
 
 .thumb-img.active {
-  border-color: var(--primary);
+  border-color: #15803d;
 }
 
 .custom-options-grid {
@@ -770,31 +705,81 @@ body {
     display: flex;
   }
 
-  /* Responsive Brand Logo on Mobile */
   .brand-logo-img {
-    width: 52px;
-    height: 52px;
+    width: 46px;
+    height: 46px;
   }
 
   .brand-title-large {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
   }
 
   .brand-tagline-sub {
-    font-size: 0.6rem;
-    letter-spacing: 1.5px;
+    font-size: 0.58rem;
   }
 
   .hero-section {
-    padding: 35px 16px 25px;
+    padding: 32px 16px 24px;
   }
 
   .hero-section h1 {
-    font-size: 2rem;
+    font-size: 1.85rem;
+  }
+
+  .hero-cta-group {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    margin: 0 auto 20px !important;
+  }
+
+  .hero-cta-group .btn-primary,
+  .hero-cta-group .btn-secondary {
+    width: 100% !important;
+    padding: 11px 8px !important;
+    font-size: 0.82rem !important;
+    text-align: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+
+  .hero-highlights {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 480px !important;
+    margin: 0 auto !important;
+  }
+
+  .highlight-item {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 10px 4px !important;
+    gap: 4px !important;
+  }
+
+  .highlight-icon {
+    font-size: 1.35rem !important;
+  }
+
+  .highlight-item strong {
+    font-size: 0.72rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .highlight-item p {
+    font-size: 0.62rem !important;
+    line-height: 1.2 !important;
   }
 
   .gallery-grid {
-    grid-template-columns: 1fr 1fr; /* 2 items per row */
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
 
@@ -821,12 +806,7 @@ body {
   }
 
   .main-image-container {
-    height: 230px;
-  }
-
-  .insta-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    height: 220px;
   }
 
   .floating-whatsapp-bubble {
@@ -836,129 +816,4 @@ body {
     height: 52px;
     font-size: 1.75rem;
   }
-}
-/* ==========================================================================
-   FULLSCREEN LOGO ENLARGE OVERLAY
-   ========================================================================== */
-.logo-fullscreen-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(17, 24, 39, 0.88);
-  backdrop-filter: blur(8px);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  z-index: 10005;
-  cursor: pointer;
-  animation: fadeIn 0.25s ease-out;
-}
-
-.logo-fullscreen-overlay.active {
-  display: flex;
-}
-
-.logo-fullscreen-card {
-  text-align: center;
-  background: #ffffff;
-  padding: 30px;
-  border-radius: 24px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-  max-width: 90vw;
-  max-height: 85vh;
-  transform: scale(0.9);
-  animation: popIn 0.25s ease-out forwards;
-}
-
-.logo-fullscreen-img {
-  width: 260px;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(255, 51, 102, 0.25);
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes popIn {
-  to { transform: scale(1); }
-}
-
-/* ==========================================================================
-   COMPACT MOBILE HERO LAYOUT (SIDE-BY-SIDE BUTTONS & 3-COLUMN HIGHLIGHTS)
-   ========================================================================== */
-@media (max-width: 768px) {
-  /* Side-by-side: "Shop All Collections" & "Track Order" */
-  .hero-cta-group {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 10px !important;
-    width: 100% !important;
-    max-width: 420px !important;
-    margin: 0 auto 20px !important;
-  }
-
-  .hero-cta-group .btn-primary,
-  .hero-cta-group .btn-secondary {
-    width: 100% !important;
-    padding: 11px 8px !important;
-    font-size: 0.82rem !important;
-    text-align: center !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    white-space: nowrap !important;
-    border-radius: 12px !important;
-    box-sizing: border-box !important;
-  }
-
-  /* 3-column side-by-side: "Artisan Crafts", "Fresh Cookies", & "Chocolates" */
-  .hero-highlights {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 8px !important;
-    width: 100% !important;
-    max-width: 480px !important;
-    margin: 0 auto !important;
-  }
-
-  .highlight-item {
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-    padding: 10px 4px !important;
-    border-radius: 12px !important;
-    gap: 4px !important;
-  }
-
-  .highlight-icon {
-    font-size: 1.35rem !important;
-  }
-
-  .highlight-item strong {
-    font-size: 0.72rem !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-  }
-
-  .highlight-item p {
-    font-size: 0.62rem !important;
-    line-height: 1.2 !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 2 !important;
-    line-clamp: 2;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
-  }
-}
-/* Automatically hide the Secret Code pill whenever the checkout modal, order form, or cart drawer is open */
-body.checkout-open #surpriseOfferPill,
-body.modal-open #surpriseOfferPill,
-.modal.active ~ #surpriseOfferPill,
-.checkout-modal.active ~ #surpriseOfferPill,
-[id*="checkout"][style*="display: flex"] ~ #surpriseOfferPill,
-[id*="orderModal"][style*="display: flex"] ~ #surpriseOfferPill {
-  display: none !important;
 }

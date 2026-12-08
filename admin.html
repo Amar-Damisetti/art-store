@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VYORA Admin | Store, Inventory & Order Manager</title>
+  <title>MANA ANGADI Admin | Amalapuram Fresh Market Manager</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -11,434 +11,121 @@
   <link rel="icon" type="image/png" href="images/logo1.png" />
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    body {
-      background-color: #f7f8fa;
-      color: #333;
-      padding: 30px 5%;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #f8fafc; color: #1e293b; padding: 26px 5%; }
 
     #loginOverlay {
-      position: fixed;
-      inset: 0;
-      background: #111827;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
+      position: fixed; inset: 0; background: #0f172a;
+      display: flex; justify-content: center; align-items: center; z-index: 9999;
     }
-
     .login-card {
-      background: #ffffff;
-      padding: 35px 30px;
-      border-radius: 16px;
-      width: 90%;
-      max-width: 380px;
-      text-align: center;
+      background: #ffffff; padding: 35px 30px; border-radius: 16px;
+      width: 90%; max-width: 380px; text-align: center;
       box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
-
-    .login-card img {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 12px;
-    }
-
-    .login-card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem;
-      color: #ff3366;
-      margin-bottom: 6px;
-    }
-
-    .login-card p {
-      font-size: 0.88rem;
-      color: #6b7280;
-      margin-bottom: 22px;
-    }
-
+    .login-card img { width: 60px; height: 60px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+    .login-card h2 { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: #15803d; margin-bottom: 6px; }
+    .login-card p { font-size: 0.88rem; color: #64748b; margin-bottom: 22px; }
     .login-card input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 1rem;
-      margin-bottom: 14px;
-      outline: none;
-      text-align: center;
-      letter-spacing: 2px;
+      width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+      font-size: 1rem; margin-bottom: 14px; outline: none; text-align: center; letter-spacing: 2px;
     }
-
     .login-card button {
-      width: 100%;
-      padding: 12px;
-      background: #ff3366;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
+      width: 100%; padding: 12px; background: #15803d; color: #fff;
+      border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
     }
-
-    .error-msg {
-      color: #dc2626;
-      font-size: 0.82rem;
-      margin-top: 10px;
-      display: none;
-    }
+    .error-msg { color: #dc2626; font-size: 0.82rem; margin-top: 10px; display: none; }
 
     .admin-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #ffffff;
-      padding: 24px 30px;
-      border-radius: 14px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-      margin-bottom: 25px;
-      flex-wrap: wrap;
-      gap: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: #ffffff; padding: 22px 28px; border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04); margin-bottom: 24px; flex-wrap: wrap; gap: 16px;
+      border-left: 5px solid #15803d;
     }
-
-    .brand-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.7rem;
-      color: #ff3366;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 1.65rem; color: #15803d; }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .btn {
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      border: none;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
-
-    .btn-manual-order { background: linear-gradient(135deg, #ff3366, #ff758c); color: #fff; box-shadow: 0 3px 10px rgba(255, 51, 102, 0.25); }
-    .btn-export { background: #059669; color: #fff; }
+    .btn-manual-order { background: #ea580c; color: #fff; }
+    .btn-export { background: #15803d; color: #fff; }
     .btn-logout { background: #fee2e2; color: #dc2626; }
-    .btn-back { background: #f3f4f6; color: #4b5563; }
+    .btn-back { background: #f1f5f9; color: #475569; }
 
     .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 18px;
-      margin-bottom: 25px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px; margin-bottom: 24px;
     }
-
     .stat-card {
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      background: #ffffff; padding: 20px; border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid #e2e8f0;
     }
+    .stat-label { font-size: 0.82rem; color: #64748b; text-transform: uppercase; font-weight: 600; }
+    .stat-value { font-size: 1.75rem; font-weight: 700; color: #1e293b; margin-top: 6px; }
 
-    .stat-label {
-      font-size: 0.85rem;
-      color: #6b7280;
-      text-transform: uppercase;
-      font-weight: 600;
+    .table-container, .add-product-container {
+      background: #ffffff; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      overflow-x: auto; padding: 24px; margin-bottom: 24px; border: 1px solid #e2e8f0;
     }
-
-    .stat-value {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: #111827;
-      margin-top: 6px;
-    }
-
-    .table-container {
-      background: #ffffff;
-      border-radius: 14px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-      overflow-x: auto;
-      padding: 24px;
-      margin-bottom: 25px;
-    }
-
     .table-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
     }
-
-    .search-wrapper {
-      position: relative;
-      min-width: 320px;
-      max-width: 480px;
-      flex: 1;
-    }
-
+    .search-wrapper { position: relative; min-width: 300px; max-width: 460px; flex: 1; }
     .search-input {
-      width: 100%;
-      padding: 11px 16px 11px 40px;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      outline: none;
-      background: #fafafa;
+      width: 100%; padding: 11px 16px 11px 38px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 0.9rem; outline: none; background: #f8fafc;
     }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
 
-    .search-input:focus {
-      border-color: #ff3366;
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(255, 51, 102, 0.12);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 1rem;
-      color: #9ca3af;
-      pointer-events: none;
-    }
-
-    .search-match-text {
-      font-size: 0.82rem;
-      color: #6b7280;
-      font-weight: 500;
-      margin-top: 4px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.92rem;
-    }
-
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
     th {
-      background-color: #f9fafb;
-      color: #4b5563;
-      padding: 14px 16px;
-      font-weight: 600;
-      border-bottom: 2px solid #e5e7eb;
-      white-space: nowrap;
+      background-color: #f0fdf4; color: #15803d; padding: 13px 14px;
+      font-weight: 700; border-bottom: 2px solid #bbf7d0; white-space: nowrap;
     }
+    td { padding: 13px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    .admin-art-thumb { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
 
-    td {
-      padding: 14px 16px;
-      border-bottom: 1px solid #f3f4f6;
-      vertical-align: top;
-    }
-
-    .admin-art-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .actions-cell {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn-edit { background: #e0f2fe; color: #0284c7; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
-    .btn-delete { background: #fee2e2; color: #dc2626; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
-    
-    .btn-link {
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #bbf7d0;
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.82rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .btn-link:hover {
-      background: #bbf7d0;
-    }
-
+    .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-edit { background: #e0f2fe; color: #0284c7; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .btn-delete { background: #fee2e2; color: #dc2626; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
     .btn-ping-whatsapp {
-      background: #25d366;
-      color: #ffffff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.82rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      text-decoration: none;
-    }
-    .btn-ping-whatsapp:hover {
-      background: #1ebc59;
+      background: #25d366; color: #ffffff; border: none; padding: 6px 12px;
+      border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.82rem;
     }
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .status-pending { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-    .status-crafting { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
-    .status-shipped { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-    .status-delivered { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-
-    .add-product-container {
-      background: #ffffff;
-      padding: 26px 30px;
-      border-radius: 14px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-      margin-bottom: 25px;
-    }
-
-    .form-grid-3 {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #4b5563;
-      margin-bottom: 5px;
-      margin-top: 12px;
-    }
-
+    .form-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: #475569; margin-bottom: 5px; margin-top: 12px; }
     input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      outline: none;
+      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 8px; font-size: 0.92rem; outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: #15803d; }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: #ff3366;
-    }
-
-    .admin-media-box {
-      background: #fff8f9;
-      border: 1.5px dashed #ffccd5;
-      padding: 16px 18px;
-      border-radius: 12px;
-      margin-top: 16px;
-    }
-
-    .preview-thumb-box {
-      width: 55px;
-      height: 55px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1.5px solid #ff3366;
-      background: #f3f4f6;
-    }
-
-    .preview-thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .preview-video-tag {
-      background: #0284c7;
-      color: white;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      height: 28px;
-      margin-top: 14px;
-    }
-
-    .form-buttons {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      margin-top: 18px;
-    }
-
-    .btn-add-art {
-      background: linear-gradient(135deg, #ff3366, #ff758c);
-      color: #ffffff;
-      padding: 12px 24px;
-      font-size: 0.95rem;
-    }
-
-    .btn-cancel-edit {
-      background: #f3f4f6;
-      color: #4b5563;
-      display: none;
-    }
+    .btn-add-art { background: #15803d; color: #ffffff; padding: 12px 24px; font-size: 0.95rem; }
+    .btn-cancel-edit { background: #f1f5f9; color: #475569; display: none; }
 
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.6);
-      backdrop-filter: blur(4px);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 10000;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px); display: none; justify-content: center;
+      align-items: center; z-index: 10000; padding: 20px;
     }
-
     .modal-box-card {
-      background: #ffffff;
-      width: 100%;
-      max-width: 560px;
-      border-radius: 16px;
-      padding: 26px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-      max-height: 90vh;
-      overflow-y: auto;
+      background: #ffffff; width: 100%; max-width: 560px; border-radius: 16px;
+      padding: 26px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
     }
   </style>
 </head>
 <body>
 
-  <!-- Password Lock Screen (PIN: 1234) -->
+  <!-- Password Lock Screen (JSONP Verified against Google Sheets) -->
   <div id="loginOverlay">
     <div class="login-card">
-      <img src="images/logo1.png" alt="VYORA Logo" onerror="this.style.display='none'" />
-      <h2>VYORA Admin Lock</h2>
-      <p>Enter the store management PIN to continue.</p>
+      <img src="images/logo1.png" alt="MANA ANGADI" onerror="this.style.display='none'" />
+      <h2>MANA ANGADI Admin</h2>
+      <p>Enter your secret PIN to manage Amalapuram orders &amp; market rates.</p>
       
       <form id="loginForm">
         <input type="password" id="adminPassword" placeholder="Enter Secret PIN" autofocus required />
@@ -451,34 +138,31 @@
   <!-- Admin Panel Content -->
   <div id="adminContent" style="display: none;">
     <header class="admin-header">
-      <div style="display: flex; align-items: center; gap: 14px;">
-        <img src="images/logo1.png" alt="VYORA Logo" onerror="this.style.display='none'" style="width: 50px; height: 50px; border-radius: 12px; object-fit: cover; box-shadow: 0 4px 12px rgba(255, 51, 102, 0.25);" />
-        <div>
-          <h1 class="brand-title">VYORA Store & Category Manager</h1>
-          <p style="color: #6b7280; font-size: 0.88rem;">Track live orders, log phone orders, and manage handcrafted inventory.</p>
-        </div>
+      <div>
+        <h1 class="brand-title">MANA ANGADI (మన అంగడి) — Dispatch &amp; Rate Manager</h1>
+        <p style="color: #64748b; font-size: 0.88rem;">Manage Morning &amp; Evening Amalapuram delivery batches, daily vegetable/meat prices, and riders.</p>
       </div>
       <div class="header-actions">
         <button class="btn" id="syncCloudOrdersBtn" onclick="syncOrdersFromGoogleSheet(true)" style="background: #e0f2fe; color: #0284c7;">🔄 Sync Cloud Orders</button>
-        <button class="btn btn-manual-order" id="openManualOrderModalBtn">✍️ + Log Offline Order</button>
+        <button class="btn btn-manual-order" id="openManualOrderModalBtn">✍️ + Log Phone / WhatsApp Order</button>
         <button class="btn btn-export" id="exportBtn">📥 Export CSV</button>
         <button class="btn btn-logout" id="logoutBtn">🔒 Lock</button>
-        <a href="index.html" class="btn btn-back">← Back to Store</a>
+        <a href="index.html" class="btn btn-back">← View Storefront</a>
       </div>
     </header>
 
     <!-- Quick Stats -->
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">Total Customer Orders</div>
+        <div class="stat-label">Total Orders</div>
         <div class="stat-value" id="totalOrders">0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Estimated Revenue</div>
-        <div class="stat-value" id="totalRevenue">₹0</div>
+        <div class="stat-label">Total Sales</div>
+        <div class="stat-value" id="totalRevenue" style="color: #15803d;">₹0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Total Products Listed</div>
+        <div class="stat-label">Active Market Items</div>
         <div class="stat-value" id="totalArtworksCount">0</div>
       </div>
       <div class="stat-card">
@@ -486,51 +170,50 @@
         <div class="stat-value" id="totalReviewsCount">0</div>
       </div>
     </div>
-    
 
-    <!-- 1. Customer Orders Table with WhatsApp Ping Button -->
+    <!-- 1. Customer Orders & Slot Queue -->
     <div class="table-container">
       <div class="table-toolbar">
         <div>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #22223b;">
-            📦 Customer Orders & Custom Preferences
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #1e293b;">
+            🛵 Amalapuram Delivery Orders &amp; Slot Queue
           </h3>
-          <p style="font-size: 0.85rem; color: #6b7280;">Click <strong>💬 Ping Customer</strong> to send live tracking updates to WhatsApp.</p>
+          <p style="font-size: 0.85rem; color: #64748b;">Group orders by <strong>Morning Slot</strong> or <strong>Evening Slot</strong> for a single motorcycle delivery route.</p>
         </div>
 
         <div class="search-wrapper">
           <span class="search-icon">🔍</span>
-          <input type="text" id="orderSearchInput" class="search-input" placeholder="Search customer name, phone, or ID..." />
-          <div id="searchMatchText" class="search-match-text"></div>
+          <input type="text" id="orderSearchInput" class="search-input" placeholder="Search customer, phone, slot, or ID..." />
         </div>
       </div>
-      <!-- 📋 TODAY'S PREP LIST & SALES SUMMARY -->
-      <div id="prepSummaryBanner" style="background: #fff8f9; border: 1.5px dashed #ffccd5; border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+
+      <!-- Today's Prep Queue -->
+      <div style="background: #f0fdf4; border: 1.5px dashed #86efac; border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div>
-          <div style="font-size: 0.78rem; font-weight: 700; color: #ff3366; text-transform: uppercase; letter-spacing: 0.5px;">
-            🍳 Today's Pending Prep & Dispatch Queue
+          <div style="font-size: 0.78rem; font-weight: 700; color: #15803d; text-transform: uppercase;">
+            🥬 Items to Pick Up &amp; Pack (Pending / In Prep)
           </div>
-          <div id="pendingPrepItemsList" style="font-size: 0.88rem; color: #22223b; font-weight: 600; margin-top: 4px;">
+          <div id="pendingPrepItemsList" style="font-size: 0.88rem; color: #1e293b; font-weight: 600; margin-top: 4px;">
             Checking pending orders...
           </div>
         </div>
-        <div id="salesPeriodStats" style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.82rem;">
-          <span style="background: #fff; border: 1px solid #e5e7eb; padding: 6px 12px; border-radius: 8px; font-weight: 600; color: #374151;">
-            Today's Sales: <strong id="todaySalesAmount" style="color: #059669;">₹0</strong>
+        <div style="display: flex; gap: 12px; font-size: 0.82rem;">
+          <span style="background: #fff; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; font-weight: 600;">
+            Today's Sales: <strong id="todaySalesAmount" style="color: #15803d;">₹0</strong>
           </span>
-          <span style="background: #fff; border: 1px solid #e5e7eb; padding: 6px 12px; border-radius: 8px; font-weight: 600; color: #374151;">
-            This Month: <strong id="monthSalesAmount" style="color: #0284c7;">₹0</strong>
+          <span style="background: #fff; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; font-weight: 600;">
+            This Month: <strong id="monthSalesAmount" style="color: #ea580c;">₹0</strong>
           </span>
         </div>
       </div>
 
-      <!-- 🏷️ QUICK STATUS FILTER PILLS -->
-      <div id="orderStatusFilterPills" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
-        <button type="button" class="order-filter-pill active" data-status-filter="ALL" style="padding: 7px 14px; border-radius: 20px; border: 1.5px solid #ff3366; background: #ff3366; color: #fff; font-weight: 700; font-size: 0.8rem; cursor: pointer;">All Orders</button>
-        <button type="button" class="order-filter-pill" data-status-filter="Pending" style="padding: 7px 14px; border-radius: 20px; border: 1.5px solid #fde68a; background: #fef3c7; color: #b45309; font-weight: 700; font-size: 0.8rem; cursor: pointer;">🟡 Pending</button>
-        <button type="button" class="order-filter-pill" data-status-filter="Crafting" style="padding: 7px 14px; border-radius: 20px; border: 1.5px solid #fed7aa; background: #ffedd5; color: #c2410c; font-weight: 700; font-size: 0.8rem; cursor: pointer;">🟠 In Preparation</button>
-        <button type="button" class="order-filter-pill" data-status-filter="Shipped" style="padding: 7px 14px; border-radius: 20px; border: 1.5px solid #bae6fd; background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 0.8rem; cursor: pointer;">🔵 Shipped</button>
-        <button type="button" class="order-filter-pill" data-status-filter="Delivered" style="padding: 7px 14px; border-radius: 20px; border: 1.5px solid #bbf7d0; background: #dcfce7; color: #15803d; font-weight: 700; font-size: 0.8rem; cursor: pointer;">🟢 Completed</button>
+      <!-- Filter Pills -->
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+        <button type="button" class="order-filter-pill" data-status-filter="ALL" style="padding: 7px 14px; border-radius: 20px; border: 1.5px solid #15803d; background: #15803d; color: #fff; font-weight: 700; font-size: 0.8rem; cursor: pointer;">All Orders</button>
+        <button type="button" class="order-filter-pill" data-status-filter="Pending" style="padding: 7px 14px; border-radius: 20px; border: 1.5px solid #fde68a; background: #fef3c7; color: #b45309; font-weight: 700; font-size: 0.8rem; cursor: pointer;">🟡 New / Pending</button>
+        <button type="button" class="order-filter-pill" data-status-filter="Crafting" style="padding: 7px 14px; border-radius: 20px; border: 1.5px solid #fed7aa; background: #ffedd5; color: #c2410c; font-weight: 700; font-size: 0.8rem; cursor: pointer;">🔪 Cutting / Packing</button>
+        <button type="button" class="order-filter-pill" data-status-filter="Shipped" style="padding: 7px 14px; border-radius: 20px; border: 1.5px solid #bae6fd; background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 0.8rem; cursor: pointer;">🛵 Out for Delivery</button>
+        <button type="button" class="order-filter-pill" data-status-filter="Delivered" style="padding: 7px 14px; border-radius: 20px; border: 1.5px solid #bbf7d0; background: #dcfce7; color: #15803d; font-weight: 700; font-size: 0.8rem; cursor: pointer;">✅ Delivered</button>
       </div>
 
       <table id="ordersTable">
@@ -538,15 +221,13 @@
           <tr>
             <th>Date</th>
             <th>Order ID</th>
-            <th>Status</th>
-            <th>Est. Delivery</th>
-            <th>Item</th>
-            <th>Customization</th>
-            <th>Item Cost</th>
-            <th>Delivery Fee</th>
-            <th>Grand Total</th>
-            <th>Customer Info</th>
-            <th>Shipping Address & Maps</th>
+            <th>Delivery Status</th>
+            <th>Delivery Slot</th>
+            <th>Items Ordered</th>
+            <th>Cut / Preferences</th>
+            <th>Total Bill</th>
+            <th>Customer</th>
+            <th>Amalapuram Address &amp; Maps</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -554,13 +235,13 @@
       </table>
     </div>
 
-    <!-- 2. Product Inventory Form -->
+    <!-- 2. Daily Market Rate & Item Manager -->
     <div class="add-product-container">
-      <h3 id="formHeading" style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #22223b;">
-        📦 Add New Product to Storefront
+      <h3 id="formHeading" style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #1e293b;">
+        🥬 Add / Update Daily Market Item &amp; Rate
       </h3>
-      <p id="formSubtext" style="color: #6b7280; font-size: 0.88rem; margin-bottom: 14px;">
-        Add artworks or homemade treats. You can assign any category or custom choices.
+      <p style="color: #64748b; font-size: 0.88rem; margin-bottom: 14px;">
+        Update daily vegetable, chicken, mutton, or grocery rates and weight packs anytime.
       </p>
 
       <form id="productForm">
@@ -568,607 +249,241 @@
 
         <div class="form-grid-3">
           <div>
-            <label>Product Title *</label>
-            <input type="text" id="newTitle" placeholder="e.g. Dark Chocolate Almond Cookies" required />
+            <label>Item Name (English) *</label>
+            <input type="text" id="newTitle" placeholder="e.g. Fresh Broiler Chicken" required />
           </div>
           <div>
-            <label>Department / Main Category *</label>
+            <label>Item Name (Telugu - Optional)</label>
+            <input type="text" id="newTitleTe" placeholder="e.g. తాజా బ్రాయిలర్ చికెన్" />
+          </div>
+          <div>
+            <label>Department *</label>
             <select id="newMainCategory" required>
-              <option value="artwork">🎨 Art Works</option>
-              <option value="bakery">🍪 Gourmet Bakery & Treats</option>
+              <option value="vegetables">🥬 Fresh Vegetables &amp; Greens</option>
+              <option value="meat">🍗 Fresh Meat &amp; Seafood</option>
+              <option value="groceries">🛒 Daily Groceries &amp; Staples</option>
             </select>
-          </div>
-          <div>
-            <label>Sub-Category Name *</label>
-            <input type="text" id="newSubCategory" placeholder="e.g. Bottle Art, Resin Art, Cookies, Chocolates" required />
           </div>
         </div>
 
         <div class="form-grid-3">
           <div>
-            <label>Original Price (₹) *</label>
-            <input type="text" id="newOriginalPrice" placeholder="e.g. ₹600" required />
+            <label>Sub-Category *</label>
+            <input type="text" id="newSubCategory" placeholder="e.g. Daily Vegetables, Leafy Greens, Fresh Chicken, Rice" required />
           </div>
           <div>
-            <label>Selling / Discount Price (₹) *</label>
-            <input type="text" id="newDiscountPrice" placeholder="e.g. ₹450" required />
+            <label>Market MRP (₹) *</label>
+            <input type="text" id="newOriginalPrice" placeholder="e.g. ₹280" required />
           </div>
           <div>
-            <label>Discount Badge</label>
-            <input type="text" id="newBadge" placeholder="e.g. 25% OFF" value="20% OFF" />
+            <label>Selling Price (₹) *</label>
+            <input type="text" id="newDiscountPrice" placeholder="e.g. ₹240" required />
           </div>
         </div>
 
-        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px 14px; border-radius: 10px; margin-top: 14px;">
-          <label style="margin: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; color: #15803d;">
-            <input type="checkbox" id="newInStock" checked style="width: auto; accent-color: #059669;">
-            <span><strong>In Stock / Available for Order</strong> (Uncheck to mark as "Sold Out / Restocking Soon")</span>
-          </label>
+        <div class="form-grid-3">
+          <div>
+            <label>Tag / Badge</label>
+            <input type="text" id="newBadge" placeholder="e.g. FRESH DAILY, 20% OFF" value="FRESH DAILY" />
+          </div>
+          <div>
+            <label>Weight / Pack Tiers (Label: Price)</label>
+            <input type="text" id="newPackSizes" placeholder="e.g. 250g: 15, 500g: 28, 1 kg: 52" />
+          </div>
+          <div>
+            <label>Availability</label>
+            <label style="margin-top: 8px; display: flex; align-items: center; gap: 8px; cursor: pointer; color: #15803d;">
+              <input type="checkbox" id="newInStock" checked style="width: auto; accent-color: #15803d;">
+              <span><strong>In Stock Today</strong></span>
+            </label>
+          </div>
         </div>
-        <div style="background: #fffbeb; border: 1px solid #fde68a; padding: 12px 14px; border-radius: 10px; margin-top: 10px;">
-          <label style="margin: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; color: #b45309;">
-            <input type="checkbox" id="newKakinadaOnly" style="width: auto; accent-color: #d97706;">
-            <span><strong>📍 Kakinada Local Delivery / Pickup Only</strong> (Auto-checked for fresh chocolates/cookies; blocks outstation courier at checkout)</span>
-          </label>
-        </div>
-        <div style="background: #fdf2f4; padding: 14px; border-radius: 10px; margin-top: 14px;">
+
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 14px; border-radius: 10px; margin-top: 14px;">
           <label style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px;">
-            <input type="checkbox" id="newCustomizable" style="width: auto;">
-            <span>Allow Customer Customization? (e.g. select nuts, toppings, frame colors)</span>
+            <input type="checkbox" id="newCustomizable" style="width: auto; accent-color: #15803d;">
+            <span>Allow Cut / Preparation Options? (Ideal for Chicken, Mutton &amp; Fish)</span>
           </label>
-          <input type="text" id="newCustomOptions" placeholder="Comma-separated choices: Roasted Almonds, Cashews, Walnuts, Choco-chips" />
-          <small style="color: #666; font-size: 0.78rem;">If checked, customer can pick their desired mix on the product page!</small>
-          <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #fbcfe8;">
-            <label style="margin: 0 0 4px 0; color: #22223b;">📦 Pack Sizes / Variants with Prices (Optional)</label>
-            <input type="text" id="newPackSizes" placeholder="e.g. 1 Piece (25g): 25, Pack of 4: 95, Pack of 8: 185, Pack of 12: 270" />
-            <small style="color: #666; font-size: 0.76rem;">Format: <strong>Label: Price</strong> separated by commas. Leave blank for single-price items.</small>
-          </div>
+          <input type="text" id="newCustomOptions" placeholder="Comma-separated: Skinless Curry Cut, With-Skin Curry Cut, Biryani Pieces, Boneless" />
         </div>
 
-        <div class="admin-media-box">
-          <h4 style="font-size: 0.95rem; color: #ff3366; margin-bottom: 8px;">📸 Artwork & Bakery Media (Photos & Video)</h4>
-          <div>
-            <label for="newImage">Photo URLs or Local Paths (Separate multiple links with commas or new lines) *</label>
-            <textarea id="newImage" rows="2" placeholder="images/bottle1.jpg, https://...jpg" required></textarea>
-          </div>
-          <div>
-            <label for="newVideo">Reference Video Link (YouTube, Shorts, or MP4 — Optional)</label>
-            <input type="text" id="newVideo" placeholder="https://www.youtube.com/watch?v=..." />
-          </div>
-          <div id="mediaPreviewStrip" style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;"></div>
+        <div style="margin-top: 12px;">
+          <label>Photo URL *</label>
+          <input type="text" id="newImage" placeholder="https://images.unsplash.com/..." required />
         </div>
 
         <div>
-          <label>Product Description *</label>
-          <textarea id="newDesc" rows="2" placeholder="Details about ingredients, art materials, or baking freshness..." required></textarea>
+          <label>Item Description *</label>
+          <textarea id="newDesc" rows="2" placeholder="Freshness notes, farm origin, or packaging details..." required></textarea>
         </div>
 
-        <div>
-          <label>Highlights (Comma separated)</label>
-          <input type="text" id="newHighlights" placeholder="e.g. Baked fresh on order, 100% Eggless, Premium packaging" />
-        </div>
-
-        <div class="form-buttons">
-          <button type="submit" class="btn btn-add-art" id="submitProductBtn">Add to Storefront</button>
+        <div style="display: flex; gap: 12px; align-items: center; margin-top: 18px;">
+          <button type="submit" class="btn btn-add-art" id="submitProductBtn">Save Item to Market</button>
           <button type="button" class="btn btn-cancel-edit" id="cancelEditBtn">Cancel Edit</button>
         </div>
       </form>
     </div>
 
-    <!-- 3. Current Inventory Table -->
+    <!-- 3. Current Market Inventory Table -->
     <div class="table-container">
-      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #22223b; margin-bottom: 6px;">
-        🖼️ Current Store Inventory (Artworks & Food Items)
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #1e293b; margin-bottom: 12px;">
+        📋 Today's Active Market Catalog
       </h3>
       <table id="artworksTable">
         <thead>
           <tr>
             <th>Photo</th>
-            <th>Title</th>
-            <th>Category</th>
-            <th>Sub-Category</th>
-            <th>Original</th>
-            <th>Discount Price</th>
-            <th>Customizable</th>
+            <th>Item Name</th>
+            <th>Department</th>
+            <th>MRP</th>
+            <th>Selling Price</th>
+            <th>Status</th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody id="artworksTbody"></tbody>
       </table>
     </div>
-    
-  <!-- 4. Customer Reviews Moderation Table -->
-    <div class="table-container">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-        <div>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #22223b;">
-            ⭐ Customer Reviews Moderation
-          </h3>
-          <p style="font-size: 0.85rem; color: #6b7280;">Review customer feedback. If any comment is abusive, fake, or spam, delete it with one click.</p>
-        </div>
-      </div>
 
-      <table id="reviewsAdminTable">
+    <!-- 4. Free Amalapuram Delivery Rule & Promo Settings -->
+    <div class="table-container">
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #1e293b; margin-bottom: 10px;">
+        🚚 Free Amalapuram Delivery Threshold &amp; Promo Code
+      </h3>
+      <form id="adminDeliveryRuleForm" style="background: #f0fdf4; border: 1.5px solid #bbf7d0; padding: 16px; border-radius: 12px; display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px;">
+        <div style="flex: 1; min-width: 200px;">
+          <label style="margin-top: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: #15803d;">
+            <input type="checkbox" id="freeDeliveryEnabled" checked style="width: auto; accent-color: #15803d;">
+            <span>Enable Free Delivery Above Threshold</span>
+          </label>
+        </div>
+        <div style="flex: 1; min-width: 200px;">
+          <label style="margin-top: 0;">Minimum Basket Value (₹)</label>
+          <input type="number" id="freeDeliveryThreshold" value="299" min="50" required />
+        </div>
+        <button type="submit" id="saveDeliveryRuleBtn" class="btn btn-add-art">Save Rule</button>
+      </form>
+
+      <form id="adminPromoForm" style="background: #fff7ed; border: 1.5px solid #fed7aa; padding: 16px; border-radius: 12px; display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap;">
+        <div>
+          <label style="margin-top: 0;">Promo Active?</label>
+          <input type="checkbox" id="adminPromoToggle" checked style="width: auto; accent-color: #ea580c;" />
+        </div>
+        <div style="flex: 1; min-width: 150px;">
+          <label style="margin-top: 0;">Coupon Code</label>
+          <input type="text" id="adminPromoCode" value="ANGADI10" required style="text-transform: uppercase; font-weight: 700;" />
+        </div>
+        <div style="flex: 1; min-width: 140px;">
+          <label style="margin-top: 0;">Type</label>
+          <select id="adminPromoType">
+            <option value="percent">% Off</option>
+            <option value="flat">₹ Flat Off</option>
+          </select>
+        </div>
+        <div style="flex: 1; min-width: 120px;">
+          <label style="margin-top: 0;">Value</label>
+          <input type="number" id="adminPromoValue" value="10" required />
+        </div>
+        <button type="submit" class="btn" style="background: #ea580c; color: #fff;">Save Coupon</button>
+      </form>
+    </div>
+
+    <!-- 5. Customer Reviews Moderation -->
+    <div class="table-container">
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #1e293b; margin-bottom: 12px;">
+        ⭐ Customer Reviews
+      </h3>
+      <table>
         <thead>
           <tr>
             <th>Date</th>
-            <th>Author Name</th>
+            <th>Customer</th>
             <th>Rating</th>
-            <th>Item Tag</th>
-            <th>Customer Comment / Testimonial</th>
-            <th>Actions</th>
+            <th>Item</th>
+            <th>Comment</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody id="reviewsAdminTbody"></tbody>
       </table>
     </div>
-    <!-- 5. Promo Code & Discount Manager -->
-    <div class="table-container" style="margin-top: 25px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-        <div>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #22223b;">
-            🎟️ Store Promo Code & Discount Campaign
-          </h3>
-          <p style="font-size: 0.85rem; color: #6b7280;">
-            Control whether discounts are active. When turned OFF, the coupon box and floating gift bubble are hidden on the store.
-          </p>
-        </div>
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 0.9rem; font-weight: 600; color: #374151;">Promo System:</span>
-          <label style="position: relative; display: inline-block; width: 52px; height: 28px; margin: 0;">
-            <input type="checkbox" id="adminPromoToggle" style="opacity: 0; width: 0; height: 0;">
-            <span id="promoToggleSlider" style="position: absolute; cursor: pointer; inset: 0; background-color: #cbd5e1; transition: .3s; border-radius: 28px;"></span>
-          </label>
-          <span id="promoToggleStatusText" style="font-size: 0.88rem; font-weight: 700; color: #dc2626;">INACTIVE (OFF)</span>
-        </div>
-      </div>
-
-      <form id="adminPromoForm" style="background: #fff8f9; border: 1.5px dashed #ffd6e0; padding: 20px; border-radius: 12px; margin-top: 14px;">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
-          <div>
-            <label style="font-size: 0.82rem; font-weight: 600; color: #4b5563; margin-bottom: 5px; display: block;">Coupon Code Name *</label>
-            <input type="text" id="adminPromoCode" placeholder="e.g. FESTIVE15" required style="text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700;" />
-          </div>
-
-          <div>
-            <label style="font-size: 0.82rem; font-weight: 600; color: #4b5563; margin-bottom: 5px; display: block;">Discount Type *</label>
-            <select id="adminPromoType" style="font-weight: 600;">
-              <option value="percent">Percentage Off (%)</option>
-              <option value="flat">Flat Cash Off (₹)</option>
-            </select>
-          </div>
-
-          <div>
-            <label style="font-size: 0.82rem; font-weight: 600; color: #4b5563; margin-bottom: 5px; display: block;">Discount Value *</label>
-            <input type="number" id="adminPromoValue" placeholder="e.g. 15 for 15% or 100 for ₹100" min="1" required />
-          </div>
-        </div>
-
-        <div style="margin-top: 14px;">
-          <label style="font-size: 0.82rem; font-weight: 600; color: #4b5563; margin-bottom: 5px; display: block;">Customer Display Offer Tagline</label>
-          <input type="text" id="adminPromoLabel" placeholder="e.g. Special 15% Festive Savings" />
-        </div>
-
-        <div style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="submit" class="btn btn-add-art" style="padding: 10px 22px;">Save Promo Settings 💾</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- 5B. Free Local Delivery Progress Bar Manager -->
-    <div class="table-container" style="margin-top: 25px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-        <div>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #22223b;">
-            🚚 Free Kakinada Local Delivery Progress Bar
-          </h3>
-          <p style="font-size: 0.85rem; color: #6b7280;">
-            Set the minimum cart amount required to unlock FREE Kakinada local delivery (₹40 waived automatically at checkout).
-          </p>
-        </div>
-      </div>
-
-      <form id="adminDeliveryRuleForm" style="background: #f0fdf4; border: 1.5px solid #bbf7d0; padding: 18px; border-radius: 12px; display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 200px;">
-          <label style="margin-top: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: #15803d; height: 42px;">
-            <input type="checkbox" id="freeDeliveryEnabled" checked style="width: auto; accent-color: #059669;">
-            <span>Enable Free Local Delivery Bar</span>
-          </label>
-        </div>
-        <div style="flex: 1; min-width: 220px;">
-          <label style="margin-top: 0; font-size: 0.82rem; font-weight: 600; color: #374151;">Minimum Cart Subtotal (₹) *</label>
-          <input type="number" id="freeDeliveryThreshold" value="499" min="50" step="1" required style="font-weight: 700;" />
-        </div>
-        <button type="submit" id="saveDeliveryRuleBtn" class="btn btn-add-art" style="padding: 11px 22px; height: 44px; background: #059669;">
-          Save Delivery Rule 🚚
-        </button>
-      </form>
-    </div>
-
-    <!-- 6. Admin Security PIN Manager -->
-    <div class="table-container" style="margin-top: 25px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-        <div>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #22223b;">
-            🔐 Admin Dashboard Security PIN
-          </h3>
-          <p style="font-size: 0.85rem; color: #6b7280;">
-            Your PIN is stored privately in your Google Sheet <strong>Settings</strong> tab—never exposed in your public GitHub code.
-          </p>
-        </div>
-      </div>
-
-      <form id="adminPinChangeForm" style="background: #f9fafb; border: 1.5px solid #e5e7eb; padding: 18px; border-radius: 12px; display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 220px;">
-          <label style="margin-top: 0; font-size: 0.82rem; font-weight: 600; color: #374151;">New Secret PIN (4–12 digits or characters) *</label>
-          <input type="password" id="newAdminPinInput" placeholder="Enter new custom PIN" minlength="4" maxlength="12" required style="letter-spacing: 2px; font-weight: 700;" />
-        </div>
-        <div style="flex: 1; min-width: 220px;">
-          <label style="margin-top: 0; font-size: 0.82rem; font-weight: 600; color: #374151;">Confirm New PIN *</label>
-          <input type="password" id="confirmAdminPinInput" placeholder="Re-enter new PIN" minlength="4" maxlength="12" required style="letter-spacing: 2px; font-weight: 700;" />
-        </div>
-        <button type="submit" id="saveAdminPinBtn" class="btn btn-add-art" style="padding: 11px 22px; height: 44px;">
-          Update PIN 🔐
-        </button>
-      </form>
-    </div>
-
-  <!-- POPUP MODAL 1: EDIT EXISTING ORDER -->
-  <div class="modal-overlay" id="editOrderModal">
-    <div class="modal-box-card">
-      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #22223b; margin-bottom: 4px;">
-        ✏️ Edit Order & Delivery Details
-      </h3>
-      <p style="font-size: 0.82rem; color: #6b7280; margin-bottom: 16px;">
-        Adjust distance shipping fee, delivery dates, or customization notes.
-      </p>
-
-      <form id="editOrderForm">
-        <input type="hidden" id="editOrderIndex" />
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-          <div>
-            <label style="margin-top:0;">Order ID</label>
-            <input type="text" id="editOrderId" readonly style="background:#f3f4f6; color:#666;" />
-          </div>
-          <div>
-            <label style="margin-top:0; color:#ff3366;">Order Status *</label>
-            <select id="editOrderStatus" style="border:1.5px solid #ffccd5; background:#fff8f9; font-weight:600;">
-              <option value="Pending">🟡 Pending (New)</option>
-              <option value="Crafting">🟠 Crafting / Baking</option>
-              <option value="Shipped">🔵 Dispatched / Shipped</option>
-              <option value="Delivered">🟢 Delivered</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-          <div>
-            <label style="margin-top:0;">Item Cost (₹)</label>
-            <input type="text" id="editItemPrice" required />
-          </div>
-          <div>
-            <label style="margin-top:0; color:#0284c7;">Delivery Fee (₹) *</label>
-            <input type="text" id="editDeliveryFee" placeholder="e.g. ₹40, ₹70, ₹130, or ₹0" required style="border-color:#bae6fd; background:#f0f9ff;" />
-          </div>
-        </div>
-
-        <div style="margin-bottom: 12px; background: #f0fdf4; border: 1.5px dashed #86efac; padding: 12px; border-radius: 10px;">
-          <label style="margin-top:0; color:#166534;">📅 Custom Estimated Delivery Date / Window</label>
-          <input type="text" id="editCustomDeliveryDate" placeholder="e.g. 5 Nov 2026 or Tomorrow by 4 PM" style="background:#fff; border-color:#86efac;" />
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-          <div>
-            <label style="margin-top:0;">Customer Name</label>
-            <input type="text" id="editCustName" required />
-          </div>
-          <div>
-            <label style="margin-top:0;">Phone Number</label>
-            <input type="tel" id="editCustPhone" required />
-          </div>
-        </div>
-
-        <div style="margin-bottom: 10px;">
-          <label style="margin-top:0;">Custom Preferences / Blueprint</label>
-          <input type="text" id="editCustSelection" required />
-        </div>
-
-        <div style="margin-bottom: 10px;">
-          <label style="margin-top:0;">Special WhatsApp Notes / Requests</label>
-          <textarea id="editCustNotes" rows="2"></textarea>
-        </div>
-
-        <div style="margin-bottom: 10px;">
-          <label style="margin-top:0;">Delivery Address</label>
-          <textarea id="editCustAddress" rows="2" required></textarea>
-        </div>
-
-        <div style="margin-bottom: 14px;">
-          <label style="margin-top:0; color:#0284c7;">📍 Google Maps Link (For Navigation)</label>
-          <input type="text" id="editGoogleMapsLink" placeholder="https://maps.google.com/?q=..." style="background:#f0f9ff;" />
-        </div>
-
-        <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-cancel-edit" id="closeEditOrderModalBtn" style="display:inline-block;">Cancel</button>
-          <button type="submit" class="btn btn-add-art" style="padding:10px 18px;">Save Changes</button>
-        </div>
-      </form>
-    </div>
   </div>
 
-  <!-- POPUP MODAL 2: ✍️ LOG OFFLINE / PHONE ORDER -->
+  <!-- Manual Offline / Phone Order Modal -->
   <div class="modal-overlay" id="manualOrderModal">
     <div class="modal-box-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f3f4f6; padding-bottom: 10px; margin-bottom: 14px;">
-        <div>
-          <span style="font-size: 0.76rem; font-weight: 700; color: #ff3366; text-transform: uppercase;">DIRECT SALES DESK</span>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.45rem; color: #22223b;">+ Log Offline / Phone Order</h3>
-        </div>
-        <button type="button" id="closeManualOrderModalBtn" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:#9ca3af;">&times;</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 14px;">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #15803d;">+ Log Phone / WhatsApp Order</h3>
+        <button type="button" id="closeManualOrderModalBtn" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:#94a3b8;">&times;</button>
       </div>
-      
-      <p style="font-size: 0.82rem; color: #6b7280; margin-bottom: 14px;">
-        Log an order received via WhatsApp, phone call, or direct contact. A live tracking link will be generated automatically.
-      </p>
-
       <form id="manualOrderForm">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+        <div class="form-grid-3">
           <div>
-            <label style="margin-top:0;">Generated Order ID</label>
-            <input type="text" id="manualOrderId" readonly style="background:#f3f4f6; color:#111; font-weight:700;" />
+            <label style="margin-top:0;">Order ID</label>
+            <input type="text" id="manualOrderId" readonly style="background:#f1f5f9; font-weight:700;" />
           </div>
           <div>
-            <label style="margin-top:0; color:#ff3366;">Initial Status *</label>
-            <select id="manualOrderStatus" style="border:1.5px solid #ffccd5; background:#fff8f9; font-weight:600;">
-              <option value="Pending">🟡 Pending (New)</option>
-              <option value="Crafting" selected>🟠 Crafting / Baking</option>
-              <option value="Shipped">🔵 Dispatched / Shipped</option>
-              <option value="Delivered">🟢 Delivered</option>
+            <label style="margin-top:0;">Delivery Slot *</label>
+            <select id="manualDeliveryDate">
+              <option value="Morning Slot (7:30 AM - 10:30 AM)">Morning Slot (7:30 AM – 10:30 AM)</option>
+              <option value="Evening Slot (5:00 PM - 8:00 PM)">Evening Slot (5:00 PM – 8:00 PM)</option>
             </select>
           </div>
         </div>
-
-        <div style="margin-bottom: 10px;">
-          <label style="margin-top:0;">Select Product Catalog Item (or choose Custom) *</label>
-          <select id="manualProductSelect" style="background:#fff; font-weight:500;">
-            <!-- Populated via JS -->
-          </select>
+        <div>
+          <label>Items Ordered (e.g. 1kg Chicken + 2kg Tomatoes) *</label>
+          <input type="text" id="manualCustomItemTitle" required placeholder="1kg Skinless Chicken + 1kg Tomatoes" />
         </div>
-
-        <div id="manualCustomTitleBox" style="display:none; margin-bottom: 10px;">
-          <label style="margin-top:0; color:#ff3366;">Custom Item Name *</label>
-          <input type="text" id="manualCustomItemTitle" placeholder="e.g. Customized Nameplate Resin Art" />
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+        <div class="form-grid-3">
           <div>
-            <label style="margin-top:0;">Item Price (₹) *</label>
-            <input type="number" id="manualItemPrice" placeholder="500" required />
+            <label>Items Total (₹) *</label>
+            <input type="number" id="manualItemPrice" required placeholder="270" />
           </div>
           <div>
-            <label style="margin-top:0; color:#0284c7;">Delivery Fee (₹) *</label>
-            <input type="number" id="manualDeliveryFee" placeholder="70" value="70" required />
+            <label>Delivery Fee (₹) *</label>
+            <input type="number" id="manualDeliveryFee" value="25" required />
           </div>
         </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+        <div class="form-grid-3">
           <div>
-            <label style="margin-top:0;">Payment Mode</label>
-            <select id="manualPaymentMethod">
-              <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
-              <option value="Paid via UPI (PhonePe/GPay)">Paid via UPI (Advance)</option>
-              <option value="Direct Cash Paid">Direct Cash Paid</option>
-            </select>
+            <label>Customer Name *</label>
+            <input type="text" id="manualCustName" required />
           </div>
           <div>
-            <label style="margin-top:0;">Estimated Delivery Date</label>
-            <input type="text" id="manualDeliveryDate" placeholder="e.g. Tomorrow by 3 PM" />
+            <label>Mobile Number *</label>
+            <input type="tel" id="manualCustPhone" pattern="[0-9]{10}" required />
           </div>
         </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-          <div>
-            <label style="margin-top:0;">Customer Name *</label>
-            <input type="text" id="manualCustName" placeholder="Customer Name" required />
-          </div>
-          <div>
-            <label style="margin-top:0;">Customer Mobile *</label>
-            <input type="tel" id="manualCustPhone" placeholder="10-digit number" pattern="[0-9]{10}" required />
-          </div>
+        <div>
+          <label>Amalapuram Street / Colony *</label>
+          <textarea id="manualCustAddress" rows="2" required placeholder="Near Clock Tower, Amalapuram - 533201"></textarea>
         </div>
-
-        <div style="margin-bottom: 10px;">
-          <label style="margin-top:0;">Agreed Custom Preferences / Notes</label>
-          <input type="text" id="manualCustomSelection" placeholder="e.g. Extra Almonds, Warm Yellow Cork Light with Name 'Priya'" />
-        </div>
-
-        <div style="margin-bottom: 10px;">
-          <label style="margin-top:0;">Delivery Address *</label>
-          <textarea id="manualCustAddress" rows="2" placeholder="House No., Street, Landmark, City & Pincode" required></textarea>
-        </div>
-
-        <div style="margin-bottom: 16px;">
-          <label style="margin-top:0; color:#0284c7;">Google Maps Link (Optional)</label>
-          <input type="text" id="manualGoogleMapsLink" placeholder="https://maps.google.com/?q=..." style="background:#f0f9ff;" />
-        </div>
-
-        <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-cancel-edit" id="cancelManualOrderBtn" style="display:inline-block;">Cancel</button>
-          <button type="submit" class="btn btn-add-art" style="padding:10px 20px;">Save & Create Order 💾</button>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+          <button type="button" id="cancelManualOrderBtn" class="btn btn-back">Cancel</button>
+          <button type="submit" class="btn btn-add-art">Save Order 💾</button>
         </div>
       </form>
-    </div>
-  </div>
-  <!-- POPUP MODAL 3: 🧾 PRINTABLE / SHAREABLE VYORA INVOICE RECEIPT -->
-  <div class="modal-overlay" id="invoiceReceiptModal">
-    <div class="modal-box-card" style="max-width: 460px; text-align: center;">
-      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #f3f4f6; padding-bottom: 10px; margin-bottom: 14px;">
-        <span style="font-size: 0.8rem; font-weight: 700; color: #ff3366; text-transform: uppercase;">VYORA BILL CARD</span>
-        <button type="button" onclick="document.getElementById('invoiceReceiptModal').style.display='none'" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:#9ca3af;">&times;</button>
-      </div>
-
-      <!-- Generated High-Res Invoice Image Preview -->
-      <div style="background: #f9fafb; border: 1.5px dashed #ffd6e0; border-radius: 12px; padding: 10px; margin-bottom: 14px;">
-        <img id="generatedInvoicePreviewImg" src="" alt="VYORA Invoice Receipt" style="width: 100%; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); display: block;" />
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-        <button type="button" id="downloadInvoicePngBtn" class="btn" style="background: #059669; color: #fff; justify-content: center;">
-          📥 Save PNG
-        </button>
-        <button type="button" id="shareInvoiceMobileBtn" class="btn" style="background: #25d366; color: #fff; justify-content: center;">
-          📲 Share Image
-        </button>
-      </div>
-      <button type="button" id="printInvoiceSlipBtn" class="btn" style="width: 100%; margin-top: 8px; background: #f3f4f6; color: #22223b; justify-content: center;">
-        🖨️ Print Packing Slip
-      </button>
     </div>
   </div>
 
   <script>
     const OWNER_ACCESS_KEY = "myvyora";
     const urlKey = new URLSearchParams(window.location.search).get("access");
-    if (urlKey !== OWNER_ACCESS_KEY && sessionStorage.getItem("vyora_admin_logged") !== "true") {
+    if (urlKey !== OWNER_ACCESS_KEY && sessionStorage.getItem("mana_angadi_admin_logged") !== "true") {
       window.location.replace("index.html");
     }
 
-    // 👉 PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE (For syncing offline orders to Google Sheet):
     const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzHfZ1iBj5eNPNeZi_hBTSLijoKjAnsFTbd0m54dS5fFxYAhYDdD9M2w4ezQJjI5vFVUg/exec";
 
-    const defaultStarterProducts = [
-      {
-        id: "art_bottle_1",
-        title: "Vintage Fairy Floral Glow Bottle",
-        mainCategory: "artwork",
-        mainCategoryName: "Art Works",
-        subCategory: "bottle_art",
-        subCategoryName: "Bottle Art",
-        originalPrice: "₹1,500",
-        discountPrice: "₹1,199",
-        discountBadge: "20% OFF",
-        description: "Hand-painted frosted glass bottle detailed with acrylic wild florals, sealed with waterproof glossy resin varnish, and pre-fitted with warm LED cork fairy lights.",
-        highlights: ["Waterproof acrylic coating", "Includes LED cork light", "Safe delivery"],
-        customizable: true,
-        customOptions: [],
-        images: ["images/bottle1.jpg", "https://images.unsplash.com/photo-1543257580-7269da773bf5?auto=format&fit=crop&w=800&q=80"],
-        video: ""
-      },
-      {
-        id: "art_bottle_2",
-        title: "Golden Mandala Silhouette Bottle",
-        mainCategory: "artwork",
-        mainCategoryName: "Art Works",
-        subCategory: "bottle_art",
-        subCategoryName: "Bottle Art",
-        originalPrice: "₹1,400",
-        discountPrice: "₹1,050",
-        discountBadge: "25% OFF",
-        description: "Intricate metallic gold dot-mandala artwork hand-drawn on an obsidian black matte bottle with battery-operated amber interior lighting.",
-        highlights: ["Precision handmade dot-mandala geometry", "Warm amber light", "Matte black finish"],
-        customizable: true,
-        customOptions: [],
-        images: ["https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=600&q=80"],
-        video: ""
-      },
-      {
-        id: "art_resin_1",
-        title: "Ocean Wave Resin Coasters (Set of 4)",
-        mainCategory: "artwork",
-        mainCategoryName: "Art Works",
-        subCategory: "resin_art",
-        subCategoryName: "Resin Art",
-        originalPrice: "₹1,200",
-        discountPrice: "₹850",
-        discountBadge: "29% OFF",
-        description: "Multilayered 3D ocean wave resin effect poured on high-grade wooden base.",
-        highlights: ["Set of 4 coasters", "High gloss resin", "Heat resistant"],
-        customizable: true,
-        customOptions: [],
-        images: ["https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=600&q=80"],
-        video: ""
-      },
-      {
-        id: "art_resin_2",
-        title: "Bespoke Dried Floral Preservation Resin Clock",
-        mainCategory: "artwork",
-        mainCategoryName: "Art Works",
-        subCategory: "resin_art",
-        subCategoryName: "Resin Art",
-        originalPrice: "₹2,800",
-        discountPrice: "₹2,199",
-        discountBadge: "21% OFF",
-        description: "12-inch statement wall clock embedded with real preserved botanical flowers and silent quartz movement.",
-        highlights: ["Real dried florals", "Ultra-silent quartz machine", "12-inch diameter"],
-        customizable: true,
-        customOptions: [],
-        images: ["https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80"],
-        video: ""
-      },
-      {
-        id: "bake_cookie_ready_1",
-        title: "Signature Double Dark Choco-Chunk Cookies (Pack of 6)",
-        mainCategory: "bakery",
-        mainCategoryName: "Gourmet Bakery",
-        subCategory: "cookies",
-        subCategoryName: "Readymade Cookies",
-        originalPrice: "₹480",
-        discountPrice: "₹360",
-        discountBadge: "25% OFF",
-        description: "Rich cocoa cookies loaded with molten dark chocolate chunks and sea-salt flakes.",
-        highlights: ["Ready to eat", "100% Eggless", "Pure butter"],
-        customizable: false,
-        customOptions: [],
-        images: ["https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"],
-        video: ""
-      },
-      {
-        id: "bake_cookie_custom_1",
-        title: "Build-Your-Own Artisanal Nut Cookie Box (Box of 8)",
-        mainCategory: "bakery",
-        mainCategoryName: "Gourmet Bakery",
-        subCategory: "cookies",
-        subCategoryName: "Custom Cookies",
-        originalPrice: "₹699",
-        discountPrice: "₹520",
-        discountBadge: "25% OFF",
-        description: "Freshly baked butter cookies. Pick your favorite nut ratios and toppings!",
-        highlights: ["Baked fresh on order", "Choice of nuts", "100% Eggless"],
-        customizable: true,
-        customOptions: ["Roasted Californian Almonds", "Crunchy Goan Cashews", "Crisp Brain Walnuts", "Green Pistachio Slivers", "Dark Choco-Chips"],
-        images: ["https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80"],
-        video: ""
-      },
-      {
-        id: "bake_choco_1",
-        title: "Bespoke Nut & Cranberry Dark Chocolate Slab (250g)",
-        mainCategory: "bakery",
-        mainCategoryName: "Gourmet Bakery",
-        subCategory: "chocolates",
-        subCategoryName: "Custom Chocolates",
-        originalPrice: "₹650",
-        discountPrice: "₹490",
-        discountBadge: "25% OFF",
-        description: "Artisanal slab crafted with 55% rich cocoa and customer-selected roasted dry fruits.",
-        highlights: ["Tempered in small batches", "Fresh roasted dry fruits", "Gift-ready box"],
-        customizable: true,
-        customOptions: ["Whole Roasted Almonds", "Salted Caramelized Cashews", "Roasted Hazelnut Crunch", "Tangy Dried Cranberries"],
-        images: ["https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=600&q=80"],
-        video: ""
-      }
-    ];
-
-    const loginOverlay = document.getElementById('loginOverlay');
-    const adminContent = document.getElementById('adminContent');
-    const loginForm = document.getElementById('loginForm');
-    const adminPassword = document.getElementById('adminPassword');
-    const loginError = document.getElementById('loginError');
-    const logoutBtn = document.getElementById('logoutBtn');
+    const loginOverlay = document.getElementById("loginOverlay");
+    const adminContent = document.getElementById("adminContent");
+    const loginForm = document.getElementById("loginForm");
+    const adminPassword = document.getElementById("adminPassword");
+    const loginError = document.getElementById("loginError");
 
     function unlockDashboard() {
-      loginOverlay.style.display = 'none';
-      adminContent.style.display = 'block';
+      loginOverlay.style.display = "none";
+      adminContent.style.display = "block";
       loadAdminDashboard();
       loadArtworksTable();
       loadAdminReviewsTable();
@@ -1176,81 +491,14 @@
       loadAdminDeliveryRule();
       syncOrdersFromGoogleSheet(false);
     }
-    async function syncOrdersFromGoogleSheet(showAlert) {
-      const syncBtn = document.getElementById('syncCloudOrdersBtn');
-      if (syncBtn) syncBtn.textContent = '⏳ Syncing...';
 
-      try {
-        const res = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?t=${Date.now()}`);
-        const data = await res.json();
-
-        if (data && data.result === 'success') {
-          // 1. Merge Orders (skip recently deleted IDs)
-          if (Array.isArray(data.orders)) {
-            const deletedIds = JSON.parse(localStorage.getItem('vyora_deleted_order_ids') || '[]');
-            const localOrders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-            const mergedMap = new Map();
-
-            localOrders.forEach(o => {
-              if (o.orderId && !deletedIds.includes(o.orderId)) mergedMap.set(o.orderId, o);
-            });
-            data.orders.forEach(cloudOrder => {
-              if (!cloudOrder.orderId || deletedIds.includes(cloudOrder.orderId)) return;
-              if (mergedMap.has(cloudOrder.orderId)) {
-                const existing = mergedMap.get(cloudOrder.orderId);
-                existing.status = cloudOrder.status || existing.status;
-                mergedMap.set(cloudOrder.orderId, existing);
-              } else {
-                mergedMap.set(cloudOrder.orderId, cloudOrder);
-              }
-            });
-
-            localStorage.setItem('vyora_orders', JSON.stringify(Array.from(mergedMap.values())));
-            loadAdminDashboard();
-          }
-
-          // 2. Sync Cloud Products (if sheet has products)
-          if (Array.isArray(data.products) && data.products.length > 0) {
-            localStorage.setItem('vyora_products', JSON.stringify(data.products));
-            loadArtworksTable();
-          }
-
-          // 3. Sync Cloud Reviews (if sheet has reviews)
-          if (Array.isArray(data.reviews) && data.reviews.length > 0) {
-            localStorage.setItem('vyora_customer_reviews', JSON.stringify(data.reviews));
-            loadAdminReviewsTable();
-          }
-
-          // 4. Sync Cloud Promo Settings
-          if (data.promo && typeof data.promo === 'object') {
-            localStorage.setItem('vyora_promo_settings', JSON.stringify(data.promo));
-            loadAdminPromoSettings();
-          }
-          // 5. Sync Free Delivery Rule
-          if (data.deliveryRule) {
-            localStorage.setItem('vyora_free_delivery_rule', JSON.stringify(data.deliveryRule));
-            loadAdminDeliveryRule();
-          }
-
-          if (showAlert) {
-            alert(`✅ Synced ${data.orders.length} orders, ${data.products ? data.products.length : 0} products & ${data.reviews ? data.reviews.length : 0} reviews!`);
-          }
-        }
-      } catch (err) {
-        console.error('Cloud sync failed:', err);
-        if (showAlert) alert('⚠️ Could not reach Google Sheet. Check your internet connection.');
-      } finally {
-        if (syncBtn) syncBtn.textContent = '🔄 Sync Cloud Orders';
-      }
-    }
-
-   function verifyPinViaJsonp(pin) {
+    function verifyPinViaJsonp(pin) {
       return new Promise((resolve, reject) => {
-        const cbName = 'vyoraPinCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-        const script = document.createElement('script');
+        const cbName = "maPinCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        const script = document.createElement("script");
         const timer = setTimeout(() => {
           cleanup();
-          reject(new Error('Verification timed out. Check your internet or Apps Script deployment.'));
+          reject(new Error("PIN verification timed out."));
         }, 12000);
 
         function cleanup() {
@@ -1263,160 +511,111 @@
           cleanup();
           resolve(data);
         };
-
         script.onerror = function() {
           cleanup();
-          reject(new Error('Could not load Apps Script endpoint. Make sure "Who has access" is set to Anyone.'));
+          reject(new Error("Could not connect to Google Apps Script."));
         };
-
         script.src = `${GOOGLE_SHEET_WEBHOOK_URL}?action=verifyAdminPin&pin=${encodeURIComponent(pin)}&callback=${cbName}&t=${Date.now()}`;
         document.body.appendChild(script);
       });
     }
 
-   loginForm.addEventListener('submit', async (e) => {
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const enteredPin = adminPassword.value.trim();
       if (!enteredPin) return;
-
-      const submitBtn = loginForm.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn ? submitBtn.textContent : 'Unlock Dashboard';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Verifying PIN...';
-      }
-      loginError.style.display = 'none';
+      const btn = loginForm.querySelector("button[type='submit']");
+      btn.disabled = true;
+      btn.textContent = "Verifying PIN...";
+      loginError.style.display = "none";
 
       try {
         const data = await verifyPinViaJsonp(enteredPin);
-
         if (data && data.valid === true) {
-          sessionStorage.setItem('vyora_admin_logged', 'true');
+          sessionStorage.setItem("mana_angadi_admin_logged", "true");
           unlockDashboard();
         } else {
-          loginError.style.display = 'block';
-          adminPassword.value = '';
+          loginError.style.display = "block";
+          adminPassword.value = "";
         }
       } catch (err) {
-        console.error('Admin login error:', err);
-        alert('⚠️ ' + (err && err.message ? err.message : String(err)));
+        alert("⚠️ " + err.message);
       } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        }
+        btn.disabled = false;
+        btn.textContent = "Unlock Dashboard";
       }
     });
 
-    const adminPinChangeForm = document.getElementById('adminPinChangeForm');
-    if (adminPinChangeForm) {
-      adminPinChangeForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const newPin = document.getElementById('newAdminPinInput').value.trim();
-        const confirmPin = document.getElementById('confirmAdminPinInput').value.trim();
-        const saveBtn = document.getElementById('saveAdminPinBtn');
-
-        if (newPin.length < 4) {
-          return alert('Please enter a PIN with at least 4 characters.');
-        }
-        if (newPin !== confirmPin) {
-          return alert('⚠️ The two PIN fields do not match. Please re-enter them.');
-        }
-
-        saveBtn.disabled = true;
-        saveBtn.textContent = 'Saving...';
-
-        try {
-          await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'updateAdminPin', newPin: newPin })
-          });
-
-          adminPinChangeForm.reset();
-          alert('✅ Your Admin PIN has been updated in Google Sheets! Use this new PIN next time you log in.');
-        } catch (err) {
-          alert('⚠️ Network error while saving PIN. Please check your internet connection.');
-        } finally {
-          saveBtn.disabled = false;
-          saveBtn.textContent = 'Update PIN 🔐';
-        }
-      });
-    }
-
-    logoutBtn.addEventListener('click', () => {
-      sessionStorage.removeItem('vyora_admin_logged');
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("mana_angadi_admin_logged");
       window.location.reload();
     });
 
-
-    // Media Preview
-    const newImageInput = document.getElementById('newImage');
-    const newVideoInput = document.getElementById('newVideo');
-    const mediaPreviewStrip = document.getElementById('mediaPreviewStrip');
-
-    function updateMediaPreview() {
-      if (!mediaPreviewStrip) return;
-      mediaPreviewStrip.innerHTML = '';
-      const raw = newImageInput.value.trim();
-      const urls = raw.split(/[\n,]+/).map(u => u.trim()).filter(Boolean);
-
-      urls.forEach(url => {
-        const thumb = document.createElement('div');
-        thumb.className = 'preview-thumb-box';
-        thumb.innerHTML = `<img src="${url}" onerror="this.src='https://placehold.co/55x55?text=Invalid'" alt="Preview" />`;
-        mediaPreviewStrip.appendChild(thumb);
-      });
-
-      if (newVideoInput.value.trim()) {
-        const vidBadge = document.createElement('div');
-        vidBadge.className = 'preview-video-tag';
-        vidBadge.innerHTML = `🎬 Video Linked`;
-        mediaPreviewStrip.appendChild(vidBadge);
+    async function syncOrdersFromGoogleSheet(showAlert) {
+      const btn = document.getElementById("syncCloudOrdersBtn");
+      if (btn) btn.textContent = "⏳ Syncing...";
+      try {
+        const res = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.result === "success") {
+          if (Array.isArray(data.orders)) {
+            const deletedIds = JSON.parse(localStorage.getItem("mana_angadi_deleted_ids") || "[]");
+            const localOrders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+            const merged = new Map();
+            localOrders.forEach(o => { if (o.orderId && !deletedIds.includes(o.orderId)) merged.set(o.orderId, o); });
+            data.orders.forEach(c => {
+              if (!c.orderId || deletedIds.includes(c.orderId)) return;
+              if (merged.has(c.orderId)) {
+                const ex = merged.get(c.orderId);
+                ex.status = c.status || ex.status;
+                merged.set(c.orderId, ex);
+              } else {
+                merged.set(c.orderId, c);
+              }
+            });
+            localStorage.setItem("mana_angadi_orders", JSON.stringify(Array.from(merged.values())));
+            loadAdminDashboard();
+          }
+          if (Array.isArray(data.products) && data.products.length > 0) {
+            localStorage.setItem("mana_angadi_products", JSON.stringify(data.products));
+            loadArtworksTable();
+          }
+          if (Array.isArray(data.reviews)) {
+            localStorage.setItem("mana_angadi_reviews", JSON.stringify(data.reviews));
+            loadAdminReviewsTable();
+          }
+          if (showAlert) alert("✅ Synced latest Amalapuram orders & rates from Google Sheets!");
+        }
+      } catch (err) {
+        if (showAlert) alert("⚠️ Could not reach Google Sheets.");
+      } finally {
+        if (btn) btn.textContent = "🔄 Sync Cloud Orders";
       }
     }
 
-    newImageInput.addEventListener('input', updateMediaPreview);
-    newVideoInput.addEventListener('input', updateMediaPreview);
-
     function getArtworks() {
-      let stored = JSON.parse(localStorage.getItem('vyora_products') || 'null');
-      if (!stored || !Array.isArray(stored) || stored.length === 0) {
-        stored = defaultStarterProducts;
-        localStorage.setItem('vyora_products', JSON.stringify(stored));
-      }
-      return stored;
+      return JSON.parse(localStorage.getItem("mana_angadi_products") || "[]");
     }
 
     function loadArtworksTable() {
       const products = getArtworks();
-      const tbody = document.getElementById('artworksTbody');
-      const countEl = document.getElementById('totalArtworksCount');
-      tbody.innerHTML = '';
-      countEl.textContent = products.length;
+      const tbody = document.getElementById("artworksTbody");
+      document.getElementById("totalArtworksCount").textContent = products.length;
+      tbody.innerHTML = "";
 
       products.forEach((prod, index) => {
-        const tr = document.createElement('tr');
-        const firstImg = (prod.images && prod.images.length > 0) ? prod.images[0] : 'images/logo1.png';
-
+        const tr = document.createElement("tr");
+        const img = (prod.images && prod.images[0]) || "images/logo1.png";
         tr.innerHTML = `
-          <td><img src="${firstImg}" alt="${prod.title || 'Product'}" class="admin-art-thumb" onerror="this.src='images/logo1.png'"></td>
-          <td><strong>${prod.title || 'Untitled'}</strong></td>
-          <td><span style="font-size:0.8rem; font-weight:600; color:#ff3366;">${prod.mainCategoryName || prod.mainCategory || 'General'}</span></td>
-          <td><span style="font-size:0.8rem; background:#f3f4f6; padding:3px 8px; border-radius:12px;">${prod.subCategoryName || prod.subCategory || '-'}</span></td>
-          <td style="color:#888; text-decoration:line-through;">${prod.originalPrice || '-'}</td>
-          <td style="color:#059669; font-weight:700;">${prod.discountPrice || '-'}</td>
-          <td>
-            ${prod.customizable ? '✅ Yes' : '❌ No'}<br>
-            <span style="font-size:0.74rem; font-weight:700; color:${prod.inStock === false ? '#dc2626' : '#059669'};">
-              ${prod.inStock === false ? '🚫 Sold Out' : '🟢 In Stock'}
-            </span>
-          </td>
+          <td><img src="${img}" class="admin-art-thumb" onerror="this.src='images/logo1.png'"></td>
+          <td><strong>${prod.title}</strong>${prod.titleTe ? `<br><small style="color:#15803d;">${prod.titleTe}</small>` : ""}</td>
+          <td>${prod.mainCategoryName || prod.mainCategory}</td>
+          <td style="text-decoration:line-through; color:#94a3b8;">${prod.originalPrice}</td>
+          <td style="color:#15803d; font-weight:700;">${prod.discountPrice}</td>
+          <td>${prod.inStock === false ? "🚫 Sold Out" : "🟢 In Stock"}</td>
           <td>
             <div class="actions-cell">
-              <button class="btn-link" onclick="copyWhatsAppOrderLink('${prod.id}', '${encodeURIComponent(prod.title)}')">🔗 Copy Link</button>
-              <button class="btn-edit" onclick="startEditArtwork(${index})">Edit</button>
+              <button class="btn-edit" onclick="startEditArtwork(${index})">Edit Rate</button>
               <button class="btn-delete" onclick="deleteArtwork(${index})">Remove</button>
             </div>
           </td>
@@ -1425,601 +624,183 @@
       });
     }
 
-    window.copyWhatsAppOrderLink = function(productId, encodedTitle) {
-      const productTitle = decodeURIComponent(encodedTitle);
-      const userNotes = prompt(`Generate direct checkout link for "${productTitle}".\n\nEnter custom preferences agreed in WhatsApp (or leave blank):`, "");
-      
-      if (userNotes === null) return;
-
-      const origin = window.location.origin;
-      const pathname = window.location.pathname.replace('admin.html', 'index.html');
-      
-      let link = `${origin}${pathname}?order=${productId}`;
-      if (userNotes.trim() !== '') {
-        link += `&notes=${encodeURIComponent(userNotes.trim())}`;
-      }
-
-      navigator.clipboard.writeText(link).then(() => {
-        alert(`✅ Direct Checkout Link Copied!\n\n${link}\n\nYou can now paste (Ctrl+V) this directly into your WhatsApp chat.`);
-      }).catch(() => {
-        prompt("Copy this checkout link manually:", link);
-      });
-    };
-
-    const productForm = document.getElementById('productForm');
-    const editIndexInput = document.getElementById('editIndex');
-    const submitProductBtn = document.getElementById('submitProductBtn');
-    const cancelEditBtn = document.getElementById('cancelEditBtn');
-
     window.startEditArtwork = function(index) {
-      const products = getArtworks();
-      const item = products[index];
+      const item = getArtworks()[index];
       if (!item) return;
-
-      editIndexInput.value = index;
-      document.getElementById('newTitle').value = item.title || '';
-      document.getElementById('newMainCategory').value = item.mainCategory || 'artwork';
-      document.getElementById('newSubCategory').value = item.subCategoryName || item.subCategory || '';
-      document.getElementById('newBadge').value = item.discountBadge || '20% OFF';
-      document.getElementById('newOriginalPrice').value = item.originalPrice || '';
-      document.getElementById('newDiscountPrice').value = item.discountPrice || '';
-      document.getElementById('newImage').value = item.images ? item.images.join(',\n') : '';
-      document.getElementById('newVideo').value = item.video || '';
-      document.getElementById('newDesc').value = item.description || '';
-      document.getElementById('newHighlights').value = item.highlights ? item.highlights.join(', ') : '';
-      document.getElementById('newInStock').checked = item.inStock !== false;
-      document.getElementById('newKakinadaOnly').checked = item.kakinadaOnly === true || item.mainCategory === 'bakery';
-      document.getElementById('newCustomizable').checked = !!item.customizable;
-      document.getElementById('newCustomOptions').value = item.customOptions ? item.customOptions.join(', ') : '';
-      document.getElementById('newPackSizes').value = Array.isArray(item.packSizes)
-        ? item.packSizes.map(ps => `${ps.label}: ${ps.price}`).join(', ')
-        : '';
-
-      submitProductBtn.textContent = "Save Changes";
-      cancelEditBtn.style.display = "inline-block";
-      updateMediaPreview();
-      productForm.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById("editIndex").value = index;
+      document.getElementById("newTitle").value = item.title || "";
+      document.getElementById("newTitleTe").value = item.titleTe || "";
+      document.getElementById("newMainCategory").value = item.mainCategory || "vegetables";
+      document.getElementById("newSubCategory").value = item.subCategoryName || "";
+      document.getElementById("newOriginalPrice").value = item.originalPrice || "";
+      document.getElementById("newDiscountPrice").value = item.discountPrice || "";
+      document.getElementById("newBadge").value = item.discountBadge || "FRESH DAILY";
+      document.getElementById("newInStock").checked = item.inStock !== false;
+      document.getElementById("newCustomizable").checked = !!item.customizable;
+      document.getElementById("newCustomOptions").value = (item.customOptions || []).join(", ");
+      document.getElementById("newPackSizes").value = Array.isArray(item.packSizes)
+        ? item.packSizes.map(p => `${p.label}: ${p.price}`).join(", ")
+        : "";
+      document.getElementById("newImage").value = (item.images || [])[0] || "";
+      document.getElementById("newDesc").value = item.description || "";
+      document.getElementById("submitProductBtn").textContent = "Save Updated Rate";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      document.getElementById("productForm").scrollIntoView({ behavior: "smooth" });
     };
 
-    cancelEditBtn.addEventListener('click', resetFormMode);
+    document.getElementById("cancelEditBtn").addEventListener("click", () => {
+      document.getElementById("productForm").reset();
+      document.getElementById("editIndex").value = "-1";
+      document.getElementById("submitProductBtn").textContent = "Save Item to Market";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    });
 
-    function resetFormMode() {
-      productForm.reset();
-      editIndexInput.value = "-1";
-      submitProductBtn.textContent = "Add to Storefront";
-      cancelEditBtn.style.display = "none";
-      if (mediaPreviewStrip) mediaPreviewStrip.innerHTML = '';
-    }
-
-    productForm.addEventListener('submit', (e) => {
+    document.getElementById("productForm").addEventListener("submit", (e) => {
       e.preventDefault();
-
-      const title = document.getElementById('newTitle').value.trim();
-      const mainCat = document.getElementById('newMainCategory').value;
-      const subCatName = document.getElementById('newSubCategory').value.trim();
-      const subCatKey = subCatName.toLowerCase().replace(/[^a-z0-9]/g, '_');
-      const badge = document.getElementById('newBadge').value.trim() || "NEW";
-      const originalPrice = document.getElementById('newOriginalPrice').value.trim();
-      const discountPrice = document.getElementById('newDiscountPrice').value.trim();
-      const desc = document.getElementById('newDesc').value.trim();
-      const rawHighlights = document.getElementById('newHighlights').value.trim();
-      const isInStock = document.getElementById('newInStock').checked;
-      const isKakinadaOnly = document.getElementById('newKakinadaOnly').checked;
-      const isCustom = document.getElementById('newCustomizable').checked;
-      const rawCustomOptions = document.getElementById('newCustomOptions').value.trim();
-
-      const rawImages = document.getElementById('newImage').value.trim();
-      const images = rawImages.split(/[\n,]+/).map(img => img.trim()).filter(Boolean);
-      const video = document.getElementById('newVideo').value.trim();
-
-      const highlights = rawHighlights ? rawHighlights.split(',').map(h => h.trim()).filter(Boolean) : ["Handmade with premium ingredients"];
-      const customOptions = rawCustomOptions ? rawCustomOptions.split(',').map(o => o.trim()).filter(Boolean) : [];
-      const rawPackSizes = document.getElementById('newPackSizes').value.trim();
-      const packSizes = rawPackSizes
-        ? rawPackSizes.split(',').map(entry => {
-            const parts = entry.split(':');
-            const label = (parts[0] || '').trim();
-            const price = parseInt((parts[1] || '0').replace(/[^0-9]/g, ''), 10) || 0;
-            return label && price > 0 ? { label, price } : null;
-          }).filter(Boolean)
-        : [];
-
       const products = getArtworks();
-      const editIndex = parseInt(editIndexInput.value);
+      const idx = parseInt(document.getElementById("editIndex").value, 10);
+      const mainCat = document.getElementById("newMainCategory").value;
+      const catNames = { vegetables: "Fresh Vegetables", meat: "Fresh Meat & Seafood", groceries: "Daily Groceries" };
+      const orig = document.getElementById("newOriginalPrice").value.trim();
+      const disc = document.getElementById("newDiscountPrice").value.trim();
 
-      const productPayload = {
-        id: editIndex >= 0 ? products[editIndex].id : "prod_" + Date.now(),
-        title: title,
+      const rawPacks = document.getElementById("newPackSizes").value.trim();
+      const packSizes = rawPacks ? rawPacks.split(",").map(s => {
+        const [label, priceStr] = s.split(":");
+        const price = parseInt((priceStr || "0").replace(/[^0-9]/g, ""), 10) || 0;
+        return label && price > 0 ? { label: label.trim(), price } : null;
+      }).filter(Boolean) : [];
+
+      const payload = {
+        id: idx >= 0 ? products[idx].id : "ma_" + Date.now(),
+        title: document.getElementById("newTitle").value.trim(),
+        titleTe: document.getElementById("newTitleTe").value.trim(),
         mainCategory: mainCat,
-        mainCategoryName: mainCat === 'artwork' ? 'Art Works' : 'Gourmet Bakery',
-        subCategory: subCatKey,
-        subCategoryName: subCatName,
-        originalPrice: originalPrice.startsWith('₹') ? originalPrice : '₹' + originalPrice,
-        discountPrice: discountPrice.startsWith('₹') ? discountPrice : '₹' + discountPrice,
-        discountBadge: badge,
-        description: desc,
-        highlights: highlights,
-        inStock: isInStock,
-        kakinadaOnly: isKakinadaOnly,
-        customizable: isCustom,
-        customOptions: customOptions,
-        customizable: isCustom,
-        customOptions: customOptions,
+        mainCategoryName: catNames[mainCat] || "Daily Market",
+        subCategory: mainCat,
+        subCategoryName: document.getElementById("newSubCategory").value.trim(),
+        originalPrice: orig.startsWith("₹") ? orig : "₹" + orig,
+        discountPrice: disc.startsWith("₹") ? disc : "₹" + disc,
+        discountBadge: document.getElementById("newBadge").value.trim() || "FRESH",
+        inStock: document.getElementById("newInStock").checked,
+        customizable: document.getElementById("newCustomizable").checked,
+        customOptions: document.getElementById("newCustomOptions").value.split(",").map(s => s.trim()).filter(Boolean),
         packSizes: packSizes,
-        images: images.length > 0 ? images : ["images/logo1.png"],
-        video: video
+        images: [document.getElementById("newImage").value.trim()],
+        description: document.getElementById("newDesc").value.trim()
       };
 
-      if (editIndex >= 0 && editIndex < products.length) {
-        products[editIndex] = productPayload;
-        alert(`"${title}" has been updated!`);
-      } else {
-        products.push(productPayload);
-        alert(`"${title}" added to your catalog!`);
-      }
+      if (idx >= 0) products[idx] = payload;
+      else products.push(payload);
 
-      localStorage.setItem('vyora_products', JSON.stringify(products));
-      syncProductsToCloud(products);
-      resetFormMode();
+      localStorage.setItem("mana_angadi_products", JSON.stringify(products));
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "syncProducts", products })
+      }).catch(() => {});
+
+      document.getElementById("cancelEditBtn").click();
       loadArtworksTable();
+      alert("✅ Item saved and synced to storefront!");
     });
 
     window.deleteArtwork = function(index) {
       const products = getArtworks();
-      if (confirm(`Remove "${products[index].title}"?`)) {
-        products.splice(index, 1);
-        localStorage.setItem('vyora_products', JSON.stringify(products));
-        syncProductsToCloud(products);
-        loadArtworksTable();
-      }
+      if (!confirm(`Remove "${products[index].title}"?`)) return;
+      products.splice(index, 1);
+      localStorage.setItem("mana_angadi_products", JSON.stringify(products));
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "syncProducts", products })
+      }).catch(() => {});
+      loadArtworksTable();
     };
-    function syncProductsToCloud(productsList) {
-      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: 'syncProducts', products: productsList })
-      }).catch(err => console.error("Product cloud sync failed:", err));
-    }
 
-    // ==========================================================================
-    // ✍️ OFFLINE / MANUAL PHONE ORDER SYSTEM
-    // ==========================================================================
-    const openManualOrderModalBtn = document.getElementById('openManualOrderModalBtn');
-    const manualOrderModal = document.getElementById('manualOrderModal');
-    const closeManualOrderModalBtn = document.getElementById('closeManualOrderModalBtn');
-    const cancelManualOrderBtn = document.getElementById('cancelManualOrderBtn');
-    const manualOrderForm = document.getElementById('manualOrderForm');
-
-    const manualOrderId = document.getElementById('manualOrderId');
-    const manualOrderStatus = document.getElementById('manualOrderStatus');
-    const manualProductSelect = document.getElementById('manualProductSelect');
-    const manualCustomTitleBox = document.getElementById('manualCustomTitleBox');
-    const manualCustomItemTitle = document.getElementById('manualCustomItemTitle');
-    const manualItemPrice = document.getElementById('manualItemPrice');
-    const manualDeliveryFee = document.getElementById('manualDeliveryFee');
-    const manualPaymentMethod = document.getElementById('manualPaymentMethod');
-    const manualDeliveryDate = document.getElementById('manualDeliveryDate');
-    const manualCustName = document.getElementById('manualCustName');
-    const manualCustPhone = document.getElementById('manualCustPhone');
-    const manualCustomSelection = document.getElementById('manualCustomSelection');
-    const manualCustAddress = document.getElementById('manualCustAddress');
-    const manualGoogleMapsLink = document.getElementById('manualGoogleMapsLink');
-
-    function populateManualProductDropdown() {
-      const products = getArtworks();
-      manualProductSelect.innerHTML = '';
-
-      products.forEach(p => {
-        const opt = document.createElement('option');
-        opt.value = p.id;
-        opt.textContent = `${p.title} (${p.discountPrice})`;
-        opt.setAttribute('data-price', p.discountPrice.replace(/[^0-9]/g, ''));
-        opt.setAttribute('data-title', p.title);
-        opt.setAttribute('data-category', `${p.mainCategoryName} • ${p.subCategoryName}`);
-        manualProductSelect.appendChild(opt);
-      });
-
-      const customOpt = document.createElement('option');
-      customOpt.value = 'custom_order';
-      customOpt.textContent = '✨ Other / Bespoke Custom Art or Bakery Request';
-      manualProductSelect.appendChild(customOpt);
-
-      handleProductDropdownChange();
-    }
-
-    function handleProductDropdownChange() {
-      const selected = manualProductSelect.options[manualProductSelect.selectedIndex];
-      if (manualProductSelect.value === 'custom_order') {
-        manualCustomTitleBox.style.display = 'block';
-        manualCustomItemTitle.required = true;
-        manualItemPrice.value = '';
-      } else {
-        manualCustomTitleBox.style.display = 'none';
-        manualCustomItemTitle.required = false;
-        const defaultPrice = selected ? selected.getAttribute('data-price') : '500';
-        manualItemPrice.value = defaultPrice;
-      }
-    }
-
-    manualProductSelect.addEventListener('change', handleProductDropdownChange);
-
-    openManualOrderModalBtn.addEventListener('click', () => {
-      manualOrderId.value = "VY-" + Math.floor(100000 + Math.random() * 900000);
-      populateManualProductDropdown();
-      manualOrderModal.style.display = 'flex';
-    });
-
-    closeManualOrderModalBtn.addEventListener('click', () => { manualOrderModal.style.display = 'none'; });
-    cancelManualOrderBtn.addEventListener('click', () => { manualOrderModal.style.display = 'none'; });
-
-    function syncOfflineOrderToCloud(orderData) {
-      if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes("PASTE_YOUR_WEB_APP_URL_HERE")) return;
-
-      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(orderData)
-      }).catch(e => console.error("Cloud sync error:", e));
-    }
-
-    manualOrderForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const orderIdVal = manualOrderId.value;
-      const statusVal = manualOrderStatus.value;
-      const isCustom = manualProductSelect.value === 'custom_order';
-      const selectedOpt = manualProductSelect.options[manualProductSelect.selectedIndex];
-
-      const itemTitle = isCustom ? manualCustomItemTitle.value.trim() : selectedOpt.getAttribute('data-title');
-      const categoryVal = isCustom ? "Bespoke Custom Order" : selectedOpt.getAttribute('data-category');
-
-      const itemCost = parseInt(manualItemPrice.value) || 0;
-      const deliveryCost = parseInt(manualDeliveryFee.value) || 0;
-      const grandTotal = itemCost + deliveryCost;
-
-      const orderData = {
-        orderId: orderIdVal,
-        status: statusVal,
-        customDeliveryDate: manualDeliveryDate.value.trim(),
-        item: itemTitle,
-        category: categoryVal,
-        customSelection: manualCustomSelection.value.trim() || 'Standard Direct Order',
-        specialNotes: 'Logged manually from admin desk',
-        itemPrice: `₹${itemCost}`,
-        deliveryFee: `₹${deliveryCost}`,
-        deliveryZone: deliveryCost === 0 ? 'Self Pickup / Waived' : (deliveryCost <= 50 ? 'Local' : 'Courier'),
-        price: `₹${grandTotal}`,
-        customerName: manualCustName.value.trim(),
-        phone: manualCustPhone.value.trim(),
-        address: manualCustAddress.value.trim(),
-        googleMapsLink: manualGoogleMapsLink.value.trim(),
-        payment: manualPaymentMethod.value,
-        orderDate: new Date().toLocaleDateString('en-IN')
-      };
-
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      orders.push(orderData);
-      localStorage.setItem('vyora_orders', JSON.stringify(orders));
-
-      syncOfflineOrderToCloud(orderData);
-
-      manualOrderModal.style.display = 'none';
-      manualOrderForm.reset();
-      loadAdminDashboard();
-
-      if (confirm(`✅ Order "${orderIdVal}" logged successfully!\n\nWould you like to send the customer their invoice receipt & live tracking link on WhatsApp right now?`)) {
-        pingCustomerWhatsApp(orders.length - 1);
-      }
-    });
-
-    // ==========================================
-    // ORDERS DASHBOARD & WHATSAPP PING DISPATCH
-    // ==========================================
-    const orderSearchInput = document.getElementById('orderSearchInput');
-    const searchMatchText = document.getElementById('searchMatchText');
-    const editOrderModal = document.getElementById('editOrderModal');
-    const editOrderForm = document.getElementById('editOrderForm');
-    const editOrderIndex = document.getElementById('editOrderIndex');
-    const editOrderId = document.getElementById('editOrderId');
-    const editOrderStatus = document.getElementById('editOrderStatus');
-    const editItemPrice = document.getElementById('editItemPrice');
-    const editDeliveryFee = document.getElementById('editDeliveryFee');
-    const editCustomDeliveryDate = document.getElementById('editCustomDeliveryDate');
-    const editCustName = document.getElementById('editCustName');
-    const editCustPhone = document.getElementById('editCustPhone');
-    const editCustSelection = document.getElementById('editCustSelection');
-    const editCustNotes = document.getElementById('editCustNotes');
-    const editCustAddress = document.getElementById('editCustAddress');
-    const editGoogleMapsLink = document.getElementById('editGoogleMapsLink');
-    const closeEditOrderModalBtn = document.getElementById('closeEditOrderModalBtn');
-
-    function getStatusBadge(status) {
-      const s = status || 'Pending';
-      if (s === 'Crafting') {
-        return `<span class="status-badge status-crafting">🟠 Crafting/Baking</span>`;
-      } else if (s === 'Shipped') {
-        return `<span class="status-badge status-shipped">🔵 Shipped</span>`;
-      } else if (s === 'Delivered') {
-        return `<span class="status-badge status-delivered">🟢 Delivered</span>`;
-      }
-      return `<span class="status-badge status-pending">🟡 Pending</span>`;
-    }
-
-    let activeOrderStatusFilter = 'ALL';
-
-    function updatePrepAndSalesSummary(orders) {
-      const todayStr = new Date().toLocaleDateString('en-IN');
-      const currentMonthYear = todayStr.split('/').slice(1).join('/'); // e.g. "11/2026"
-
-      let todayTotal = 0;
-      let monthTotal = 0;
-      const prepCounts = {};
-      let activeQueueCount = 0;
-
-      orders.forEach(o => {
-        const amount = parseInt((o.price || '0').replace(/[^0-9]/g, ''), 10) || 0;
-        const oDate = String(o.orderDate || '');
-
-        if (oDate === todayStr) todayTotal += amount;
-        if (currentMonthYear && oDate.endsWith(currentMonthYear)) monthTotal += amount;
-
-        const st = o.status || 'Pending';
-        if (st === 'Pending' || st === 'Crafting') {
-          activeQueueCount++;
-          const label = (o.item || 'Custom Item').trim();
-          prepCounts[label] = (prepCounts[label] || 0) + 1;
-        }
-      });
-
-      const todayEl = document.getElementById('todaySalesAmount');
-      const monthEl = document.getElementById('monthSalesAmount');
-      const prepListEl = document.getElementById('pendingPrepItemsList');
-
-      if (todayEl) todayEl.textContent = '₹' + todayTotal.toLocaleString('en-IN');
-      if (monthEl) monthEl.textContent = '₹' + monthTotal.toLocaleString('en-IN');
-
-      if (prepListEl) {
-        if (activeQueueCount === 0) {
-          prepListEl.innerHTML = `<span style="color:#059669;">✅ All caught up! No pending items waiting to be crafted or baked.</span>`;
-        } else {
-          const summaryChips = Object.entries(prepCounts)
-            .map(([item, count]) => `<span style="display:inline-block; background:#fff; border:1px solid #ffccd5; padding:2px 9px; border-radius:12px; margin:2px 4px 2px 0; font-size:0.8rem;"><strong>${count}×</strong> ${item}</span>`)
-            .join('');
-          prepListEl.innerHTML = summaryChips;
-        }
-      }
-    }
+    let activeOrderStatusFilter = "ALL";
+    const orderSearchInput = document.getElementById("orderSearchInput");
 
     function loadAdminDashboard() {
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      const totalOrdersEl = document.getElementById('totalOrders');
-      const totalRevenueEl = document.getElementById('totalRevenue');
+      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      document.getElementById("totalOrders").textContent = orders.length;
 
-      totalOrdersEl.textContent = orders.length;
+      let totalSum = 0, todaySum = 0, monthSum = 0;
+      const todayStr = new Date().toLocaleDateString("en-IN");
+      const monthSuffix = todayStr.split("/").slice(1).join("/");
+      const prepCounts = {};
 
-      let totalSum = 0;
-      orders.forEach(order => {
-        const num = parseInt((order.price || '0').replace(/[^0-9]/g, '')) || 0;
-        totalSum += num;
+      orders.forEach(o => {
+        const amt = parseInt((o.price || "0").replace(/[^0-9]/g, ""), 10) || 0;
+        totalSum += amt;
+        if (String(o.orderDate || "") === todayStr) todaySum += amt;
+        if (monthSuffix && String(o.orderDate || "").endsWith(monthSuffix)) monthSum += amt;
+
+        if ((o.status || "Pending") === "Pending" || o.status === "Crafting") {
+          const key = (o.item || "Item").trim();
+          prepCounts[key] = (prepCounts[key] || 0) + 1;
+        }
       });
-      totalRevenueEl.textContent = '₹' + totalSum.toLocaleString('en-IN');
 
-      updatePrepAndSalesSummary(orders);
+      document.getElementById("totalRevenue").textContent = "₹" + totalSum.toLocaleString("en-IN");
+      document.getElementById("todaySalesAmount").textContent = "₹" + todaySum.toLocaleString("en-IN");
+      document.getElementById("monthSalesAmount").textContent = "₹" + monthSum.toLocaleString("en-IN");
+
+      const prepEl = document.getElementById("pendingPrepItemsList");
+      const entries = Object.entries(prepCounts);
+      prepEl.innerHTML = entries.length === 0
+        ? `<span style="color:#15803d;">✅ All orders delivered or dispatched!</span>`
+        : entries.map(([k, v]) => `<span style="display:inline-block; background:#fff; border:1px solid #bbf7d0; padding:2px 9px; border-radius:12px; margin:2px 4px 2px 0; font-size:0.8rem;"><strong>${v}×</strong> ${k}</span>`).join("");
+
       renderOrdersTableRows();
     }
 
-    window.pingCustomerWhatsApp = function(orderIndex) {
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      const o = orders[orderIndex];
-      if (!o) return;
-
-      const phoneRaw = (o.phone || '').replace(/[^0-9]/g, '');
-      const phoneClean = phoneRaw.length === 10 ? '91' + phoneRaw : phoneRaw;
-
-      const origin = window.location.origin;
-      const pathname = window.location.pathname.replace('admin.html', 'index.html');
-      const trackingLink = `${origin}${pathname}?track=${o.orderId}`;
-
-      const status = o.status || 'Pending';
-      const deliverySchedule = o.customDeliveryDate || 'in 3 to 5 business days';
-
-      let msg = `Hi ${o.customerName}! ✨\n\n`;
-      msg += `Update from *VYORA* 🎨🍪 regarding your order (*${o.orderId}*):\n\n`;
-
-      if (status === 'Crafting') {
-        msg += `🟠 *Status: Crafting / Baking in Progress*\n`;
-        msg += `Your bespoke creation is currently being handcrafted in our home kitchen & craft desk according to your custom preferences!\n`;
-        msg += `📅 *Expected Dispatch:* ${deliverySchedule}\n\n`;
-      } else if (status === 'Shipped') {
-        msg += `🔵 *Status: Dispatched & Shipped!*\n`;
-        msg += `Your package has been carefully packed and handed over to courier transit.\n`;
-        msg += `🚚 *Expected Doorstep Delivery:* ${deliverySchedule}\n\n`;
-      } else if (status === 'Delivered') {
-        msg += `🟢 *Status: Delivered!*\n`;
-        msg += `Your order has arrived at your doorstep. We hope you love your creation! Please leave us a review.\n\n`;
-      } else {
-        msg += `🟡 *Status: Order Confirmed*\n`;
-        msg += `We have verified your order and queued it for preparation!\n\n`;
-      }
-
-      msg += `📌 *Item:* ${o.item}\n`;
-      msg += `💰 *Grand Total:* ${o.price}\n`;
-      msg += `💳 *Payment Mode:* ${o.payment}\n\n`;
-      msg += `📍 *Track live progress on your phone here:*\n${trackingLink}\n\n`;
-      msg += `Thank you for supporting handcrafted artistry! ❤️ — VYORA`;
-
-      const encoded = encodeURIComponent(msg);
-      window.open(`https://wa.me/${phoneClean}?text=${encoded}`, '_blank');
-    };
-
-    // Function to build each order row with customization & download button
-function renderOrderRow(order) {
-  let photoSnippet = '<span style="color:#9ca3af; font-size:0.75rem;">No photo</span>';
-
-  const photo = order.customPhoto || order.photo;
-  const orderId = order.orderId || order.id || 'VYORA';
-  const custName = order.name || order.customerName || 'Customer';
-  const custPhone = order.phone || order.customerPhone || '';
-  const message = order.customOrderText || order.customMessage || order.note || '';
-
-  if (photo) {
-    photoSnippet = `
-      <div style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
-        <img src="${photo}" style="width: 38px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid #e5e7eb;" />
-        <a href="${photo}" download="Order-${orderId}-CustomerPhoto.png" 
-           style="background: #059669; color: #fff; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-size: 0.72rem; font-weight: 700; display: inline-block;">
-          📥 Save
-        </a>
-      </div>
-    `;
-  }
-
-  return `
-    <tr>
-      <td>
-        <strong>${custName}</strong><br>
-        <small style="color: #6b7280;">${custPhone}</small>
-      </td>
-      <td>
-        <div>${order.categoryInfo || order.itemsSummary || 'Custom Art'}</div>
-        <small style="color: #9ca3af;">${orderId}</small>
-      </td>
-      <td>
-        <div style="font-size: 0.8rem;"><strong>Note:</strong> ${message ? message : '<span style="color:#9ca3af;">None</span>'}</div>
-        <div style="font-size: 0.8rem;"><strong>Wrap:</strong> ${order.giftWrap ? '<span style="color:#ff3366; font-weight:700;">Yes (+₹50)</span>' : 'No'}</div>
-        ${photoSnippet}
-      </td>
-      <td><strong>₹${order.itemPrice || order.totalPrice || order.discountPrice || ''}</strong></td>
-      <td><span style="font-size: 0.8rem; font-weight: 600;">${order.status || 'Pending'}</span></td>
-    </tr>
-  `;
-}
-
- window.updateOrderStatusDirect = function(orderIndex, newStatus) {
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      if (!orders[orderIndex]) return;
-
-      orders[orderIndex].status = newStatus;
-      localStorage.setItem('vyora_orders', JSON.stringify(orders));
-      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: 'updateStatus', orderId: orders[orderIndex].orderId, status: newStatus })
-      }).catch(() => {});
-      loadAdminDashboard();
-
-      if (newStatus === 'Shipped') {
-        if (confirm(`Order ${orders[orderIndex].orderId} marked as Shipped 🚚!\n\nSend the dispatch & tracking message to ${orders[orderIndex].customerName} on WhatsApp now?`)) {
-          sendDispatchWhatsApp(orderIndex);
-        }
-      }
-    };
-
-    window.sendDispatchWhatsApp = function(orderIndex) {
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      const o = orders[orderIndex];
-      if (!o) return;
-
-      const phoneRaw = (o.phone || '').replace(/[^0-9]/g, '');
-      const phoneClean = phoneRaw.length === 10 ? '91' + phoneRaw : phoneRaw;
-
-      const origin = window.location.origin;
-      const pathname = window.location.pathname.replace('admin.html', 'index.html');
-      const trackingLink = `${origin}${pathname}?track=${o.orderId}`;
-
-      const msg = `Hi ${o.customerName}, great news! Your VYORA order ${o.orderId} (${o.item}) has been carefully packed and dispatched! 🚚✨\n\nHere is your live tracking info:\n${trackingLink}\n\nThank you for shopping with VYORA! ❤️`;
-
-      window.open(`https://wa.me/${phoneClean}?text=${encodeURIComponent(msg)}`, '_blank');
-    };
-
     function renderOrdersTableRows() {
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      const tbody = document.getElementById('ordersTbody');
-      const query = (orderSearchInput ? orderSearchInput.value : '').trim().toLowerCase();
+      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      const tbody = document.getElementById("ordersTbody");
+      const q = (orderSearchInput ? orderSearchInput.value : "").trim().toLowerCase();
+      tbody.innerHTML = "";
 
-      tbody.innerHTML = '';
-
-      if (orders.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:30px; color:#9ca3af;">No customer orders placed yet.</td></tr>`;
-        if (searchMatchText) searchMatchText.textContent = '';
-        return;
-      }
-
-      const indexedOrders = orders.map((order, originalIndex) => ({ order, originalIndex })).reverse();
-
-      const filtered = indexedOrders.filter(({ order }) => {
-      const statusVal = order.status || 'Pending';
-        if (activeOrderStatusFilter !== 'ALL' && statusVal !== activeOrderStatusFilter) {
-          return false;
-        }
-        if (!query) return true;
-        const nameMatch = (order.customerName || '').toLowerCase().includes(query);
-        const phoneMatch = (order.phone || '').toLowerCase().includes(query);
-        const idMatch = (order.orderId || '').toLowerCase().includes(query);
-        const itemMatch = (order.item || '').toLowerCase().includes(query);
-        return nameMatch || phoneMatch || idMatch || itemMatch;
+      const filtered = orders.map((order, idx) => ({ order, idx })).reverse().filter(({ order }) => {
+        if (activeOrderStatusFilter !== "ALL" && (order.status || "Pending") !== activeOrderStatusFilter) return false;
+        if (!q) return true;
+        return [order.customerName, order.phone, order.orderId, order.item, order.customDeliveryDate]
+          .join(" ").toLowerCase().includes(q);
       });
 
-      if (searchMatchText) {
-        searchMatchText.textContent = query ? `Showing ${filtered.length} of ${orders.length} orders` : '';
-      }
-
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:30px; color:#9ca3af;">No orders found matching "${query}".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:28px; color:#94a3b8;">No orders found.</td></tr>`;
         return;
       }
 
-      filtered.forEach(({ order, originalIndex }) => {
-        const tr = document.createElement('tr');
-        const currentStatus = order.status || 'Pending';
+      filtered.forEach(({ order, idx }) => {
+        const st = order.status || "Pending";
+        const mapBtn = order.googleMapsLink
+          ? `<br><a href="${order.googleMapsLink}" target="_blank" style="color:#0284c7; font-size:0.76rem; font-weight:700;">📍 Open GPS Pin</a>`
+          : "";
 
-        let selectStyle = 'background:#fef3c7; color:#b45309; border:1px solid #fde68a;';
-        if (currentStatus === 'Crafting') selectStyle = 'background:#ffedd5; color:#c2410c; border:1px solid #fed7aa;';
-        else if (currentStatus === 'Shipped') selectStyle = 'background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd;';
-        else if (currentStatus === 'Delivered') selectStyle = 'background:#dcfce7; color:#15803d; border:1px solid #bbf7d0;';
-
-        const statusDropdownHtml = `
-          <div style="display:flex; align-items:center; gap:6px;">
-            <select onchange="updateOrderStatusDirect(${originalIndex}, this.value)" style="${selectStyle} padding:6px 8px; border-radius:20px; font-size:0.78rem; font-weight:700; cursor:pointer; width:auto;">
-              <option value="Pending" ${currentStatus === 'Pending' ? 'selected' : ''}>Pending</option>
-              <option value="Crafting" ${currentStatus === 'Crafting' ? 'selected' : ''}>In Preparation 🎨</option>
-              <option value="Shipped" ${currentStatus === 'Shipped' ? 'selected' : ''}>Shipped 🚚</option>
-              <option value="Delivered" ${currentStatus === 'Delivered' ? 'selected' : ''}>Completed ✅</option>
-            </select>
-            <button type="button" onclick="sendDispatchWhatsApp(${originalIndex})" title="Send Dispatch & Tracking on WhatsApp" style="background:#25d366; color:#fff; border:none; border-radius:8px; padding:6px 9px; font-size:0.8rem; font-weight:700; cursor:pointer; white-space:nowrap;">
-              📲 Notify
-            </button>
-          </div>
-        `;
-
-        const deliveryDisplay = order.customDeliveryDate ? 
-          `<strong style="color:#059669;">${order.customDeliveryDate}</strong>` : 
-          `<span style="color:#9ca3af; font-size:0.8rem;">Auto-scheduled</span>`;
-
-        const mapBtn = order.googleMapsLink ? 
-          `<div style="margin-top:4px;"><a href="${order.googleMapsLink}" target="_blank" style="display:inline-flex; align-items:center; gap:3px; background:#e0f2fe; color:#0284c7; padding:2px 8px; border-radius:4px; text-decoration:none; font-size:0.75rem; font-weight:700;">📍 Open Maps Pin</a></div>` : '';
-
+        const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td>${order.orderDate || '-'}</td>
-          <td><strong>${order.orderId || '-'}</strong></td>
-          <td>${statusDropdownHtml}</td>
-          <td>${deliveryDisplay}</td>
-          <td>${order.item || 'Item'}</td>
-          <td><strong style="color:#ff3366;">${order.customSelection || 'Standard'}</strong></td>
-          <td>${order.itemPrice || order.price || '-'}</td>
-          <td style="color:#0284c7; font-weight:600;">${order.deliveryFee || '₹0'}<br><small style="color:#6b7280;">${order.deliveryZone || ''}</small></td>
-          <td style="color:#059669; font-weight:700;">${order.price || '-'}</td>
-          <td><strong>${order.customerName || 'Customer'}</strong><br><a href="tel:${order.phone}" style="color:#ff3366; text-decoration:none;">📞 ${order.phone || '-'}</a></td>
-          <td style="max-width: 190px;">${order.address || '-'}${mapBtn}</td>
+          <td>${order.orderDate || "-"}</td>
+          <td><strong>${order.orderId}</strong></td>
+          <td>
+            <select onchange="updateOrderStatusDirect(${idx}, this.value)" style="padding:5px 8px; border-radius:16px; font-size:0.78rem; font-weight:700; width:auto;">
+              <option value="Pending" ${st === "Pending" ? "selected" : ""}>🟡 Pending</option>
+              <option value="Crafting" ${st === "Crafting" ? "selected" : ""}>🔪 Packing / Cutting</option>
+              <option value="Shipped" ${st === "Shipped" ? "selected" : ""}>🛵 Out for Delivery</option>
+              <option value="Delivered" ${st === "Delivered" ? "selected" : ""}>✅ Delivered</option>
+            </select>
+          </td>
+          <td><strong style="color:#ea580c;">${order.customDeliveryDate || "Morning Slot"}</strong></td>
+          <td>${order.item}</td>
+          <td>${order.customSelection || "Standard"}</td>
+          <td style="color:#15803d; font-weight:700;">${order.price}</td>
+          <td><strong>${order.customerName}</strong><br><a href="tel:${order.phone}" style="color:#15803d;">📞 ${order.phone}</a></td>
+          <td>${order.address}${mapBtn}</td>
           <td>
             <div class="actions-cell">
-              <button type="button" onclick="openInvoiceReceiptModal(${originalIndex})" style="background:#fff0f3; color:#ff3366; border:1px solid #ffccd5; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:700; font-size:0.82rem;">🧾 Receipt</button>
-              <button class="btn-ping-whatsapp" onclick="pingCustomerWhatsApp(${originalIndex})">💬 Ping Customer</button>
-              <button class="btn-edit" onclick="openEditOrder(${originalIndex})">Edit Order</button>
-              <button class="btn-delete" onclick="deleteOrder(${originalIndex})">Delete</button>
+              <button class="btn-ping-whatsapp" onclick="pingCustomerWhatsApp(${idx})">💬 WhatsApp</button>
+              <button class="btn-delete" onclick="deleteOrder(${idx})">Delete</button>
             </div>
           </td>
         `;
@@ -2027,568 +808,194 @@ function renderOrderRow(order) {
       });
     }
 
-    if (orderSearchInput) {
-      orderSearchInput.addEventListener('input', renderOrdersTableRows);
-    }
-    document.querySelectorAll('.order-filter-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        activeOrderStatusFilter = pill.getAttribute('data-status-filter') || 'ALL';
-        document.querySelectorAll('.order-filter-pill').forEach(p => {
-          p.style.outline = 'none';
-          p.style.transform = 'scale(1)';
-        });
-        pill.style.outline = '2.5px solid #22223b';
-        pill.style.transform = 'scale(1.04)';
+    if (orderSearchInput) orderSearchInput.addEventListener("input", renderOrdersTableRows);
+    document.querySelectorAll(".order-filter-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        activeOrderStatusFilter = pill.getAttribute("data-status-filter") || "ALL";
         renderOrdersTableRows();
       });
     });
 
-    window.openEditOrder = function(index) {
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      const order = orders[index];
-      if (!order) return;
-
-      editOrderIndex.value = index;
-      editOrderId.value = order.orderId || '';
-      editOrderStatus.value = order.status || 'Pending';
-      editItemPrice.value = order.itemPrice || order.price || '';
-      editDeliveryFee.value = order.deliveryFee || '₹70';
-      editCustomDeliveryDate.value = order.customDeliveryDate || '';
-      editCustName.value = order.customerName || '';
-      editCustPhone.value = order.phone || '';
-      editCustSelection.value = order.customSelection || '';
-      editCustNotes.value = order.specialNotes || '';
-      editCustAddress.value = order.address || '';
-      editGoogleMapsLink.value = order.googleMapsLink || '';
-
-      editOrderModal.style.display = 'flex';
+    window.updateOrderStatusDirect = function(idx, newStatus) {
+      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      if (!orders[idx]) return;
+      orders[idx].status = newStatus;
+      localStorage.setItem("mana_angadi_orders", JSON.stringify(orders));
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "updateStatus", orderId: orders[idx].orderId, status: newStatus })
+      }).catch(() => {});
+      loadAdminDashboard();
     };
 
-    closeEditOrderModalBtn.addEventListener('click', () => { editOrderModal.style.display = 'none'; });
+    window.pingCustomerWhatsApp = function(idx) {
+      const o = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]")[idx];
+      if (!o) return;
+      const phone = (o.phone || "").replace(/[^0-9]/g, "");
+      const fullPhone = phone.length === 10 ? "91" + phone : phone;
+      const msg = `Namaskaram ${o.customerName}! 🥬🍗\n\nUpdate from *MANA ANGADI (మన అంగడి)* for Order *${o.orderId}*:\n• *Status:* ${o.status || "Confirmed"}\n• *Slot:* ${o.customDeliveryDate || "Morning Slot"}\n• *Items:* ${o.item}\n• *Total:* ${o.price}\n\nThank you for ordering in Amalapuram!`;
+      window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+    };
 
-    editOrderForm.addEventListener('submit', (e) => {
+    window.deleteOrder = function(idx) {
+      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      const target = orders[idx];
+      if (!target || !confirm(`Delete order ${target.orderId}?`)) return;
+      orders.splice(idx, 1);
+      localStorage.setItem("mana_angadi_orders", JSON.stringify(orders));
+      const delIds = JSON.parse(localStorage.getItem("mana_angadi_deleted_ids") || "[]");
+      if (target.orderId && !delIds.includes(target.orderId)) {
+        delIds.push(target.orderId);
+        localStorage.setItem("mana_angadi_deleted_ids", JSON.stringify(delIds));
+      }
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "deleteOrder", orderId: target.orderId })
+      }).catch(() => {});
+      loadAdminDashboard();
+    };
+
+    const manualOrderModal = document.getElementById("manualOrderModal");
+    document.getElementById("openManualOrderModalBtn").addEventListener("click", () => {
+      document.getElementById("manualOrderId").value = "MA-" + Math.floor(100000 + Math.random() * 900000);
+      manualOrderModal.style.display = "flex";
+    });
+    document.getElementById("closeManualOrderModalBtn").addEventListener("click", () => manualOrderModal.style.display = "none");
+    document.getElementById("cancelManualOrderBtn").addEventListener("click", () => manualOrderModal.style.display = "none");
+
+    document.getElementById("manualOrderForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const index = parseInt(editOrderIndex.value);
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      if (index >= 0 && index < orders.length) {
-        const itemVal = parseInt(editItemPrice.value.replace(/[^0-9]/g, '')) || 0;
-        const deliveryVal = parseInt(editDeliveryFee.value.replace(/[^0-9]/g, '')) || 0;
-        const totalVal = itemVal + deliveryVal;
+      const itemCost = parseInt(document.getElementById("manualItemPrice").value, 10) || 0;
+      const delFee = parseInt(document.getElementById("manualDeliveryFee").value, 10) || 0;
+      const orderData = {
+        orderId: document.getElementById("manualOrderId").value,
+        status: "Pending",
+        customDeliveryDate: document.getElementById("manualDeliveryDate").value,
+        item: document.getElementById("manualCustomItemTitle").value.trim(),
+        category: "Phone / WhatsApp Order",
+        customSelection: "Direct Phone Order",
+        itemPrice: `₹${itemCost}`,
+        deliveryFee: `₹${delFee}`,
+        deliveryZone: "Amalapuram",
+        price: `₹${itemCost + delFee}`,
+        customerName: document.getElementById("manualCustName").value.trim(),
+        phone: document.getElementById("manualCustPhone").value.trim(),
+        address: document.getElementById("manualCustAddress").value.trim(),
+        payment: "COD",
+        orderDate: new Date().toLocaleDateString("en-IN")
+      };
 
-        orders[index].status = editOrderStatus.value;
-        orders[index].itemPrice = `₹${itemVal}`;
-        orders[index].deliveryFee = `₹${deliveryVal}`;
-        orders[index].price = `₹${totalVal}`;
-        orders[index].customDeliveryDate = editCustomDeliveryDate.value.trim();
-        orders[index].customerName = editCustName.value.trim();
-        orders[index].phone = editCustPhone.value.trim();
-        orders[index].customSelection = editCustSelection.value.trim();
-        orders[index].specialNotes = editCustNotes.value.trim();
-        orders[index].address = editCustAddress.value.trim();
-        orders[index].googleMapsLink = editGoogleMapsLink.value.trim();
+      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      orders.push(orderData);
+      localStorage.setItem("mana_angadi_orders", JSON.stringify(orders));
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderData)
+      }).catch(() => {});
 
-        localStorage.setItem('vyora_orders', JSON.stringify(orders));
-        if (GOOGLE_SHEET_WEBHOOK_URL) {
-          fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: 'editOrder', order: orders[index] })
-          }).catch(err => console.error("Edit order cloud sync failed:", err));
-        }
-        alert(`Order "${orders[index].orderId}" updated successfully! New Total: ₹${totalVal}`);
-        editOrderModal.style.display = 'none';
-        loadAdminDashboard();
-      }
+      manualOrderModal.style.display = "none";
+      document.getElementById("manualOrderForm").reset();
+      loadAdminDashboard();
     });
 
-   window.deleteOrder = function(index) {
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      const target = orders[index];
-      if (!target) return;
-
-      if (confirm(`Remove order "${target.orderId}" from both Admin Panel and Google Sheet?`)) {
-        const deletedOrderId = target.orderId;
-        orders.splice(index, 1);
-        localStorage.setItem('vyora_orders', JSON.stringify(orders));
-
-        if (deletedOrderId) {
-          const deletedIds = JSON.parse(localStorage.getItem('vyora_deleted_order_ids') || '[]');
-          if (!deletedIds.includes(deletedOrderId)) {
-            deletedIds.push(deletedOrderId);
-            localStorage.setItem('vyora_deleted_order_ids', JSON.stringify(deletedIds));
-          }
-        }
-
-        if (GOOGLE_SHEET_WEBHOOK_URL && deletedOrderId) {
-          fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: 'deleteOrder', orderId: deletedOrderId })
-          }).catch(err => console.error("Delete order cloud sync failed:", err));
-        }
-
-        loadAdminDashboard();
-      }
-    };
-
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      if (orders.length === 0) return alert("No orders to export!");
-
-      let csv = "data:text/csv;charset=utf-8,Order ID,Date,Status,Delivery Date,Item,Custom Choices,Item Cost,Delivery Fee,Zone,Grand Total,Customer,Phone,Address,Google Maps Pin\n";
-      orders.forEach(o => {
-        csv += `"${o.orderId || ''}","${o.orderDate || ''}","${o.status || 'Pending'}","${o.customDeliveryDate || 'Standard'}","${o.item || ''}","${o.customSelection || ''}","${o.itemPrice || ''}","${o.deliveryFee || ''}","${o.deliveryZone || ''}","${o.price || ''}","${o.customerName || ''}","${o.phone || ''}","${o.address || ''}","${o.googleMapsLink || ''}"\n`;
-      });
-      const link = document.createElement("a");
-      link.href = encodeURI(csv);
-      link.download = `vyora_orders_${new Date().toISOString().slice(0,10)}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    });
-    // ==========================================================================
-    // ⭐ ADMIN REVIEW MODERATION (DELETE BAD REVIEWS)
-    // ==========================================================================
-    const defaultStarterReviews = [
-      {
-        author: "Aruna V.",
-        stars: 5,
-        item: "Custom Walnut Cookies",
-        comment: "Ordered customized dark chocolate walnut cookies. Packed with whole nuts in every single bite, perfectly balanced sweetness!",
-        date: "2 days ago"
-      },
-      {
-        author: "Karthik R.",
-        stars: 5,
-        item: "Floral Fairy Bottle Art",
-        comment: "The warm fairy light floral bottle art arrived securely packed without a scratch. Looks magical on our nightstand!",
-        date: "1 week ago"
-      },
-      {
-        author: "Sneha P.",
-        stars: 5,
-        item: "Ocean Wave Resin Coasters",
-        comment: "The glassy 3D water finish on these coasters is stunning. Everyone who visits asks where I bought them.",
-        date: "2 weeks ago"
-      }
-    ];
-
-    function getAdminReviews() {
-      const stored = localStorage.getItem('vyora_customer_reviews');
-      if (stored === null) {
-        localStorage.setItem('vyora_customer_reviews', JSON.stringify(defaultStarterReviews));
-        return defaultStarterReviews;
-      }
-      return JSON.parse(stored);
+    function loadAdminDeliveryRule() {
+      const rule = JSON.parse(localStorage.getItem("mana_angadi_delivery_rule") || '{"enabled":true,"threshold":299}');
+      document.getElementById("freeDeliveryEnabled").checked = rule.enabled !== false;
+      document.getElementById("freeDeliveryThreshold").value = Number(rule.threshold) || 299;
     }
 
+    document.getElementById("adminDeliveryRuleForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rule = {
+        enabled: document.getElementById("freeDeliveryEnabled").checked,
+        threshold: parseInt(document.getElementById("freeDeliveryThreshold").value, 10) || 299
+      };
+      localStorage.setItem("mana_angadi_delivery_rule", JSON.stringify(rule));
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "syncDeliveryRule", deliveryRule: rule })
+      }).catch(() => {});
+      alert("✅ Delivery rule saved!");
+    });
+
+    function loadAdminPromoSettings() {
+      const s = JSON.parse(localStorage.getItem("mana_angadi_promo_settings") || '{"enabled":true,"code":"ANGADI10","type":"percent","value":10}');
+      document.getElementById("adminPromoToggle").checked = s.enabled !== false;
+      document.getElementById("adminPromoCode").value = s.code || "ANGADI10";
+      document.getElementById("adminPromoType").value = s.type || "percent";
+      document.getElementById("adminPromoValue").value = s.value || 10;
+    }
+
+    document.getElementById("adminPromoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const promo = {
+        enabled: document.getElementById("adminPromoToggle").checked,
+        code: document.getElementById("adminPromoCode").value.trim().toUpperCase(),
+        type: document.getElementById("adminPromoType").value,
+        value: parseInt(document.getElementById("adminPromoValue").value, 10) || 10,
+        label: "Special Amalapuram Basket Offer"
+      };
+      localStorage.setItem("mana_angadi_promo_settings", JSON.stringify(promo));
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "syncPromo", promo })
+      }).catch(() => {});
+      alert("✅ Promo code saved!");
+    });
+
     function loadAdminReviewsTable() {
-      const reviews = getAdminReviews();
-      const tbody = document.getElementById('reviewsAdminTbody');
-      const countEl = document.getElementById('totalReviewsCount');
-      if (countEl) countEl.textContent = reviews.length;
-      if (!tbody) return;
-
-      tbody.innerHTML = '';
-
-      if (reviews.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:#9ca3af;">No customer reviews submitted yet.</td></tr>`;
-        return;
-      }
-
-      reviews.forEach((rev, index) => {
-        const tr = document.createElement('tr');
-        const starsHtml = '★'.repeat(rev.stars) + '☆'.repeat(5 - rev.stars);
-
+      const reviews = JSON.parse(localStorage.getItem("mana_angadi_reviews") || "[]");
+      document.getElementById("totalReviewsCount").textContent = reviews.length;
+      const tbody = document.getElementById("reviewsAdminTbody");
+      tbody.innerHTML = "";
+      reviews.forEach((rev, idx) => {
+        const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td style="white-space:nowrap; font-size:0.82rem; color:#6b7280;">${rev.date || 'Recent'}</td>
-          <td><strong>${rev.author || 'Anonymous'}</strong></td>
-          <td style="color:#f59e0b; font-size:1.1rem; white-space:nowrap;">${starsHtml}</td>
-          <td><span style="background:#fff0f3; color:#ff3366; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:6px;">${rev.item || 'Storewide'}</span></td>
-          <td style="max-width:380px; font-size:0.88rem; color:#4a5568; line-height:1.5;">"${rev.comment}"</td>
-          <td>
-            <button class="btn-delete" onclick="deleteCustomerReview(${index})" style="background:#fee2e2; color:#dc2626; border:none; padding:7px 14px; border-radius:6px; font-weight:600; cursor:pointer;">
-              🗑️ Delete Review
-            </button>
-          </td>
+          <td>${rev.date || "Recent"}</td>
+          <td><strong>${rev.author}</strong></td>
+          <td style="color:#f59e0b;">${"★".repeat(rev.stars || 5)}</td>
+          <td>${rev.item || "-"}</td>
+          <td>${rev.comment}</td>
+          <td><button class="btn-delete" onclick="deleteCustomerReview(${idx})">Delete</button></td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    window.deleteCustomerReview = function(index) {
-      const reviews = getAdminReviews();
-      const target = reviews[index];
-      if (!target) return;
-
-      if (confirm(`Are you sure you want to delete the review by "${target.author}"?\n\nComment: "${target.comment}"`)) {
-        reviews.splice(index, 1);
-        localStorage.setItem('vyora_customer_reviews', JSON.stringify(reviews));
-        fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: 'syncReviews', reviews: reviews })
-        }).catch(err => console.error("Review cloud sync failed:", err));
-        alert("✅ Review deleted successfully!");
-        loadAdminReviewsTable();
-      }
-    };
-    // ==========================================================================
-    // 🎟️ ADMIN PROMO CODE & DISCOUNT CAMPAIGN LOGIC
-    // ==========================================================================
-    const adminPromoToggle = document.getElementById('adminPromoToggle');
-    const promoToggleSlider = document.getElementById('promoToggleSlider');
-    const promoToggleStatusText = document.getElementById('promoToggleStatusText');
-    const adminPromoForm = document.getElementById('adminPromoForm');
-    const adminPromoCode = document.getElementById('adminPromoCode');
-    const adminPromoType = document.getElementById('adminPromoType');
-    const adminPromoValue = document.getElementById('adminPromoValue');
-    const adminPromoLabel = document.getElementById('adminPromoLabel');
-
-    function getPromoSettings() {
-      const saved = localStorage.getItem('vyora_promo_settings');
-      if (saved) return JSON.parse(saved);
-      return {
-        enabled: true,
-        code: "VYORA10",
-        type: "percent",
-        value: 10,
-        label: "10% OFF on your entire order"
-      };
-    }
-
-    function savePromoSettings(settings) {
-      localStorage.setItem('vyora_promo_settings', JSON.stringify(settings));
-      if (GOOGLE_SHEET_WEBHOOK_URL) {
-        fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: 'syncPromo', promo: settings })
-        }).catch(err => console.error("Promo cloud sync failed:", err));
-      }
-    }
-
-    function updatePromoToggleUI(isEnabled) {
-      if (adminPromoToggle) adminPromoToggle.checked = isEnabled;
-      if (promoToggleSlider) {
-        promoToggleSlider.style.backgroundColor = isEnabled ? '#059669' : '#cbd5e1';
-      }
-      if (promoToggleStatusText) {
-        promoToggleStatusText.textContent = isEnabled ? 'ACTIVE (ON)' : 'INACTIVE (OFF)';
-        promoToggleStatusText.style.color = isEnabled ? '#059669' : '#dc2626';
-      }
-      if (adminPromoForm) {
-        adminPromoForm.style.opacity = isEnabled ? '1' : '0.5';
-      }
-    }
-
-    function loadAdminPromoSettings() {
-      const settings = getPromoSettings();
-      updatePromoToggleUI(settings.enabled);
-
-      if (adminPromoCode) adminPromoCode.value = settings.code || "VYORA10";
-      if (adminPromoType) adminPromoType.value = settings.type || "percent";
-      if (adminPromoValue) adminPromoValue.value = settings.value || 10;
-      if (adminPromoLabel) adminPromoLabel.value = settings.label || "";
-    }
-
-    if (adminPromoToggle) {
-      adminPromoToggle.addEventListener('change', (e) => {
-        const settings = getPromoSettings();
-        settings.enabled = e.target.checked;
-        savePromoSettings(settings);
-        updatePromoToggleUI(settings.enabled);
-        alert(settings.enabled ? "✅ Promo codes are now ENABLED on storefront!" : "🛑 Promo codes are now DISABLED and hidden on storefront!");
-      });
-    }
-
-    if (adminPromoForm) {
-      adminPromoForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const settings = getPromoSettings();
-        const codeVal = adminPromoCode.value.trim().toUpperCase();
-        const typeVal = adminPromoType.value;
-        const numVal = parseInt(adminPromoValue.value) || 0;
-        let labelVal = adminPromoLabel.value.trim();
-
-        if (!labelVal) {
-          labelVal = typeVal === 'percent' ? `${numVal}% OFF on your entire order` : `Flat ₹${numVal} Instant Discount`;
-        }
-
-        settings.code = codeVal;
-        settings.type = typeVal;
-        settings.value = numVal;
-        settings.label = labelVal;
-
-        savePromoSettings(settings);
-        alert(`✅ Promo Code "${codeVal}" saved successfully!`);
-      });
-    }
-    // ==========================================================================
-    // 🧾 ONE-CLICK PRINTABLE / SHAREABLE VYORA INVOICE IMAGE GENERATOR
-    // ==========================================================================
-    let currentInvoiceDataUrl = '';
-    let currentInvoiceFileName = 'VYORA-Receipt.png';
-
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-      const words = String(text || '').split(' ');
-      let line = '';
-      let currentY = y;
-
-      for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + ' ';
-        const metrics = ctx.measureText(testLine);
-        if (metrics.width > maxWidth && n > 0) {
-          ctx.fillText(line.trim(), x, currentY);
-          line = words[n] + ' ';
-          currentY += lineHeight;
-        } else {
-          line = testLine;
-        }
-      }
-      ctx.fillText(line.trim(), x, currentY);
-      return currentY + lineHeight;
-    }
-
-    window.openInvoiceReceiptModal = function(orderIndex) {
-      const orders = JSON.parse(localStorage.getItem('vyora_orders') || '[]');
-      const o = orders[orderIndex];
-      if (!o) return;
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 760;
-      canvas.height = 1040;
-      const ctx = canvas.getContext('2d');
-
-      // Card Background
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Top Brand Header Banner
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
-      grad.addColorStop(0, '#ff3366');
-      grad.addColorStop(1, '#ff758c');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, 165);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 44px Georgia, serif';
-      ctx.fillText('VYORA', 44, 72);
-
-      ctx.font = 'bold 16px Arial, sans-serif';
-      ctx.fillText('SHOP • CREATE • CELEBRATE', 46, 102);
-
-      ctx.font = '15px Arial, sans-serif';
-      ctx.fillStyle = '#ffe4e6';
-      ctx.fillText('100% Homecrafted Art & Gourmet Treats • Kakinada, AP', 46, 134);
-
-      // Right Side Invoice Label
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'right';
-      ctx.font = 'bold 24px Arial, sans-serif';
-      ctx.fillText('ORDER RECEIPT', canvas.width - 44, 68);
-      ctx.font = 'bold 18px Arial, sans-serif';
-      ctx.fillText(o.orderId || 'VY-ORDER', canvas.width - 44, 100);
-      ctx.font = '15px Arial, sans-serif';
-      ctx.fillText(`Date: ${o.orderDate || new Date().toLocaleDateString('en-IN')}`, canvas.width - 44, 130);
-      ctx.textAlign = 'left';
-
-      // Payment & Status Pill Row
-      const isPaid = (o.payment || '').toLowerCase().includes('upi') || (o.payment || '').toLowerCase().includes('paid');
-      ctx.fillStyle = isPaid ? '#dcfce7' : '#fef3c7';
-      ctx.fillRect(44, 192, 310, 44);
-      ctx.fillStyle = isPaid ? '#15803d' : '#b45309';
-      ctx.font = 'bold 16px Arial, sans-serif';
-      ctx.fillText(isPaid ? '✓ PAYMENT VERIFIED (PAID)' : `PAYMENT: ${o.payment || 'COD'}`, 60, 220);
-
-      ctx.fillStyle = '#fff0f3';
-      ctx.fillRect(374, 192, 342, 44);
-      ctx.fillStyle = '#ff3366';
-      ctx.fillText(`STATUS: ${(o.status || 'Confirmed').toUpperCase()}`, 392, 220);
-
-      // Customer & Shipping Section
-      let y = 282;
-      ctx.fillStyle = '#6b7280';
-      ctx.font = 'bold 14px Arial, sans-serif';
-      ctx.fillText('BILLED & SHIPPED TO:', 44, y);
-
-      y += 28;
-      ctx.fillStyle = '#111827';
-      ctx.font = 'bold 22px Arial, sans-serif';
-      ctx.fillText(`${o.customerName || 'Customer'}  (${o.phone || ''})`, 44, y);
-
-      y += 28;
-      ctx.fillStyle = '#374151';
-      ctx.font = '17px Arial, sans-serif';
-      y = wrapCanvasText(ctx, o.address || 'Local Pickup - Kakinada', 44, y, 670, 24);
-
-      // Divider
-      y += 12;
-      ctx.strokeStyle = '#e5e7eb';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(44, y);
-      ctx.lineTo(canvas.width - 44, y);
-      ctx.stroke();
-
-      // Item Details Box
-      y += 34;
-      ctx.fillStyle = '#6b7280';
-      ctx.font = 'bold 14px Arial, sans-serif';
-      ctx.fillText('HANDCRAFTED ITEM & CUSTOMIZATION:', 44, y);
-
-      y += 30;
-      ctx.fillStyle = '#111827';
-      ctx.font = 'bold 21px Arial, sans-serif';
-      y = wrapCanvasText(ctx, o.item || 'Custom VYORA Creation', 44, y, 670, 28);
-
-      y += 6;
-      ctx.fillStyle = '#ff3366';
-      ctx.font = 'bold 17px Arial, sans-serif';
-      y = wrapCanvasText(ctx, `Preferences: ${o.customSelection || 'Standard'}`, 44, y, 670, 24);
-
-      if (o.customDeliveryDate) {
-        y += 6;
-        ctx.fillStyle = '#059669';
-        ctx.font = 'bold 16px Arial, sans-serif';
-        ctx.fillText(`Est. Delivery: ${o.customDeliveryDate}`, 44, y);
-        y += 26;
-      }
-
-      // Billing Totals Box
-      y = Math.max(y + 24, 670);
-      ctx.fillStyle = '#fff8f9';
-      ctx.fillRect(44, y, canvas.width - 88, 175);
-      ctx.strokeStyle = '#ffccd5';
-      ctx.strokeRect(44, y, canvas.width - 88, 175);
-
-      ctx.fillStyle = '#374151';
-      ctx.font = '18px Arial, sans-serif';
-      ctx.fillText('Item Subtotal:', 68, y + 42);
-      ctx.textAlign = 'right';
-      ctx.fillText(o.itemPrice || o.price || '₹0', canvas.width - 68, y + 42);
-
-      ctx.textAlign = 'left';
-      ctx.fillText(`Delivery Fee (${o.deliveryZone || 'Shipping'}):`, 68, y + 80);
-      ctx.textAlign = 'right';
-      ctx.fillText(o.deliveryFee || '₹0', canvas.width - 68, y + 80);
-
-      // Grand Total Line
-      ctx.strokeStyle = '#ffccd5';
-      ctx.beginPath();
-      ctx.moveTo(68, y + 104);
-      ctx.lineTo(canvas.width - 68, y + 104);
-      ctx.stroke();
-
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#111827';
-      ctx.font = 'bold 24px Arial, sans-serif';
-      ctx.fillText('GRAND TOTAL:', 68, y + 146);
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#059669';
-      ctx.fillText(o.price || '₹0', canvas.width - 68, y + 146);
-      ctx.textAlign = 'left';
-
-      // Footer
-      ctx.fillStyle = '#6b7280';
-      ctx.font = '15px Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Thank you for supporting homecrafted art & fresh baking! ❤️', canvas.width / 2, 945);
-      ctx.font = 'bold 15px Arial, sans-serif';
-      ctx.fillStyle = '#ff3366';
-      ctx.fillText('Instagram: @vyora_scc  |  WhatsApp: +91 94913 96383', canvas.width / 2, 976);
-      ctx.textAlign = 'left';
-
-      currentInvoiceDataUrl = canvas.toDataURL('image/png');
-      currentInvoiceFileName = `VYORA-Receipt-${o.orderId || 'Order'}.png`;
-
-      const previewImg = document.getElementById('generatedInvoicePreviewImg');
-      const modal = document.getElementById('invoiceReceiptModal');
-      if (previewImg) previewImg.src = currentInvoiceDataUrl;
-      if (modal) modal.style.display = 'flex';
+    window.deleteCustomerReview = function(idx) {
+      const reviews = JSON.parse(localStorage.getItem("mana_angadi_reviews") || "[]");
+      if (!confirm("Delete this review?")) return;
+      reviews.splice(idx, 1);
+      localStorage.setItem("mana_angadi_reviews", JSON.stringify(reviews));
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "syncReviews", reviews })
+      }).catch(() => {});
+      loadAdminReviewsTable();
     };
 
-    document.getElementById('downloadInvoicePngBtn').addEventListener('click', () => {
-      if (!currentInvoiceDataUrl) return;
-      const a = document.createElement('a');
-      a.href = currentInvoiceDataUrl;
-      a.download = currentInvoiceFileName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    });
-
-    document.getElementById('shareInvoiceMobileBtn').addEventListener('click', async () => {
-      if (!currentInvoiceDataUrl) return;
-      try {
-        const res = await fetch(currentInvoiceDataUrl);
-        const blob = await res.blob();
-        const file = new File([blob], currentInvoiceFileName, { type: 'image/png' });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: 'VYORA Order Receipt',
-            text: 'Here is your VYORA order receipt! ❤️',
-            files: [file]
-          });
-          return;
-        }
-      } catch (err) {}
-
-      // Fallback on desktop browsers: download PNG so you can drop it into WhatsApp Web
-      document.getElementById('downloadInvoicePngBtn').click();
-      alert('📥 Invoice PNG saved! You can now attach it directly in your WhatsApp chat.');
-    });
-
-    document.getElementById('printInvoiceSlipBtn').addEventListener('click', () => {
-      if (!currentInvoiceDataUrl) return;
-      const printWin = window.open('', '_blank');
-      printWin.document.write(`<html><body style="margin:0;display:flex;justify-content:center;"><img src="${currentInvoiceDataUrl}" style="max-width:100%;height:auto;" onload="window.print();window.close();"/></body></html>`);
-      printWin.document.close();
-    });
-    function loadAdminDeliveryRule() {
-      const rule = JSON.parse(localStorage.getItem('vyora_free_delivery_rule') || '{"enabled":true,"threshold":499}');
-      const enabledEl = document.getElementById('freeDeliveryEnabled');
-      const thresholdEl = document.getElementById('freeDeliveryThreshold');
-      if (enabledEl) enabledEl.checked = rule.enabled !== false;
-      if (thresholdEl) thresholdEl.value = Number(rule.threshold) || 499;
-    }
-
-    const adminDeliveryRuleForm = document.getElementById('adminDeliveryRuleForm');
-    if (adminDeliveryRuleForm) {
-      adminDeliveryRuleForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const enabled = document.getElementById('freeDeliveryEnabled').checked;
-        const threshold = Math.max(50, parseInt(document.getElementById('freeDeliveryThreshold').value, 10) || 499);
-        const btn = document.getElementById('saveDeliveryRuleBtn');
-
-        const ruleObj = { enabled, threshold };
-        localStorage.setItem('vyora_free_delivery_rule', JSON.stringify(ruleObj));
-
-        btn.disabled = true;
-        btn.textContent = 'Saving...';
-
-        try {
-          await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'syncDeliveryRule', deliveryRule: ruleObj })
-          });
-          alert(`✅ Free Local Delivery rule updated!\nStatus: ${enabled ? 'ON' : 'OFF'}\nThreshold: ₹${threshold}`);
-        } catch (err) {
-          alert('Saved locally, but could not sync to Google Sheet.');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'Save Delivery Rule 🚚';
-        }
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      if (orders.length === 0) return alert("No orders to export!");
+      let csv = "data:text/csv;charset=utf-8,Order ID,Date,Status,Delivery Slot,Items,Preferences,Total,Customer,Phone,Address\n";
+      orders.forEach(o => {
+        csv += `"${o.orderId}","${o.orderDate}","${o.status}","${o.customDeliveryDate}","${o.item}","${o.customSelection}","${o.price}","${o.customerName}","${o.phone}","${o.address}"\n`;
       });
-    }
-    if (sessionStorage.getItem('vyora_admin_logged') === 'true') {
+      const link = document.createElement("a");
+      link.href = encodeURI(csv);
+      link.download = `mana_angadi_orders_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    if (sessionStorage.getItem("mana_angadi_admin_logged") === "true") {
       unlockDashboard();
     }
   </script>
