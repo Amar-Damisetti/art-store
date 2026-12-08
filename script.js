@@ -1,25 +1,16 @@
-// ==========================================================================
-// INTIBUTTA (ఇంటిబుట్ట) - Amalapuram Fresh Market Store Engine
-// ==========================================================================
-
 const STORE_WHATSAPP_NUMBER = "919491396383";
 const STORE_UPI_ID = "7842161638@ibl";
 const STORE_UPI_NAME = "INTIBUTTA";
-
-// Google Apps Script Web App URL
 const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzHfZ1iBj5eNPNeZi_hBTSLijoKjAnsFTbd0m54dS5fFxYAhYDdD9M2w4ezQJjI5vFVUg/exec";
+const AMALAPURAM_LOCAL_PINCODES = ["533201", "533202", "533210", "533211", "533212", "533213", "533214", "533215", "533220", "533221", "533222"];
 
-const AMALAPURAM_LOCAL_PINCODES = [
-  "533201", "533202", "533210", "533211", "533212", "533213", "533214", "533215", "533220", "533221", "533222"
-];
-
-// ==========================================================================
-// ENGLISH / TELUGU BILINGUAL DICTIONARY
-// ==========================================================================
 let currentLang = localStorage.getItem("intibutta_lang") || "en";
 
 const I18N_DICT = {
   en: {
+    pwaTitle: "Install INTIBUTTA App",
+    pwaSub: "Morning & evening Amalapuram delivery",
+    pwaInstallBtn: "Install",
     brandTitle: "INTIBUTTA",
     brandTagline: "ఇంటిబుట్ట • AMALAPURAM FRESH",
     navHome: "Home",
@@ -28,6 +19,12 @@ const I18N_DICT = {
     navSlots: "Delivery Timings",
     navReviews: "Reviews",
     navTrack: "📍 Track Order",
+    navTrackShort: "Track",
+    mobNavHome: "🏠 Home",
+    mobNavCat: "🥬 Vegetables, Fruits, Meat & Groceries",
+    mobNavShop: "🛒 Today's Fresh Stock",
+    mobNavSlots: "🛵 Morning & Evening Slots",
+    mobNavRev: "⭐ Customer Reviews",
     cartLabel: "Butta",
     cartSub: "YOUR INTIBUTTA BASKET",
     cartTitle: "Combined Order Basket",
@@ -54,6 +51,9 @@ const I18N_DICT = {
     catGroc: "Groceries",
     marketSub: "AMALAPURAM DAILY ESSENTIALS",
     marketHeading: "Today's Fresh Market",
+    sortFeatured: "✨ Sort: Daily Essentials",
+    sortLowHigh: "💰 Price: Low to High",
+    sortHighLow: "💎 Price: High to Low",
     slotTag: "AMALAPURAM BATCH DELIVERY TIMINGS",
     slotTitle: "Two Fresh Delivery Windows Every Day",
     morningSlotTitle: "🌅 Morning Fresh Slot (7:30 AM – 10:30 AM)",
@@ -65,9 +65,75 @@ const I18N_DICT = {
     revPromptTitle: "Ordered from INTIBUTTA?",
     revPromptSub: "Rate our freshness and delivery timing to help neighbors in Amalapuram.",
     btnWriteReview: "✍️ Write a Review",
-    couponPill: "Offer Code"
+    revRatingLabel: "Your Rating *",
+    revNameLabel: "Your Name *",
+    revItemsLabel: "Items Ordered",
+    revCommentLabel: "Your Review *",
+    btnCancel: "Cancel",
+    btnPostReview: "Post Review ⭐",
+    footerTitle: "INTIBUTTA — ఇంటిబుట్ట",
+    footerLoc: "Amalapuram, Konaseema District, AP (533201)",
+    footerCopy: "© 2026 INTIBUTTA. Fresh Vegetables, Fruits, Meat & Daily Groceries.",
+    qvLocalBadge: "📍 Amalapuram Local Delivery (533201 & nearby areas) • Morning & Evening Slots",
+    qvWeightLabel: "⚖️ Select Weight / Pack Size:",
+    qvQtyLabel: "🔢 Quantity:",
+    qvCutLabel: "🔪 Select Cut Style / Cleaning Preference:",
+    qvFreshPrefLabel: "🌿 Freshness Preference:",
+    qvPrefRegular: "✅ Standard Fresh",
+    qvPrefFirm: "🌱 Firm / Next-Day Use",
+    qvNoteLabel: "✍️ Kitchen / Cutting Note (Optional):",
+    qvSelectedLabel: "Selected Option:",
+    qvSoldOutMsg: "🚫 Out of Stock for Today — Message on WhatsApp for tomorrow morning's batch!",
+    qvAddBasketBtn: "🛒 Add to Intibutta (Combine Items)",
+    qvBuyNowBtn: "⚡ Order Now (Single Item Checkout)",
+    qvWhatsappBtn: "💬 Quick Order on WhatsApp",
+    coTag: "INTIBUTTA AMALAPURAM CHECKOUT",
+    coTitle: "Delivery Slot & Order Summary",
+    coStep1Slot: "⏰ 1. Choose Preferred Delivery Slot *",
+    coSlotMorning: "🌅 Morning Fresh Slot (7:30 AM – 10:30 AM)",
+    coSlotEvening: "🌆 Evening Market Slot (5:00 PM – 8:00 PM)",
+    coStep2Addr: "2. Contact & Amalapuram Address",
+    coGpsBtn: "📍 Drop GPS Pin",
+    coNameLabel: "Full Name *",
+    coPhoneLabel: "Mobile Number *",
+    coStreetLabel: "Door No., Street / Colony, Landmark *",
+    coCityLabel: "Town / Village *",
+    coPinLabel: "Pincode *",
+    coStep3Area: "3. Amalapuram Delivery Area",
+    coAreaWarn: "📍 <strong>Amalapuram Service Area Only:</strong> We currently deliver fresh vegetables, fruits, meat & groceries across Amalapuram & nearby villages (533201–533222).",
+    coZoneTown: "🛵 Amalapuram Town (Within 5 km) — +₹25",
+    coZoneVillage: "🏍️ Nearby Villages (Edarapalli, Indupalli, Bandarulanka) — +₹40",
+    coZonePickup: "🏬 Self Pickup (Amalapuram) — ₹0 Free",
+    coItemsSubtotal: "Items Subtotal:",
+    coDelFee: "Delivery Fee:",
+    coPromoLabel: "Have a Promo Code?",
+    coApplyBtn: "Apply",
+    coDiscount: "Coupon Discount:",
+    coGrandTotal: "Grand Total:",
+    coStep4Pay: "4. Payment Method",
+    coPayCod: "Cash / UPI at Doorstep (COD)",
+    coPayUpi: "Pay Now via UPI (PhonePe / GPay / Paytm)",
+    coUpiTapHint: "Tap your UPI app to pay now:",
+    coUpiScanHint: "Scan QR code with any UPI app",
+    coSubmitBtn: "Confirm & Place Order 🛵",
+    coVerifyingTitle: "Verifying Your Payment...",
+    coVerifyingSub: "Generating your INTIBUTTA order receipt.",
+    coWhatsappBtn: "💬 WhatsApp",
+    coTrackBtn: "📍 Track",
+    trTag: "LIVE DELIVERY TRACKER",
+    trTitle: "Track Your Intibutta",
+    trSearchBtn: "Track 🔍",
+    trNotFound: "No active orders found matching that ID or phone number.",
+    couponPill: "Offer Code",
+    vouchTitle: "Amalapuram Special Offer!",
+    vouchUseCode: "USE CODE AT CHECKOUT",
+    vouchCopyBtn: "📋 Copy Code & Shop",
+    vouchCopied: '✅ Code copied! Paste & click "Apply" at checkout.'
   },
   te: {
+    pwaTitle: "ఇంటిబుట్ట యాప్ ఇన్‌స్టాల్ చేయండి",
+    pwaSub: "అమలాపురంలో ఉదయం & సాయంత్రం డెలివరీ",
+    pwaInstallBtn: "ఇన్‌స్టాల్",
     brandTitle: "ఇంటిబుట్ట",
     brandTagline: "INTIBUTTA • అమలాపురం తాజా మార్కెట్",
     navHome: "హోమ్",
@@ -76,6 +142,12 @@ const I18N_DICT = {
     navSlots: "డెలివరీ సమయాలు",
     navReviews: "అభిప్రాయాలు",
     navTrack: "📍 ఆర్డర్ ట్రాక్",
+    navTrackShort: "ట్రాక్",
+    mobNavHome: "🏠 హోమ్",
+    mobNavCat: "🥬 కూరగాయలు, పండ్లు, మాంసం & కిరాణా",
+    mobNavShop: "🛒 నేటి తాజా సరుకులు",
+    mobNavSlots: "🛵 ఉదయం & సాయంత్రం స్లాట్లు",
+    mobNavRev: "⭐ కస్టమర్ అభిప్రాయాలు",
     cartLabel: "బుట్ట",
     cartSub: "మీ ఇంటిబుట్ట జాబితా",
     cartTitle: "మీ ఆర్డర్ బుట్ట",
@@ -102,6 +174,9 @@ const I18N_DICT = {
     catGroc: "కిరాణా",
     marketSub: "అమలాపురం రోజువారీ అవసరాలు",
     marketHeading: "నేటి తాజా మార్కెట్",
+    sortFeatured: "✨ వరుస: ముఖ్యమైనవి",
+    sortLowHigh: "💰 ధర: తక్కువ నుండి ఎక్కువ",
+    sortHighLow: "💎 ధర: ఎక్కువ నుండి తక్కువ",
     slotTag: "అమలాపురం డెలివరీ సమయాలు",
     slotTitle: "ప్రతిరోజూ రెండు డెలివరీ స్లాట్లు",
     morningSlotTitle: "🌅 ఉదయం స్లాట్ (7:30 AM – 10:30 AM)",
@@ -113,7 +188,70 @@ const I18N_DICT = {
     revPromptTitle: "ఇంటిబుట్టలో ఆర్డర్ చేశారా?",
     revPromptSub: "మా సరుకుల నాణ్యత మరియు డెలివరీ గురించి మీ అభిప్రాయం తెలపండి.",
     btnWriteReview: "✍️ అభిప్రాయం రాయండి",
-    couponPill: "ఆఫర్ కోడ్"
+    revRatingLabel: "మీ రేటింగ్ *",
+    revNameLabel: "మీ పేరు *",
+    revItemsLabel: "కొన్న సరుకులు",
+    revCommentLabel: "మీ అభిప్రాయం *",
+    btnCancel: "రద్దు చేయండి",
+    btnPostReview: "అభిప్రాయం పంపండి ⭐",
+    footerTitle: "ఇంటిబుట్ట — INTIBUTTA",
+    footerLoc: "అమలాపురం, కోనసీమ జిల్లా, ఆంధ్రప్రదేశ్ (533201)",
+    footerCopy: "© 2026 ఇంటిబుట్ట (INTIBUTTA). తాజా కూరగాయలు, పండ్లు, మాంసం & కిరాణా సరుకులు.",
+    qvLocalBadge: "📍 అమలాపురం లోకల్ డెలివరీ (533201 & పరిసర ప్రాంతాలు) • ఉదయం & సాయంత్రం స్లాట్లు",
+    qvWeightLabel: "⚖️ బరువు / ప్యాక్ సైజు ఎంచుకోండి:",
+    qvQtyLabel: "🔢 పరిమాణం (Quantity):",
+    qvCutLabel: "🔪 కటింగ్ రకం ఎంచుకోండి:",
+    qvFreshPrefLabel: "🌿 తాజాదనం ఎంపిక:",
+    qvPrefRegular: "✅ సాధారణ తాజా ఎంపిక",
+    qvPrefFirm: "🌱 రేపటి వంట కోసం (గట్టివి)",
+    qvNoteLabel: "✍️ వంట / కటింగ్ సూచన (ఐచ్ఛికం):",
+    qvSelectedLabel: "మీరు ఎంచుకున్నవి:",
+    qvSoldOutMsg: "🚫 నేటి స్టాక్ అయిపోయింది — రేపు ఉదయం బ్యాచ్ కోసం WhatsApp లో మెసేజ్ చేయండి!",
+    qvAddBasketBtn: "🛒 ఇంటిబుట్టలో వేయండి (మరిన్ని జత చేయండి)",
+    qvBuyNowBtn: "⚡ ఇప్పుడే ఆర్డర్ చేయండి",
+    qvWhatsappBtn: "💬 WhatsApp లో ఆర్డర్ చేయండి",
+    coTag: "ఇంటిబుట్ట అమలాపురం చెకౌట్",
+    coTitle: "డెలివరీ స్లాట్ & ఆర్డర్ వివరాలు",
+    coStep1Slot: "⏰ 1. డెలివరీ స్లాట్ ఎంచుకోండి *",
+    coSlotMorning: "🌅 ఉదయం స్లాట్ (7:30 AM – 10:30 AM)",
+    coSlotEvening: "🌆 సాయంత్రం స్లాట్ (5:00 PM – 8:00 PM)",
+    coStep2Addr: "2. మీ పేరు & అమలాపురం చిరునామా",
+    coGpsBtn: "📍 GPS లొకేషన్ పిన్",
+    coNameLabel: "పూర్తి పేరు *",
+    coPhoneLabel: "మొబైల్ నంబర్ *",
+    coStreetLabel: "ఇంటి నంబర్, వీధి / కాలనీ, గుర్తు *",
+    coCityLabel: "పట్టణం / గ్రామం *",
+    coPinLabel: "పిన్‌కోడ్ *",
+    coStep3Area: "3. అమలాపురం డెలివరీ ప్రాంతం",
+    coAreaWarn: "📍 <strong>అమలాపురం ప్రాంతానికి మాత్రమే:</strong> మేము ప్రస్తుతం అమలాపురం & సమీప గ్రామాలకు (533201–533222) మాత్రమే డెలివరీ చేస్తున్నాము.",
+    coZoneTown: "🛵 అమలాపురం టౌన్ (5 కి.మీ లోపు) — +₹25",
+    coZoneVillage: "🏍️ సమీప గ్రామాలు (ఎడరపల్లి, ఇందుపల్లి, బండారులంక) — +₹40",
+    coZonePickup: "🏬 నేరుగా స్టోర్ నుండి తీసుకోవడం — ₹0 ఉచితం",
+    coItemsSubtotal: "సరుకుల మొత్తం ధర:",
+    coDelFee: "డెలివరీ ఛార్జీ:",
+    coPromoLabel: "ఆఫర్ కోడ్ ఉందా?",
+    coApplyBtn: "వర్తించు",
+    coDiscount: "కూపన్ తగ్గింపు:",
+    coGrandTotal: "మొత్తం చెల్లించాల్సిన ధర:",
+    coStep4Pay: "4. చెల్లింపు విధానం",
+    coPayCod: "డెలివరీ సమయంలో నగదు / UPI (COD)",
+    coPayUpi: "ఇప్పుడే UPI ద్వారా చెల్లించండి (PhonePe / GPay)",
+    coUpiTapHint: "చెల్లించడానికి మీ UPI యాప్‌పై నొక్కండి:",
+    coUpiScanHint: "ఏదైనా UPI యాప్‌తో QR స్కాన్ చేయండి",
+    coSubmitBtn: "ఆర్డర్ నిర్ధారించండి 🛵",
+    coVerifyingTitle: "చెల్లింపు పరిశీలించబడుతోంది...",
+    coVerifyingSub: "మీ ఇంటిబుట్ట రసీదు సిద్ధమవుతోంది.",
+    coWhatsappBtn: "💬 వాట్సాప్",
+    coTrackBtn: "📍 ట్రాక్",
+    trTag: "లైవ్ డెలివరీ ట్రాకర్",
+    trTitle: "మీ ఇంటిబుట్ట ఆర్డర్ ట్రాక్ చేయండి",
+    trSearchBtn: "ట్రాక్ 🔍",
+    trNotFound: "ఈ ఆర్డర్ ID లేదా ఫోన్ నంబర్‌తో ఆర్డర్లు ఏవీ కనుగొనబడలేదు.",
+    couponPill: "ఆఫర్ కోడ్",
+    vouchTitle: "అమలాపురం ప్రత్యేక ఆఫర్!",
+    vouchUseCode: "చెకౌట్ వద్ద ఈ కోడ్ వాడండి",
+    vouchCopyBtn: "📋 కోడ్ కాపీ చేసి షాపింగ్ చేయండి",
+    vouchCopied: '✅ కోడ్ కాపీ అయింది! ఆర్డర్ ఫారమ్‌లో పేస్ట్ చేసి "వర్తించు" నొక్కండి.'
   }
 };
 
@@ -121,19 +259,33 @@ function applyStoreLanguage() {
   const dict = I18N_DICT[currentLang] || I18N_DICT.en;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
-    if (dict[key]) {
-      el.innerHTML = dict[key];
-    }
+    if (dict[key]) el.innerHTML = dict[key];
   });
   const switchLabel = document.getElementById("langSwitchLabel");
-  if (switchLabel) {
-    switchLabel.textContent = currentLang === "en" ? "తెలుగు" : "English";
-  }
-  const searchInput = document.getElementById("storeSearchInput");
-  if (searchInput) {
-    searchInput.placeholder = currentLang === "te"
-      ? "🔍 వంకాయ, పండ్లు, చికెన్, చేపలు, బియ్యం వెతకండి..."
-      : "🔍 Search brinjal, fruits, chicken, fish, rice, or 'under 100'...";
+  if (switchLabel) switchLabel.textContent = currentLang === "en" ? "తెలుగు" : "English";
+
+  const isTe = currentLang === "te";
+  const placeholders = {
+    storeSearchInput: isTe ? "🔍 వంకాయ, పండ్లు, చికెన్, చేపలు, బియ్యం వెతకండి..." : "🔍 Search brinjal, fruits, chicken, fish, rice, or 'under 100'...",
+    customPersonalNote: isTe ? "ఉదా: 'మీడియం ముక్కలు కట్ చేయండి' లేదా 'లేత వంకాయలు'" : "e.g. 'Medium curry pieces' or 'Tender brinjals'",
+    orderCustomMessage: isTe ? "ఏదైనా అదనపు సూచన (ఉదా: 'గేటు వద్ద కాల్ చేయండి')..." : "Any extra instruction (e.g. 'Call at gate', 'Pack chicken & vegetables separately')...",
+    custName: isTe ? "మీ పూర్తి పేరు" : "Name",
+    custPhone: isTe ? "10 అంకెల మొబైల్ నంబర్" : "10-digit number",
+    custStreet: isTe ? "ఉదా: గడియార స్తంభం దగ్గర, ఎడరపల్లి, అమలాపురం" : "e.g. Near Clock Tower, Edarapalli, Amalapuram",
+    couponInput: isTe ? "ఉదా: BUTTA10" : "e.g. BUTTA10",
+    trackInputQuery: isTe ? "ఆర్డర్ ID (ఉదా: IB-123456) లేదా ఫోన్ నంబర్" : "Enter Order ID (e.g. IB-123456) or Mobile",
+    reviewAuthor: isTe ? "ఉదా: శ్రీనివాస్ కె." : "e.g. Srinivas K.",
+    reviewItemPurchased: isTe ? "ఉదా: చికెన్ & కూరగాయల బుట్ట" : "e.g. Sunday Chicken & Veg Butta",
+    reviewComment: isTe ? "కూరగాయల తాజాదనం & డెలివరీ ఎలా ఉంది?" : "How was the freshness & delivery timing?"
+  };
+  Object.entries(placeholders).forEach(([id, text]) => {
+    const el = document.getElementById(id);
+    if (el) el.placeholder = text;
+  });
+
+  const headingEl = document.getElementById("currentCategoryHeading");
+  if (headingEl && activeFilter === "all") {
+    headingEl.textContent = isTe ? "నేటి తాజా మార్కెట్" : "Today's Fresh Market";
   }
 }
 
@@ -142,11 +294,11 @@ function toggleStoreLanguage() {
   localStorage.setItem("intibutta_lang", currentLang);
   applyStoreLanguage();
   renderProductGrid();
+  if (currentActiveProduct && productModal && productModal.classList.contains("active")) {
+    openQuickView(currentActiveProduct);
+  }
 }
 
-// ==========================================================================
-// INTIBUTTA SAMPLE PRODUCTS (VEGETABLES, FRUITS, LEAFY, MEAT & GROCERIES)
-// ==========================================================================
 const defaultStarterProducts = [
   {
     id: "ib_veg_1",
@@ -154,19 +306,19 @@ const defaultStarterProducts = [
     titleTe: "లేత వంకాయలు & బెండకాయల ప్యాక్",
     mainCategory: "vegetables",
     mainCategoryName: "Fresh Vegetables",
+    mainCategoryNameTe: "తాజా కూరగాయలు",
     subCategory: "vegetables",
     subCategoryName: "Daily Vegetables",
+    subCategoryNameTe: "రోజువారీ కూరగాయలు",
     originalPrice: "₹90",
     discountPrice: "₹68",
     discountBadge: "MORNING PICK",
     description: "Seedless, glossy purple brinjals ideal for Gutti Vankaya paired with crisp, tender ladies finger harvested early morning from local Konaseema farms.",
+    descriptionTe: "గుత్తి వంకాయకు అనువైన లేత నల్ల వంకాయలు మరియు ఉదయం కోనసీమ తోటల నుండి కోసిన తాజా లేత బెండకాయల ప్యాక్.",
     inStock: true,
     customizable: false,
     customOptions: [],
-    packSizes: [
-      { label: "1 kg Combo (500g each)", price: 68 },
-      { label: "2 kg Family Combo (1kg each)", price: 130 }
-    ],
+    packSizes: [{ label: "1 kg Combo (500g each)", price: 68 }, { label: "2 kg Family Combo (1kg each)", price: 130 }],
     images: ["https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80"]
   },
   {
@@ -175,19 +327,19 @@ const defaultStarterProducts = [
     titleTe: "ఇంటిబుట్ట వారాంతపు కూరగాయల పెట్టె (5 కిలోలు)",
     mainCategory: "vegetables",
     mainCategoryName: "Fresh Vegetables",
+    mainCategoryNameTe: "తాజా కూరగాయలు",
     subCategory: "vegetables",
     subCategoryName: "Weekly Saver Box",
+    subCategoryNameTe: "వారాంతపు ప్యాక్",
     originalPrice: "₹340",
     discountPrice: "₹265",
     discountBadge: "SAVE ₹75",
     description: "Complete 5-day kitchen vegetable box: 1.5kg Kurnool Onions, 1kg Potatoes, 1kg Country Tomatoes, 500g Carrots, 500g Ridge Gourd (Beerakaya), 250g Green Chillies & 250g Ginger-Garlic.",
+    descriptionTe: "5 రోజులకు సరిపడా పూర్తి కూరగాయల బుట్ట: 1.5 కిలో ఉల్లిపాయలు, 1 కిలో బంగాళదుంపలు, 1 కిలో నాటు టమాటాలు, 500గ్రా క్యారెట్, 500గ్రా బీరకాయలు, పచ్చిమిర్చి & అల్లం-వెల్లుల్లి.",
     inStock: true,
     customizable: false,
     customOptions: [],
-    packSizes: [
-      { label: "5 kg Standard Box", price: 265 },
-      { label: "8 kg Joint Family Box", price: 410 }
-    ],
+    packSizes: [{ label: "5 kg Standard Box", price: 265 }, { label: "8 kg Joint Family Box", price: 410 }],
     images: ["https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=600&q=80"]
   },
   {
@@ -196,19 +348,19 @@ const defaultStarterProducts = [
     titleTe: "కోనసీమ చక్కెరకేళి అరటిపండ్లు & ఆపిల్స్ బుట్ట",
     mainCategory: "fruits",
     mainCategoryName: "Fresh Fruits",
+    mainCategoryNameTe: "తాజా పండ్లు",
     subCategory: "fruits",
     subCategoryName: "Daily Fruits",
+    subCategoryNameTe: "రోజువారీ పండ్లు",
     originalPrice: "₹180",
     discountPrice: "₹145",
     discountBadge: "FARM SWEET",
     description: "Naturally ripened Konaseema Chakkerakeli bananas paired with crisp, juicy Shimla apples and sweet pomegranates for the whole family.",
+    descriptionTe: "సహజంగా పండిన కోనసీమ చక్కెరకేళి అరటిపండ్లు మరియు తియ్యని సిమ్లా ఆపిల్స్ కుటుంబం అందరి కోసం.",
     inStock: true,
     customizable: false,
     customOptions: [],
-    packSizes: [
-      { label: "1 Dozen Bananas + 500g Apples", price: 145 },
-      { label: "Family Fruit Basket (3 kg)", price: 280 }
-    ],
+    packSizes: [{ label: "1 Dozen Bananas + 500g Apples", price: 145 }, { label: "Family Fruit Basket (3 kg)", price: 280 }],
     images: ["https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=600&q=80"]
   },
   {
@@ -217,19 +369,19 @@ const defaultStarterProducts = [
     titleTe: "ఎర్ర గోంగూర, పాలకూర & కరివేపాకు కట్టలు",
     mainCategory: "vegetables",
     mainCategoryName: "Fresh Vegetables",
+    mainCategoryNameTe: "తాజా కూరగాయలు",
     subCategory: "leafy",
     subCategoryName: "Leafy Greens",
+    subCategoryNameTe: "ఆకుకూరలు",
     originalPrice: "₹65",
     discountPrice: "₹48",
     discountBadge: "FARM FRESH",
     description: "Tangy Andhra red-stem Gongura, tender spinach bunches, aromatic curry leaves, and fresh coriander rinsed clean and packed in breathable paper wraps.",
+    descriptionTe: "పుల్లటి ఎర్ర గోంగూర, లేత పాలకూర కట్టలు, సువాసనగల కరివేపాకు మరియు తాజా కొత్తిమీర కట్టలు.",
     inStock: true,
     customizable: false,
     customOptions: [],
-    packSizes: [
-      { label: "4-Bunch Daily Pack", price: 48 },
-      { label: "8-Bunch Double Pack", price: 90 }
-    ],
+    packSizes: [{ label: "4-Bunch Daily Pack", price: 48 }, { label: "8-Bunch Double Pack", price: 90 }],
     images: ["https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80"]
   },
   {
@@ -238,26 +390,19 @@ const defaultStarterProducts = [
     titleTe: "తాజా స్కిన్‌లెస్ బ్రాయిలర్ చికెన్ (ఆర్డర్ తర్వాతే కటింగ్)",
     mainCategory: "meat",
     mainCategoryName: "Fresh Meat & Seafood",
+    mainCategoryNameTe: "తాజా మాంసం & చేపలు",
     subCategory: "meat",
     subCategoryName: "Fresh Chicken",
+    subCategoryNameTe: "తాజా చికెన్",
     originalPrice: "₹280",
     discountPrice: "₹240",
     discountBadge: "CUT ON ORDER",
     description: "Hygienically dressed and cut only after you place your order so it reaches your Amalapuram doorstep chilled and fresh—never pre-cut or stored overnight.",
+    descriptionTe: "మీరు ఆర్డర్ చేసిన తర్వాతే శుభ్రంగా డ్రెస్సింగ్ చేసి కట్ చేయబడుతుంది. నిల్వ ఉంచిన మాంసం కాదు—నేరుగా మీ ఇంటికి తాజాగా వస్తుంది.",
     inStock: true,
     customizable: true,
-    customOptions: [
-      "Medium Curry Cut (Skinless)",
-      "With-Skin Curry Cut",
-      "Biryani Large Joint Pieces",
-      "Boneless Breast Cubes",
-      "Include Cleaned Liver & Gizzard"
-    ],
-    packSizes: [
-      { label: "500g", price: 125 },
-      { label: "1 kg", price: 240 },
-      { label: "2 kg (Sunday Feast Pack)", price: 470 }
-    ],
+    customOptions: ["Medium Curry Cut (Skinless)", "With-Skin Curry Cut", "Biryani Large Joint Pieces", "Boneless Breast Cubes", "Include Cleaned Liver & Gizzard"],
+    packSizes: [{ label: "500g", price: 125 }, { label: "1 kg", price: 240 }, { label: "2 kg (Sunday Feast Pack)", price: 470 }],
     images: ["https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80"]
   },
   {
@@ -266,23 +411,19 @@ const defaultStarterProducts = [
     titleTe: "తాజా గోదావరి చేప ముక్కలు (శుభ్రం చేసి కట్ చేసినవి)",
     mainCategory: "meat",
     mainCategoryName: "Fresh Meat & Seafood",
+    mainCategoryNameTe: "తాజా మాంసం & చేపలు",
     subCategory: "meat",
     subCategoryName: "Fresh Seafood",
+    subCategoryNameTe: "తాజా చేపలు",
     originalPrice: "₹360",
     discountPrice: "₹310",
     discountBadge: "GODAVARI CATCH",
     description: "Freshwater fish sourced early morning in Konaseema, descaled, washed with rock salt & turmeric, and sliced into uniform pulusu or fry pieces.",
+    descriptionTe: "ఉదయం కోనసీమ చెరువుల నుండి తెచ్చిన తాజా చేపలను రాళ్ల ఉప్పు & పసుపుతో శుభ్రం చేసి పులుసు లేదా వేపుడు ముక్కలుగా కట్ చేస్తాము.",
     inStock: true,
     customizable: true,
-    customOptions: [
-      "Pulusu Curry Cut (With Head & Tail)",
-      "Tawa Fry Ring Slices",
-      "Boneless Fish Fillets"
-    ],
-    packSizes: [
-      { label: "500g Cleaned Weight", price: 165 },
-      { label: "1 kg Cleaned Weight", price: 310 }
-    ],
+    customOptions: ["Pulusu Curry Cut (With Head & Tail)", "Tawa Fry Ring Slices", "Boneless Fish Fillets"],
+    packSizes: [{ label: "500g Cleaned Weight", price: 165 }, { label: "1 kg Cleaned Weight", price: 310 }],
     images: ["https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80"]
   },
   {
@@ -291,24 +432,19 @@ const defaultStarterProducts = [
     titleTe: "లేత పొట్టేలు మటన్ (తాజా ఉదయం కటింగ్)",
     mainCategory: "meat",
     mainCategoryName: "Fresh Meat & Seafood",
+    mainCategoryNameTe: "తాజా మాంసం & చేపలు",
     subCategory: "meat",
     subCategoryName: "Fresh Mutton",
+    subCategoryNameTe: "తాజా మటన్",
     originalPrice: "₹920",
     discountPrice: "₹840",
     discountBadge: "PREMIUM CUT",
     description: "Young, tender goat meat sourced fresh each morning in Amalapuram. Cleanly trimmed and portioned to your exact curry or biryani cut.",
+    descriptionTe: "అమలాపురంలో ఉదయం సేకరించిన లేత పొట్టేలు మటన్. మీ కూర లేదా బిర్యానీ అవసరానికి తగినట్లు కట్ చేసి అందిస్తాము.",
     inStock: true,
     customizable: true,
-    customOptions: [
-      "Medium Curry Cut (Bone-in)",
-      "Biryani Nalli & Chaap Pieces",
-      "Minced Mutton Keema",
-      "Boneless Mutton"
-    ],
-    packSizes: [
-      { label: "500g", price: 430 },
-      { label: "1 kg", price: 840 }
-    ],
+    customOptions: ["Medium Curry Cut (Bone-in)", "Biryani Nalli & Chaap Pieces", "Minced Mutton Keema", "Boneless Mutton"],
+    packSizes: [{ label: "500g", price: 430 }, { label: "1 kg", price: 840 }],
     images: ["https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=600&q=80"]
   },
   {
@@ -317,20 +453,19 @@ const defaultStarterProducts = [
     titleTe: "పాత గోదావరి సోనా మసూరి బియ్యం",
     mainCategory: "groceries",
     mainCategoryName: "Daily Groceries",
+    mainCategoryNameTe: "కిరాణా సరుకులు",
     subCategory: "groceries",
     subCategoryName: "Rice & Grains",
+    subCategoryNameTe: "బియ్యం & ధాన్యాలు",
     originalPrice: "₹350",
     discountPrice: "₹299",
     discountBadge: "BESTSELLER",
     description: "12-month aged, non-sticky, aromatic Sona Masoori rice milled cleanly for soft everyday steamed rice and pulihora.",
+    descriptionTe: "12 నెలల పాత పంట సోనా మసూరి బియ్యం. అన్నం పొడిపొడిగా మరియు మృదువుగా ఉంటుంది.",
     inStock: true,
     customizable: false,
     customOptions: [],
-    packSizes: [
-      { label: "5 kg Bag", price: 299 },
-      { label: "10 kg Bag", price: 585 },
-      { label: "26 kg Full Sack", price: 1470 }
-    ],
+    packSizes: [{ label: "5 kg Bag", price: 299 }, { label: "10 kg Bag", price: 585 }, { label: "26 kg Full Sack", price: 1470 }],
     images: ["https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"]
   },
   {
@@ -339,18 +474,19 @@ const defaultStarterProducts = [
     titleTe: "నెలవారీ పప్పులు, వంట నూనె & చింతపండు బుట్ట",
     mainCategory: "groceries",
     mainCategoryName: "Daily Groceries",
+    mainCategoryNameTe: "కిరాణా సరుకులు",
     subCategory: "groceries",
     subCategoryName: "Grocery Combos",
+    subCategoryNameTe: "కిరాణా కాంబో",
     originalPrice: "₹680",
     discountPrice: "₹569",
     discountBadge: "SAVE ₹111",
     description: "All-in-one pantry refill: 1L Sunflower Oil, 1kg Toor Dal (Kandi Pappu), 500g Minapa Gullu (Urad Dal), 500g Pesarapappu, 250g Seedless Tamarind & 1kg Crystal Salt.",
+    descriptionTe: "ఇంటి కిరాణా పూర్తి ప్యాక్: 1 లీటర్ సన్‌ఫ్లవర్ నూనె, 1 కిలో కందిపప్పు, 500గ్రా మినపగుళ్లు, 500గ్రా పెసరపప్పు, 250గ్రా చింతపండు & 1 కిలో ఉప్పు.",
     inStock: true,
     customizable: false,
     customOptions: [],
-    packSizes: [
-      { label: "Standard Pantry Pack", price: 569 }
-    ],
+    packSizes: [{ label: "Standard Pantry Pack", price: 569 }],
     images: ["https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80"]
   }
 ];
@@ -375,49 +511,61 @@ function seedStarterCatalogToSheet(list) {
 function getProducts() {
   try {
     const parsed = JSON.parse(localStorage.getItem("intibutta_products") || "null");
-    if (isValidIntibuttaCatalog(parsed)) {
-      return parsed;
-    }
+    if (isValidIntibuttaCatalog(parsed)) return parsed;
   } catch (e) {}
-
   localStorage.setItem("intibutta_products", JSON.stringify(defaultStarterProducts));
   return defaultStarterProducts;
 }
 
 function getDisplayTitle(prod) {
-  if (currentLang === "te" && prod.titleTe) return prod.titleTe;
-  return prod.title;
+  return (currentLang === "te" && prod.titleTe) ? prod.titleTe : prod.title;
+}
+
+function getDisplayDescription(prod) {
+  return (currentLang === "te" && prod.descriptionTe) ? prod.descriptionTe : prod.description;
+}
+
+function getDisplayCategoryLine(prod) {
+  if (currentLang === "te") {
+    const mainTe = prod.mainCategoryNameTe || {
+      vegetables: "తాజా కూరగాయలు",
+      fruits: "తాజా పండ్లు",
+      leafy: "ఆకుకూరలు",
+      meat: "తాజా మాంసం & చేపలు",
+      groceries: "కిరాణా సరుకులు"
+    }[(prod.mainCategory || "").toLowerCase()] || prod.mainCategoryName;
+    return `${mainTe} • ${prod.subCategoryNameTe || prod.subCategoryName}`;
+  }
+  return `${prod.mainCategoryName || prod.mainCategory} • ${prod.subCategoryName || prod.subCategory}`;
 }
 
 let activeFilter = "all";
 let currentSearchQuery = "";
 let currentSortOrder = "featured";
 let currentPage = 1;
-const ITEMS_PER_PAGE = 9;
-
-function getNumericPrice(priceStr) {
-  return parseInt((priceStr || "0").replace(/[^0-9]/g, ""), 10) || 0;
-}
+const ITEMS_PER_PAGE = 6;
 
 function renderPaginationControls(totalItems) {
   const container = document.getElementById("paginationControls");
   if (!container) return;
-
-  const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
-  if (totalPages <= 1) {
+  const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+  if (totalItems === 0) {
+    container.style.display = "none";
     container.innerHTML = "";
     return;
   }
+  container.style.display = "flex";
+  const isTe = currentLang === "te";
+  const prevLabel = isTe ? "← మునుపటి పేజీ (Prev)" : "← Previous Page";
+  const nextLabel = isTe ? "తదుపరి పేజీ (Next) →" : "Next Page →";
 
-  let html = "";
-  html += `<button type="button" onclick="goToStorePage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""} style="padding: 8px 14px; border-radius: 10px; border: 1.5px solid #bbf7d0; background: ${currentPage === 1 ? "#f8fafc" : "#fff"}; color: ${currentPage === 1 ? "#94a3b8" : "#15803d"}; font-weight: 700; font-size: 0.84rem; cursor: ${currentPage === 1 ? "not-allowed" : "pointer"};">← Prev</button>`;
-
+  let html = `<button type="button" onclick="goToStorePage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""} style="padding: 9px 14px; border-radius: 10px; border: 1.5px solid #bbf7d0; background: ${currentPage === 1 ? "#f1f5f9" : "#ffffff"}; color: ${currentPage === 1 ? "#94a3b8" : "#15803d"}; font-weight: 700; font-size: 0.84rem; cursor: ${currentPage === 1 ? "not-allowed" : "pointer"};">${prevLabel}</button>`;
   for (let i = 1; i <= totalPages; i++) {
     const isActive = i === currentPage;
-    html += `<button type="button" onclick="goToStorePage(${i})" style="padding: 8px 14px; border-radius: 10px; border: 1.5px solid ${isActive ? "#15803d" : "#e2e8f0"}; background: ${isActive ? "#15803d" : "#fff"}; color: ${isActive ? "#fff" : "#1e293b"}; font-weight: 700; font-size: 0.84rem; cursor: pointer;">${i}</button>`;
+    const pageText = isTe ? `పేజీ ${i}` : `Page ${i}`;
+    html += `<button type="button" onclick="goToStorePage(${i})" style="padding: 9px 15px; border-radius: 10px; border: 1.5px solid ${isActive ? "#15803d" : "#cbd5e1"}; background: ${isActive ? "#15803d" : "#ffffff"}; color: ${isActive ? "#ffffff" : "#1e293b"}; font-weight: 700; font-size: 0.84rem; cursor: pointer;">${pageText}</button>`;
   }
-
-  html += `<button type="button" onclick="goToStorePage(${currentPage + 1})" ${currentPage === totalPages ? "disabled" : ""} style="padding: 8px 14px; border-radius: 10px; border: 1.5px solid #bbf7d0; background: ${currentPage === totalPages ? "#f8fafc" : "#fff"}; color: ${currentPage === totalPages ? "#94a3b8" : "#15803d"}; font-weight: 700; font-size: 0.84rem; cursor: ${currentPage === totalPages ? "not-allowed" : "pointer"};">Next →</button>`;
+  html += `<button type="button" onclick="goToStorePage(${currentPage + 1})" ${currentPage >= totalPages ? "disabled" : ""} style="padding: 9px 14px; border-radius: 10px; border: 1.5px solid #bbf7d0; background: ${currentPage >= totalPages ? "#f1f5f9" : "#ffffff"}; color: ${currentPage >= totalPages ? "#94a3b8" : "#15803d"}; font-weight: 700; font-size: 0.84rem; cursor: ${currentPage >= totalPages ? "not-allowed" : "pointer"};">${nextLabel}</button>`;
   container.innerHTML = html;
 }
 
@@ -428,28 +576,20 @@ function goToStorePage(pageNum) {
   if (storeSection) storeSection.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function getNumericPrice(priceStr) {
+  return parseInt((priceStr || "0").replace(/[^0-9]/g, ""), 10) || 0;
+}
+
 function renderProductGrid() {
   const productGrid = document.getElementById("productGrid");
   if (!productGrid) return;
-
   const products = getProducts();
   productGrid.innerHTML = "";
 
   let filtered = products.filter(p => {
     if (activeFilter === "all") return true;
-    const filterKey = activeFilter.toLowerCase();
-    const subCat = (p.subCategory || "").toLowerCase();
-    const subCatName = (p.subCategoryName || "").toLowerCase();
-    const mainCat = (p.mainCategory || "").toLowerCase();
-    const title = (p.title || "").toLowerCase();
-
-    return (
-      subCat === filterKey ||
-      mainCat === filterKey ||
-      subCat.includes(filterKey) ||
-      subCatName.includes(filterKey) ||
-      title.includes(filterKey)
-    );
+    const k = activeFilter.toLowerCase();
+    return (p.subCategory || "").toLowerCase().includes(k) || (p.mainCategory || "").toLowerCase().includes(k) || (p.subCategoryName || "").toLowerCase().includes(k) || (p.title || "").toLowerCase().includes(k);
   });
 
   if (currentSearchQuery) {
@@ -459,37 +599,23 @@ function renderProductGrid() {
       const maxPrice = parseInt(underMatch[1], 10);
       filtered = filtered.filter(p => getNumericPrice(p.discountPrice) <= maxPrice);
     } else {
-      filtered = filtered.filter(p => {
-        const searchableText = [
-          p.title,
-          p.titleTe,
-          p.description,
-          p.mainCategoryName,
-          p.subCategoryName,
-          ...(Array.isArray(p.customOptions) ? p.customOptions : [])
-        ].join(" ").toLowerCase();
-        return searchableText.includes(q);
-      });
+      filtered = filtered.filter(p => [p.title, p.titleTe, p.description, p.descriptionTe, p.mainCategoryName, p.subCategoryName, ...(Array.isArray(p.customOptions) ? p.customOptions : [])].join(" ").toLowerCase().includes(q));
     }
   }
 
-  if (currentSortOrder === "price_asc") {
-    filtered.sort((a, b) => getNumericPrice(a.discountPrice) - getNumericPrice(b.discountPrice));
-  } else if (currentSortOrder === "price_desc") {
-    filtered.sort((a, b) => getNumericPrice(b.discountPrice) - getNumericPrice(a.discountPrice));
-  }
+  if (currentSortOrder === "price_asc") filtered.sort((a, b) => getNumericPrice(a.discountPrice) - getNumericPrice(b.discountPrice));
+  else if (currentSortOrder === "price_desc") filtered.sort((a, b) => getNumericPrice(b.discountPrice) - getNumericPrice(a.discountPrice));
 
   if (filtered.length === 0) {
-    productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:#64748b;">No items found in this category or search.</div>`;
+    productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:#64748b;">${currentLang === "te" ? "ఈ విభాగంలో సరుకులు లేవు." : "No items found in this category or search."}</div>`;
     renderPaginationControls(0);
     return;
   }
 
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
   if (currentPage > totalPages) currentPage = 1;
-
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const pageItems = filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const pageItems = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+  const isTe = currentLang === "te";
 
   pageItems.forEach(prod => {
     const card = document.createElement("div");
@@ -497,56 +623,37 @@ function renderProductGrid() {
     const mainImg = (prod.images && prod.images.length > 0) ? prod.images[0] : "images/logo1.png?v=2";
     const isSoldOut = prod.inStock === false;
     const shownTitle = getDisplayTitle(prod);
-
-    const btnLabel = currentLang === "te"
-      ? (isSoldOut ? "వివరాలు చూడండి (అయిపోయింది)" : "బరువు ఎంచుకోండి & ఆర్డర్")
-      : (isSoldOut ? "Out of Stock Today" : "Select Weight & Order");
+    const badgeText = isTe ? (isSoldOut ? "🚫 స్టాక్ అయిపోయింది" : (prod.customizable ? "🔪 కస్టమ్ కటింగ్" : "🌿 తాజా సరుకు")) : (isSoldOut ? "🚫 Sold Out Today" : (prod.customizable ? "🔪 Custom Cut" : "🌿 Fresh Daily"));
+    const slotText = isTe ? (isSoldOut ? "⏳ రేపు ఉదయం" : "⏰ ఉదయం / సాయంత్రం") : (isSoldOut ? "⏳ Next Morning" : "⏰ Morning / Evening");
+    const btnLabel = isTe ? (isSoldOut ? "వివరాలు చూడండి (అయిపోయింది)" : "బరువు ఎంచుకోండి & ఆర్డర్") : (isSoldOut ? "Out of Stock Today" : "Select Weight & Order");
 
     card.innerHTML = `
       <div class="img-wrapper" style="${isSoldOut ? "opacity: 0.78;" : ""}">
-        <span class="card-badge" style="${isSoldOut ? "background:#dc2626; color:#fff;" : ""}">
-          ${isSoldOut ? "🚫 Sold Out Today" : (prod.customizable ? "🔪 Custom Cut" : "🌿 Fresh Daily")}
-        </span>
+        <span class="card-badge" style="${isSoldOut ? "background:#dc2626; color:#fff;" : ""}">${badgeText}</span>
         <img src="${mainImg}" alt="${shownTitle}" onerror="this.src='images/logo1.png?v=2'">
       </div>
       <div class="art-info">
-        <div class="category-labels">
-          <span class="cat-label">${prod.mainCategoryName || prod.mainCategory}</span>
-          <span class="subcat-label">• ${prod.subCategoryName || prod.subCategory}</span>
-        </div>
+        <div class="category-labels"><span class="cat-label">${getDisplayCategoryLine(prod)}</span></div>
         <h3>${shownTitle}</h3>
-        
         <div style="display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px 0; font-size: 0.74rem;">
-          <span style="color: #15803d; font-weight: 700; background: #f0fdf4; padding: 2px 7px; border-radius: 6px; border: 1px solid #bbf7d0;">
-            📍 Amalapuram
-          </span>
-          <span style="color: ${isSoldOut ? "#dc2626" : "#ea580c"}; font-weight: 600; font-size: 0.72rem;">
-            ${isSoldOut ? "⏳ Next Morning" : "⏰ Morning / Evening"}
-          </span>
+          <span style="color: #15803d; font-weight: 700; background: #f0fdf4; padding: 2px 7px; border-radius: 6px; border: 1px solid #bbf7d0;">${isTe ? "📍 అమలాపురం" : "📍 Amalapuram"}</span>
+          <span style="color: ${isSoldOut ? "#dc2626" : "#ea580c"}; font-weight: 600; font-size: 0.72rem;">${slotText}</span>
         </div>
-
         <div class="price-box">
           <span class="discount-price">${prod.discountPrice}</span>
           <span class="original-price">${prod.originalPrice}</span>
           <span class="discount-badge">${prod.discountBadge}</span>
         </div>
-        <button type="button" class="view-details-btn" style="${isSoldOut ? "background:#f1f5f9; color:#64748b; border-color:#cbd5e1;" : ""}">
-          ${btnLabel}
-        </button>
+        <button type="button" class="view-details-btn" style="${isSoldOut ? "background:#f1f5f9; color:#64748b; border-color:#cbd5e1;" : ""}">${btnLabel}</button>
       </div>
     `;
-
     card.querySelector(".view-details-btn").addEventListener("click", () => openQuickView(prod));
     card.querySelector(".img-wrapper").addEventListener("click", () => openQuickView(prod));
     productGrid.appendChild(card);
   });
-
   renderPaginationControls(filtered.length);
 }
 
-// ==========================================================================
-// QUICK-VIEW PRODUCT MODAL
-// ==========================================================================
 const productModal = document.getElementById("productModal");
 const closeProductModal = document.getElementById("closeProductModal");
 const detailMainImg = document.getElementById("detailMainImg");
@@ -557,7 +664,6 @@ const detailOriginalPrice = document.getElementById("detailOriginalPrice");
 const detailDiscountPrice = document.getElementById("detailDiscountPrice");
 const detailBadge = document.getElementById("detailBadge");
 const detailDesc = document.getElementById("detailDesc");
-
 const nutToppingWrapper = document.getElementById("nutToppingWrapper");
 const artCustomWrapper = document.getElementById("artCustomWrapper");
 const customOptionsContainer = document.getElementById("customOptionsContainer");
@@ -570,21 +676,14 @@ let selectedPackOption = null;
 let selectedModalQty = 1;
 
 function getEffectiveUnitPrice(prod) {
-  if (selectedPackOption && selectedPackOption.price > 0) {
-    return selectedPackOption.price;
-  }
+  if (selectedPackOption && selectedPackOption.price > 0) return selectedPackOption.price;
   return parseInt((prod.discountPrice || "0").replace(/[^0-9]/g, ""), 10) || 0;
 }
 
 function refreshQuickViewPriceDisplay() {
   if (!currentActiveProduct) return;
   const unitPrice = getEffectiveUnitPrice(currentActiveProduct);
-  const totalModalPrice = unitPrice * selectedModalQty;
-
-  if (detailDiscountPrice) {
-    detailDiscountPrice.textContent = `₹${totalModalPrice.toLocaleString("en-IN")}`;
-  }
-
+  if (detailDiscountPrice) detailDiscountPrice.textContent = `₹${(unitPrice * selectedModalQty).toLocaleString("en-IN")}`;
   const origNum = parseInt((currentActiveProduct.originalPrice || "0").replace(/[^0-9]/g, ""), 10) || 0;
   if (detailOriginalPrice) {
     if (!selectedPackOption && origNum > unitPrice) {
@@ -601,24 +700,17 @@ function openQuickView(prod) {
   selectedCustomChoices = [];
   selectedPackOption = null;
   selectedModalQty = 1;
-
-  const qtyDisplay = document.getElementById("detailQtyDisplay");
-  if (qtyDisplay) qtyDisplay.textContent = "1";
-
-  if (detailCategory) detailCategory.textContent = `${prod.mainCategoryName} • ${prod.subCategoryName}`;
+  if (document.getElementById("detailQtyDisplay")) document.getElementById("detailQtyDisplay").textContent = "1";
+  if (detailCategory) detailCategory.textContent = getDisplayCategoryLine(prod);
   if (detailTitle) detailTitle.textContent = getDisplayTitle(prod);
   if (detailBadge) detailBadge.textContent = prod.discountBadge;
-  if (detailDesc) detailDesc.textContent = prod.description;
+  if (detailDesc) detailDesc.textContent = getDisplayDescription(prod);
   if (customPersonalNote) customPersonalNote.value = "";
 
   const isSoldOut = prod.inStock === false;
-  const soldOutBanner = document.getElementById("modalSoldOutBanner");
-  const addCartBtn = document.getElementById("addToCartModalBtn");
-  const buyNowBtn = document.getElementById("openCheckoutModalBtn");
-
-  if (soldOutBanner) soldOutBanner.style.display = isSoldOut ? "block" : "none";
-  if (addCartBtn) addCartBtn.style.display = isSoldOut ? "none" : "block";
-  if (buyNowBtn) buyNowBtn.style.display = isSoldOut ? "none" : "block";
+  if (document.getElementById("modalSoldOutBanner")) document.getElementById("modalSoldOutBanner").style.display = isSoldOut ? "block" : "none";
+  if (document.getElementById("addToCartModalBtn")) document.getElementById("addToCartModalBtn").style.display = isSoldOut ? "none" : "block";
+  if (document.getElementById("openCheckoutModalBtn")) document.getElementById("openCheckoutModalBtn").style.display = isSoldOut ? "none" : "block";
 
   const packSizeWrapper = document.getElementById("packSizeWrapper");
   const packSizeOptionsContainer = document.getElementById("packSizeOptionsContainer");
@@ -627,7 +719,6 @@ function openQuickView(prod) {
       packSizeWrapper.style.display = "block";
       packSizeOptionsContainer.innerHTML = "";
       selectedPackOption = prod.packSizes[0];
-
       prod.packSizes.forEach((ps, idx) => {
         const label = document.createElement("label");
         label.className = "custom-chip-label";
@@ -644,13 +735,8 @@ function openQuickView(prod) {
       packSizeOptionsContainer.innerHTML = "";
     }
   }
-
   refreshQuickViewPriceDisplay();
-
-  if (detailMainImg) {
-    detailMainImg.src = (prod.images && prod.images.length > 0) ? prod.images[0] : "images/logo1.png?v=2";
-  }
-
+  if (detailMainImg) detailMainImg.src = (prod.images && prod.images.length > 0) ? prod.images[0] : "images/logo1.png?v=2";
   if (thumbnailRow) {
     thumbnailRow.innerHTML = "";
     if (prod.images) {
@@ -671,13 +757,9 @@ function openQuickView(prod) {
   if (prod.mainCategory === "meat" || (Array.isArray(prod.customOptions) && prod.customOptions.length > 0)) {
     if (nutToppingWrapper) nutToppingWrapper.style.display = "block";
     if (artCustomWrapper) artCustomWrapper.style.display = "none";
-
     if (customOptionsContainer) {
       customOptionsContainer.innerHTML = "";
-      const optionsList = (prod.customOptions && prod.customOptions.length > 0)
-        ? prod.customOptions
-        : ["Medium Curry Cut (Skinless)", "With-Skin Curry Cut", "Biryani Large Pieces", "Boneless Cubes"];
-
+      const optionsList = (prod.customOptions && prod.customOptions.length > 0) ? prod.customOptions : ["Medium Curry Cut (Skinless)", "With-Skin Curry Cut", "Biryani Large Pieces", "Boneless Cubes"];
       optionsList.forEach(opt => {
         const label = document.createElement("label");
         label.className = "custom-chip-label";
@@ -695,6 +777,7 @@ function openQuickView(prod) {
     if (artCustomWrapper) artCustomWrapper.style.display = "block";
   }
 
+  applyStoreLanguage();
   updateLiveCustomSummary();
   if (productModal) productModal.classList.add("active");
 }
@@ -702,61 +785,42 @@ function openQuickView(prod) {
 function updateLiveCustomSummary() {
   if (!liveSummaryText) return;
   const personalNote = customPersonalNote ? customPersonalNote.value.trim() : "";
+  const isTe = currentLang === "te";
   let parts = [];
-
-  if (selectedPackOption) parts.push(`Pack: ${selectedPackOption.label}`);
-  if (selectedModalQty > 1) parts.push(`Qty: ${selectedModalQty}`);
-
+  if (selectedPackOption) parts.push(`${isTe ? "ప్యాక్" : "Pack"}: ${selectedPackOption.label}`);
+  if (selectedModalQty > 1) parts.push(`${isTe ? "పరిమాణం" : "Qty"}: ${selectedModalQty}`);
   if (currentActiveProduct && currentActiveProduct.mainCategory === "meat") {
-    if (selectedCustomChoices.length > 0) parts.push(`Cut: ${selectedCustomChoices.join(", ")}`);
-    else parts.push("Standard Curry Cut");
+    parts.push(selectedCustomChoices.length > 0 ? `${isTe ? "కటింగ్" : "Cut"}: ${selectedCustomChoices.join(", ")}` : (isTe ? "సాధారణ కర్రీ కట్" : "Standard Curry Cut"));
   } else {
     const selectedPref = document.querySelector('input[name="artLightGlow"]:checked');
-    if (selectedPref) parts.push(selectedPref.value);
+    if (selectedPref) parts.push(isTe ? (selectedPref.value.includes("Firm") ? "రేపటి వంట కోసం (గట్టివి)" : "సాధారణ తాజా ఎంపిక") : selectedPref.value);
   }
-
-  if (personalNote) parts.push(`Note: "${personalNote}"`);
+  if (personalNote) parts.push(`${isTe ? "సూచన" : "Note"}: "${personalNote}"`);
   liveSummaryText.textContent = parts.join(" | ");
 }
 
-const detailQtyMinusBtn = document.getElementById("detailQtyMinusBtn");
-const detailQtyPlusBtn = document.getElementById("detailQtyPlusBtn");
-const detailQtyDisplay = document.getElementById("detailQtyDisplay");
-
-if (detailQtyMinusBtn && detailQtyDisplay) {
-  detailQtyMinusBtn.addEventListener("click", () => {
+if (document.getElementById("detailQtyMinusBtn")) {
+  document.getElementById("detailQtyMinusBtn").addEventListener("click", () => {
     if (selectedModalQty > 1) {
       selectedModalQty -= 1;
-      detailQtyDisplay.textContent = selectedModalQty;
+      document.getElementById("detailQtyDisplay").textContent = selectedModalQty;
       refreshQuickViewPriceDisplay();
       updateLiveCustomSummary();
     }
   });
 }
-
-if (detailQtyPlusBtn && detailQtyDisplay) {
-  detailQtyPlusBtn.addEventListener("click", () => {
+if (document.getElementById("detailQtyPlusBtn")) {
+  document.getElementById("detailQtyPlusBtn").addEventListener("click", () => {
     selectedModalQty += 1;
-    detailQtyDisplay.textContent = selectedModalQty;
+    document.getElementById("detailQtyDisplay").textContent = selectedModalQty;
     refreshQuickViewPriceDisplay();
     updateLiveCustomSummary();
   });
 }
-
 if (customPersonalNote) customPersonalNote.addEventListener("input", updateLiveCustomSummary);
-document.querySelectorAll('input[name="artLightGlow"]').forEach(radio => {
-  radio.addEventListener("change", updateLiveCustomSummary);
-});
+document.querySelectorAll('input[name="artLightGlow"]').forEach(r => r.addEventListener("change", updateLiveCustomSummary));
+if (closeProductModal) closeProductModal.addEventListener("click", () => productModal.classList.remove("active"));
 
-if (closeProductModal) {
-  closeProductModal.addEventListener("click", () => {
-    productModal.classList.remove("active");
-  });
-}
-
-// ==========================================================================
-// GPS CURRENT LOCATION PIN FOR AMALAPURAM DELIVERY
-// ==========================================================================
 const btnGetLocation = document.getElementById("btnGetLocation");
 const locationNotice = document.getElementById("locationNotice");
 const custStreet = document.getElementById("custStreet");
@@ -766,75 +830,41 @@ const custGpsMapLink = document.getElementById("custGpsMapLink");
 
 if (btnGetLocation) {
   btnGetLocation.addEventListener("click", () => {
-    if (!navigator.geolocation) {
-      alert("Geolocation is not supported by your browser. Please type your Amalapuram address manually.");
-      return;
-    }
-
-    btnGetLocation.textContent = "⏳ Finding Pin...";
+    const isTe = currentLang === "te";
+    if (!navigator.geolocation) return alert(isTe ? "GPS సపోర్ట్ లేదు." : "Geolocation not supported.");
+    btnGetLocation.textContent = isTe ? "⏳ పిన్ వెతుకుతోంది..." : "⏳ Finding Pin...";
     btnGetLocation.disabled = true;
-
-    if (locationNotice) {
-      locationNotice.style.display = "block";
-      locationNotice.style.background = "#e0f2fe";
-      locationNotice.style.color = "#0369a1";
-      locationNotice.textContent = "🛰️ Getting your exact GPS doorstep pin...";
-    }
-
     navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const lat = position.coords.latitude;
-        const lon = position.coords.longitude;
-        const mapsUrl = `https://maps.google.com/?q=${lat},${lon}`;
+      async (pos) => {
+        const mapsUrl = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
         if (custGpsMapLink) custGpsMapLink.value = mapsUrl;
-
         try {
-          const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
-          const data = await response.json();
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);
+          const data = await res.json();
           if (data && data.address) {
-            const addr = data.address;
-            const road = addr.road || addr.suburb || addr.neighbourhood || "";
-            const city = addr.city || addr.town || addr.village || "Amalapuram";
-            const postcode = addr.postcode || "533201";
-
-            if (custStreet && road) custStreet.value = `${road}, Near GPS Pin`;
-            if (custCity) custCity.value = city;
-            if (custPincode) {
-              custPincode.value = postcode;
-              enforceAmalapuramDeliveryGuard();
-            }
+            if (custStreet && data.address.road) custStreet.value = `${data.address.road}, Near GPS Pin`;
+            if (custCity) custCity.value = data.address.city || data.address.town || "Amalapuram";
+            if (custPincode && data.address.postcode) { custPincode.value = data.address.postcode; enforceAmalapuramDeliveryGuard(); }
           }
         } catch (err) {}
-
         if (locationNotice) {
+          locationNotice.style.display = "block";
           locationNotice.style.background = "#dcfce7";
           locationNotice.style.color = "#15803d";
-          locationNotice.innerHTML = `✅ <strong>GPS Pin Saved!</strong> Helps our rider reach your doorstep directly.`;
+          locationNotice.innerHTML = isTe ? `✅ <strong>GPS పిన్ సేవ్ అయింది!</strong>` : `✅ <strong>GPS Pin Saved!</strong>`;
         }
-
-        btnGetLocation.textContent = "📍 GPS Pin Saved";
-        btnGetLocation.style.background = "#dcfce7";
-        btnGetLocation.style.color = "#15803d";
+        btnGetLocation.textContent = isTe ? "📍 GPS పిన్ సేవ్ అయింది" : "📍 GPS Pin Saved";
         btnGetLocation.disabled = false;
       },
       () => {
-        btnGetLocation.textContent = "📍 Drop GPS Pin";
+        btnGetLocation.textContent = isTe ? "📍 GPS లొకేషన్ పిన్" : "📍 Drop GPS Pin";
         btnGetLocation.disabled = false;
-        if (locationNotice) {
-          locationNotice.style.display = "block";
-          locationNotice.style.background = "#fee2e2";
-          locationNotice.style.color = "#dc2626";
-          locationNotice.textContent = "Location access denied. Please type your street & landmark manually.";
-        }
       },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      { enableHighAccuracy: true, timeout: 10000 }
     );
   });
 }
 
-// ==========================================================================
-// CHECKOUT & AMALAPURAM SLOT ENGINE
-// ==========================================================================
 const openCheckoutModalBtn = document.getElementById("openCheckoutModalBtn");
 const orderModal = document.getElementById("orderModal");
 const closeModal = document.getElementById("closeModal");
@@ -842,19 +872,11 @@ const checkoutFormView = document.getElementById("checkoutFormView");
 const paymentVerifyingView = document.getElementById("paymentVerifyingView");
 const orderSuccessView = document.getElementById("orderSuccessView");
 const receiptContent = document.getElementById("receiptContent");
-const sendWhatsAppReceiptBtn = document.getElementById("sendWhatsAppReceiptBtn");
-const trackThisOrderNowBtn = document.getElementById("trackThisOrderNowBtn");
-
-const modalArtTitle = document.getElementById("modalArtTitle");
-const modalArtCategory = document.getElementById("modalArtCategory");
-const modalArtPrice = document.getElementById("modalArtPrice");
-const modalCustomChoicePreview = document.getElementById("modalCustomChoicePreview");
-
 const deliveryZoneSelect = document.getElementById("deliveryZoneSelect");
 const summaryItemPrice = document.getElementById("summaryItemPrice");
 const summaryDeliveryFee = document.getElementById("summaryDeliveryFee");
 const summaryGrandTotal = document.getElementById("summaryGrandTotal");
-
+const modalArtPrice = document.getElementById("modalArtPrice");
 const checkoutUpiPanel = document.getElementById("checkoutUpiPanel");
 const formUpiQrImg = document.getElementById("formUpiQrImg");
 const mainSubmitOrderBtn = document.getElementById("mainSubmitOrderBtn");
@@ -863,88 +885,54 @@ let lastPlacedOrderData = null;
 let currentCalculatedTotal = 0;
 let isAwaitingUpiReturn = false;
 let pendingOrderDraft = null;
-let desktopFallbackTimer = null;
 
 function enforceAmalapuramDeliveryGuard() {
   const warningEl = document.getElementById("amalapuramZoneWarning");
   if (!deliveryZoneSelect) return true;
-
   const pin = (custPincode ? custPincode.value : "").replace(/[^0-9]/g, "");
-  const isSelfPickup = deliveryZoneSelect.value === "0";
-  const isValidPin = AMALAPURAM_LOCAL_PINCODES.includes(pin);
-
-  if (isSelfPickup || pin.length < 6) {
+  if (deliveryZoneSelect.value === "0" || pin.length < 6) {
     if (warningEl) warningEl.style.display = "none";
     return true;
   }
-
-  if (pin === "533201" && deliveryZoneSelect.value === "40") {
-    deliveryZoneSelect.value = "25";
-  } else if (isValidPin && pin !== "533201" && deliveryZoneSelect.value === "25") {
-    deliveryZoneSelect.value = "40";
-  }
-
-  if (warningEl) {
-    warningEl.style.display = isValidPin ? "none" : "block";
-  }
+  const isValidPin = AMALAPURAM_LOCAL_PINCODES.includes(pin);
+  if (pin === "533201" && deliveryZoneSelect.value === "40") deliveryZoneSelect.value = "25";
+  else if (isValidPin && pin !== "533201" && deliveryZoneSelect.value === "25") deliveryZoneSelect.value = "40";
+  if (warningEl) warningEl.style.display = isValidPin ? "none" : "block";
   return isValidPin;
 }
 
-if (custPincode) {
-  custPincode.addEventListener("input", () => {
-    enforceAmalapuramDeliveryGuard();
-    recalculateCheckoutTotals();
-  });
-}
+if (custPincode) custPincode.addEventListener("input", () => { enforceAmalapuramDeliveryGuard(); recalculateCheckoutTotals(); });
 
 function recalculateCheckoutTotals() {
   if (!currentActiveProduct) return;
-
   enforceAmalapuramDeliveryGuard();
   const itemPriceNum = getEffectiveUnitPrice(currentActiveProduct) * selectedModalQty;
   let deliveryFeeNum = parseInt(deliveryZoneSelect ? deliveryZoneSelect.value : "25", 10) || 0;
-
   const freeRule = getFreeDeliveryRule();
-  if (freeRule.enabled && deliveryFeeNum > 0 && itemPriceNum >= (Number(freeRule.threshold) || 299)) {
-    deliveryFeeNum = 0;
-  }
+  if (freeRule.enabled && deliveryFeeNum > 0 && itemPriceNum >= (Number(freeRule.threshold) || 299)) deliveryFeeNum = 0;
 
   currentCalculatedTotal = itemPriceNum + deliveryFeeNum;
-
+  const freeLabel = currentLang === "te" ? "ఉచితం (FREE)" : "FREE";
   if (summaryItemPrice) summaryItemPrice.textContent = `₹${itemPriceNum.toLocaleString("en-IN")}`;
-  if (summaryDeliveryFee) summaryDeliveryFee.textContent = deliveryFeeNum === 0 ? "FREE" : `+₹${deliveryFeeNum}`;
+  if (summaryDeliveryFee) summaryDeliveryFee.textContent = deliveryFeeNum === 0 ? freeLabel : `+₹${deliveryFeeNum}`;
   if (summaryGrandTotal) summaryGrandTotal.textContent = `₹${currentCalculatedTotal.toLocaleString("en-IN")}`;
   if (modalArtPrice) modalArtPrice.textContent = `₹${currentCalculatedTotal.toLocaleString("en-IN")}`;
 
-  const tempOrderRef = "IB-" + Math.floor(100000 + Math.random() * 900000);
-  const upiDeepLink = `upi://pay?pa=${encodeURIComponent(STORE_UPI_ID)}&pn=${encodeURIComponent(STORE_UPI_NAME)}&am=${currentCalculatedTotal}&cu=INR&tn=${encodeURIComponent(tempOrderRef)}`;
-  if (formUpiQrImg) {
-    formUpiQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(upiDeepLink)}`;
-  }
+  const upiDeepLink = `upi://pay?pa=${encodeURIComponent(STORE_UPI_ID)}&pn=${encodeURIComponent(STORE_UPI_NAME)}&am=${currentCalculatedTotal}&cu=INR&tn=INTIBUTTA`;
+  if (formUpiQrImg) formUpiQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(upiDeepLink)}`;
 }
 
-if (deliveryZoneSelect) {
-  deliveryZoneSelect.addEventListener("change", recalculateCheckoutTotals);
-}
+if (deliveryZoneSelect) deliveryZoneSelect.addEventListener("change", recalculateCheckoutTotals);
 
 document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
   radio.addEventListener("change", (e) => {
     const isUpi = e.target.value === "UPI Online";
-    if (isUpi) {
-      if (checkoutUpiPanel) checkoutUpiPanel.style.display = "block";
-      if (mainSubmitOrderBtn) {
-        mainSubmitOrderBtn.style.display = "none";
-        mainSubmitOrderBtn.disabled = true;
-      }
-      recalculateCheckoutTotals();
-    } else {
-      if (checkoutUpiPanel) checkoutUpiPanel.style.display = "none";
-      if (mainSubmitOrderBtn) {
-        mainSubmitOrderBtn.style.display = "block";
-        mainSubmitOrderBtn.disabled = false;
-        mainSubmitOrderBtn.textContent = "Confirm & Place Order 🛵";
-      }
+    if (checkoutUpiPanel) checkoutUpiPanel.style.display = isUpi ? "block" : "none";
+    if (mainSubmitOrderBtn) {
+      mainSubmitOrderBtn.style.display = isUpi ? "none" : "block";
+      mainSubmitOrderBtn.disabled = isUpi;
     }
+    if (isUpi) recalculateCheckoutTotals();
   });
 });
 
@@ -954,228 +942,103 @@ function collectCurrentOrderData(paymentMode) {
   const street = document.getElementById("custStreet").value.trim();
   const city = document.getElementById("custCity").value.trim();
   const pincode = document.getElementById("custPincode").value.trim();
-  const mapLink = custGpsMapLink ? custGpsMapLink.value : "";
-
   const slotSelect = document.getElementById("deliverySlotSelect");
   const chosenSlot = slotSelect ? slotSelect.value : "Morning Slot (7:30 AM - 10:30 AM)";
-
-  const orderId = "IB-" + Math.floor(100000 + Math.random() * 900000);
-  const categoryInfo = `${currentActiveProduct.mainCategoryName} (${currentActiveProduct.subCategoryName})`;
   const customBlueprint = liveSummaryText ? liveSummaryText.textContent : "Standard Fresh Pack";
-  const note = customPersonalNote ? customPersonalNote.value.trim() : "";
-  const customMessageInput = document.getElementById("orderCustomMessage");
-  const checkoutNote = customMessageInput ? customMessageInput.value.trim() : "";
-  const fullAddress = `${street}, ${city} - ${pincode}`;
-
+  const checkoutNote = (document.getElementById("orderCustomMessage")?.value || "").trim();
   const itemPriceNum = getEffectiveUnitPrice(currentActiveProduct) * selectedModalQty;
   let deliveryFeeNum = parseInt(deliveryZoneSelect ? deliveryZoneSelect.value : "25", 10) || 0;
   const freeRule = getFreeDeliveryRule();
-  if (freeRule.enabled && deliveryFeeNum > 0 && itemPriceNum >= (Number(freeRule.threshold) || 299)) {
-    deliveryFeeNum = 0;
-  }
-
-  const selectedOption = deliveryZoneSelect ? deliveryZoneSelect.options[deliveryZoneSelect.selectedIndex] : null;
-  const zoneName = selectedOption ? (selectedOption.getAttribute("data-name") || "Amalapuram") : "Amalapuram";
+  if (freeRule.enabled && deliveryFeeNum > 0 && itemPriceNum >= (Number(freeRule.threshold) || 299)) deliveryFeeNum = 0;
 
   return {
-    orderId: orderId,
+    orderId: "IB-" + Math.floor(100000 + Math.random() * 900000),
     status: "Pending",
     customDeliveryDate: chosenSlot,
     item: `${selectedModalQty > 1 ? selectedModalQty + "x " : ""}${currentActiveProduct.title}${selectedPackOption ? " (" + selectedPackOption.label + ")" : ""}`,
-    category: categoryInfo,
+    category: `${currentActiveProduct.mainCategoryName} (${currentActiveProduct.subCategoryName})`,
     customSelection: checkoutNote ? `${customBlueprint} | Note: ${checkoutNote}` : customBlueprint,
-    customOrderText: checkoutNote,
-    giftWrap: false,
-    specialNotes: note || checkoutNote || "None",
+    specialNotes: checkoutNote || "None",
     itemPrice: `₹${itemPriceNum}`,
     deliveryFee: `₹${deliveryFeeNum}`,
-    deliveryZone: zoneName,
+    deliveryZone: "Amalapuram",
     price: `₹${currentCalculatedTotal}`,
     customerName: name,
     phone: phone,
-    address: fullAddress,
-    googleMapsLink: mapLink,
+    address: `${street}, ${city} - ${pincode}`,
+    googleMapsLink: custGpsMapLink ? custGpsMapLink.value : "",
     payment: paymentMode,
     orderDate: new Date().toLocaleDateString("en-IN")
   };
 }
 
-function saveCustomerAddressProfile() {
-  const profile = {
-    name: (document.getElementById("custName")?.value || "").trim(),
-    phone: (document.getElementById("custPhone")?.value || "").trim(),
-    street: (document.getElementById("custStreet")?.value || "").trim(),
-    city: (document.getElementById("custCity")?.value || "Amalapuram").trim(),
-    pincode: (document.getElementById("custPincode")?.value || "533201").trim(),
-    mapLink: (custGpsMapLink?.value || "").trim()
-  };
-  if (profile.name && profile.phone) {
-    localStorage.setItem("intibutta_customer_profile", JSON.stringify(profile));
-  }
-}
-
-function prefillSavedCustomerAddress() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("intibutta_customer_profile") || "null");
-    if (!saved) return;
-    if (document.getElementById("custName") && saved.name) document.getElementById("custName").value = saved.name;
-    if (document.getElementById("custPhone") && saved.phone) document.getElementById("custPhone").value = saved.phone;
-    if (document.getElementById("custStreet") && saved.street) document.getElementById("custStreet").value = saved.street;
-    if (document.getElementById("custCity") && saved.city) document.getElementById("custCity").value = saved.city;
-    if (document.getElementById("custPincode") && saved.pincode) document.getElementById("custPincode").value = saved.pincode;
-    if (custGpsMapLink && saved.mapLink) custGpsMapLink.value = saved.mapLink;
-  } catch (err) {}
-}
-
 function validateShippingForm() {
+  const isTe = currentLang === "te";
   const name = document.getElementById("custName").value.trim();
   const phone = document.getElementById("custPhone").value.trim();
   const street = document.getElementById("custStreet").value.trim();
   const city = document.getElementById("custCity").value.trim();
   const pincode = document.getElementById("custPincode").value.trim();
-
   if (!name || !phone || !street || !city || !pincode) {
-    alert("Please fill in your complete Amalapuram address and 10-digit mobile number!");
+    alert(isTe ? "దయచేసి మీ పూర్తి అమలాపురం చిరునామా మరియు 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి!" : "Please fill in your complete Amalapuram address and 10-digit mobile number!");
     return false;
   }
   if (!/^[0-9]{10}$/.test(phone)) {
-    alert("Please enter a valid 10-digit mobile phone number.");
+    alert(isTe ? "దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి." : "Please enter a valid 10-digit mobile phone number.");
     return false;
   }
   if (!enforceAmalapuramDeliveryGuard()) {
-    alert("📍 We currently deliver only in Amalapuram & nearby areas (533201–533222) or via Store Self Pickup.");
+    alert(isTe ? "📍 మేము ప్రస్తుతం అమలాపురం & సమీప గ్రామాలకు (533201–533222) మాత్రమే డెలివరీ చేస్తున్నాము." : "📍 We currently deliver only in Amalapuram & nearby areas (533201–533222).");
     return false;
   }
   return true;
 }
 
-function syncOrderToGoogleSheet(orderData) {
-  if (!GOOGLE_SHEET_WEBHOOK_URL) return;
-  fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(orderData)
-  }).catch(err => console.error("Error syncing to Google Sheet:", err));
-}
-
 function generateWhatsAppOrderUrl(order) {
-  const messageText =
-`🥬 *NEW ORDER - INTIBUTTA (ఇంటిబుట్ట)*
-━━━━━━━━━━━━━━━━━━
-🆔 *Order ID:* ${order.orderId}
-⏰ *Delivery Slot:* ${order.customDeliveryDate || "Morning Slot"}
-📅 *Date:* ${order.orderDate}
-
-👤 *CUSTOMER:*
-• *Name:* ${order.customerName}
-• *Phone:* ${order.phone}
-• *Address:* ${order.address}
-${order.googleMapsLink ? `• *GPS Pin:* ${order.googleMapsLink}\n` : ""}
-🛒 *ITEMS ORDERED:*
-• ${order.item}
-• *Cut / Preferences:* ${order.customSelection}
-
-💰 *TOTAL:* ${order.price} (${order.payment})
-━━━━━━━━━━━━━━━━━━
-_Please confirm my Amalapuram delivery slot!_`;
-
+  const messageText = `🥬 *NEW ORDER - INTIBUTTA (ఇంటిబుట్ట)*\n🆔 *Order ID:* ${order.orderId}\n⏰ *Delivery Slot:* ${order.customDeliveryDate}\n👤 *Name:* ${order.customerName} (${order.phone})\n📍 *Address:* ${order.address}\n🛒 *Items:* ${order.item}\n💰 *Total:* ${order.price} (${order.payment})`;
   return `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
 }
 
 function finalizeAndShowReceipt(orderData) {
-  clearTimeout(desktopFallbackTimer);
   lastPlacedOrderData = orderData;
-
   const existingOrders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
   existingOrders.push(orderData);
   localStorage.setItem("intibutta_orders", JSON.stringify(existingOrders));
 
-  syncOrderToGoogleSheet(orderData);
-
-  const successHeading = document.getElementById("successHeading");
-  const successSubtext = document.getElementById("successSubtext");
-
-  if (orderData.payment && orderData.payment.includes("UPI")) {
-    if (successHeading) successHeading.textContent = "Payment Verified & Order Confirmed! 🎉";
-    if (successSubtext) successSubtext.textContent = "Your fresh items are queued for your selected delivery slot.";
-  } else {
-    if (successHeading) successHeading.textContent = "Order Confirmed (Cash / UPI on Delivery)! 🛵";
-    if (successSubtext) successSubtext.textContent = "We will pack your fresh items right before your chosen delivery slot.";
+  if (GOOGLE_SHEET_WEBHOOK_URL) {
+    fetch(GOOGLE_SHEET_WEBHOOK_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(orderData) }).catch(() => {});
   }
 
-  const mapLinkSnippet = orderData.googleMapsLink
-    ? `<p><strong>📍 GPS Pin:</strong> <a href="${orderData.googleMapsLink}" target="_blank" style="color:#0284c7; text-decoration:underline;">Open Google Maps</a></p>`
-    : "";
-  const waUrl = generateWhatsAppOrderUrl(orderData);
+  const isTe = currentLang === "te";
+  if (document.getElementById("successHeading")) document.getElementById("successHeading").textContent = isTe ? "ఆర్డర్ నిర్ధారించబడింది! 🎉" : "Order Confirmed! 🎉";
+  if (document.getElementById("successSubtext")) document.getElementById("successSubtext").textContent = isTe ? "మీరు ఎంచుకున్న స్లాట్‌లో తాజా సరుకులు పంపబడతాయి." : "Your fresh items are queued for your selected delivery slot.";
 
   if (receiptContent) {
     receiptContent.innerHTML = `
-      <div style="display:flex; justify-content:space-between; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
-        <span><strong>Order ID:</strong> ${orderData.orderId}</span>
-        <span style="color:#15803d; font-weight:700;">${(orderData.payment && orderData.payment.includes("UPI")) ? "🟢 PAID" : "🟡 COD CONFIRMED"}</span>
-      </div>
-      <p><strong>⏰ Delivery Slot:</strong> <span style="color:#ea580c; font-weight:700;">${orderData.customDeliveryDate}</span></p>
-      <p><strong>Items:</strong> ${orderData.item}</p>
-      <p><strong>Preferences:</strong> ${orderData.customSelection}</p>
-      <p><strong>Items Cost:</strong> ${orderData.itemPrice} | <strong>Delivery:</strong> ${orderData.deliveryFee}</p>
-      <p style="font-size:1rem; font-weight:700; color:#15803d;"><strong>Grand Total:</strong> ${orderData.price}</p>
-      <p><strong>Deliver To:</strong> ${orderData.customerName}, ${orderData.phone}</p>
-      <p><strong>Address:</strong> ${orderData.address}</p>
-      ${mapLinkSnippet}
-      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1; text-align: center;">
-        <a href="${waUrl}" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #25D366; color: #ffffff; text-decoration: none; padding: 11px 16px; border-radius: 25px; font-weight: 700; font-size: 0.9rem;">
-          💬 Send Order Slip on WhatsApp
-        </a>
+      <p><strong>${isTe ? "ఆర్డర్ ID" : "Order ID"}:</strong> ${orderData.orderId}</p>
+      <p><strong>⏰ ${isTe ? "డెలివరీ స్లాట్" : "Delivery Slot"}:</strong> ${orderData.customDeliveryDate}</p>
+      <p><strong>${isTe ? "సరుకులు" : "Items"}:</strong> ${orderData.item}</p>
+      <p><strong>${isTe ? "మొత్తం బిల్లు" : "Grand Total"}:</strong> ${orderData.price}</p>
+      <p><strong>${isTe ? "చిరునామా" : "Address"}:</strong> ${orderData.address}</p>
+      <div style="margin-top: 12px; text-align: center;">
+        <a href="${generateWhatsAppOrderUrl(orderData)}" target="_blank" style="display: block; background: #25D366; color: #fff; text-decoration: none; padding: 10px; border-radius: 20px; font-weight: 700;">💬 ${isTe ? "వాట్సాప్‌లో ఆర్డర్ పంపండి" : "Send Order Slip on WhatsApp"}</a>
       </div>
     `;
   }
-
   if (checkoutFormView) checkoutFormView.style.display = "none";
   if (paymentVerifyingView) paymentVerifyingView.style.display = "none";
   if (orderSuccessView) orderSuccessView.style.display = "block";
-
-  saveCustomerAddressProfile();
-  isAwaitingUpiReturn = false;
-  pendingOrderDraft = null;
-}
-
-function showPaymentToast(msg) {
-  const toast = document.getElementById("paymentStatusToast");
-  const toastMsg = document.getElementById("paymentStatusToastMsg");
-  if (!toast) return;
-  if (toastMsg) toastMsg.textContent = msg;
-  toast.style.display = "flex";
-  setTimeout(() => { toast.style.display = "none"; }, 4500);
-}
-
-function triggerDirectUpiPayment(appName) {
-  if (!validateShippingForm()) return;
-
-  pendingOrderDraft = collectCurrentOrderData(`Paid via ${appName}`);
-  const cleanAmount = currentCalculatedTotal;
-  const note = encodeURIComponent(`Order ${pendingOrderDraft.orderId}`);
-  const payee = encodeURIComponent(STORE_UPI_NAME);
-  const upiDeepLink = `upi://pay?pa=${encodeURIComponent(STORE_UPI_ID)}&pn=${payee}&am=${cleanAmount}&cu=INR&tn=${note}`;
-
-  isAwaitingUpiReturn = true;
-
-  if (checkoutFormView) checkoutFormView.style.display = "none";
-  if (paymentVerifyingView) {
-    paymentVerifyingView.style.display = "block";
-    const h3 = paymentVerifyingView.querySelector("h3");
-    const p = paymentVerifyingView.querySelector("p");
-    if (h3) h3.textContent = "Connecting to " + appName + "...";
-    if (p) p.textContent = "Complete payment in your UPI app. Your receipt will appear right after.";
-  }
-
-  window.location.href = upiDeepLink;
 }
 
 document.querySelectorAll(".direct-upi-trigger-btn").forEach(btn => {
   btn.addEventListener("click", (e) => {
     e.preventDefault();
-    triggerDirectUpiPayment(btn.getAttribute("data-app") || "UPI App");
+    if (!validateShippingForm()) return;
+    pendingOrderDraft = collectCurrentOrderData(`Paid via ${btn.getAttribute("data-app") || "UPI"}`);
+    isAwaitingUpiReturn = true;
+    if (checkoutFormView) checkoutFormView.style.display = "none";
+    if (paymentVerifyingView) paymentVerifyingView.style.display = "block";
+    window.location.href = `upi://pay?pa=${encodeURIComponent(STORE_UPI_ID)}&pn=${encodeURIComponent(STORE_UPI_NAME)}&am=${currentCalculatedTotal}&cu=INR&tn=${encodeURIComponent(pendingOrderDraft.orderId)}`;
   });
 });
 
@@ -1183,36 +1046,21 @@ window.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && isAwaitingUpiReturn && pendingOrderDraft) {
     isAwaitingUpiReturn = false;
     setTimeout(() => {
-      const isConfirmed = confirm(
-        `💳 Payment Verification for Order ${pendingOrderDraft.orderId}:\n\n` +
-        `Did your UPI payment of ₹${currentCalculatedTotal} succeed?`
-      );
-      if (isConfirmed) {
+      if (confirm(currentLang === "te" ? `₹${currentCalculatedTotal} UPI చెల్లింపు పూర్తయిందా?` : `Did your UPI payment of ₹${currentCalculatedTotal} succeed?`)) {
         finalizeAndShowReceipt(pendingOrderDraft);
       } else {
         if (paymentVerifyingView) paymentVerifyingView.style.display = "none";
         if (checkoutFormView) checkoutFormView.style.display = "block";
-        showPaymentToast("⚠️ Payment cancelled. Retry UPI or choose Cash on Delivery.");
       }
-    }, 600);
+    }, 500);
   }
 });
 
-const orderForm = document.getElementById("orderForm");
-if (orderForm) {
-  orderForm.addEventListener("submit", (e) => {
+if (document.getElementById("orderForm")) {
+  document.getElementById("orderForm").addEventListener("submit", (e) => {
     e.preventDefault();
     if (!validateShippingForm()) return;
-
-    const payInput = document.querySelector('input[name="paymentMethod"]:checked');
-    const paymentMethod = payInput ? payInput.value : "COD";
-    if (paymentMethod === "UPI Online") {
-      alert("Please tap one of the UPI buttons (PhonePe / GPay / Paytm) to pay.");
-      return;
-    }
-
-    const codOrder = collectCurrentOrderData("Cash / UPI on Delivery (COD)");
-    finalizeAndShowReceipt(codOrder);
+    finalizeAndShowReceipt(collectCurrentOrderData("Cash / UPI on Delivery (COD)"));
   });
 }
 
@@ -1220,70 +1068,32 @@ if (openCheckoutModalBtn) {
   openCheckoutModalBtn.addEventListener("click", () => {
     if (!currentActiveProduct) return;
     isCartCheckoutMode = false;
-
     if (productModal) productModal.classList.remove("active");
     if (checkoutFormView) checkoutFormView.style.display = "block";
     if (paymentVerifyingView) paymentVerifyingView.style.display = "none";
     if (orderSuccessView) orderSuccessView.style.display = "none";
-
-    if (modalArtTitle) modalArtTitle.textContent = getDisplayTitle(currentActiveProduct);
-    if (modalArtCategory) modalArtCategory.textContent = `${currentActiveProduct.mainCategoryName} • ${currentActiveProduct.subCategoryName}`;
-    if (modalCustomChoicePreview) modalCustomChoicePreview.textContent = liveSummaryText ? liveSummaryText.textContent : "";
-
-    const codRadio = document.querySelector('input[name="paymentMethod"][value="COD"]');
-    if (codRadio) codRadio.checked = true;
-    if (checkoutUpiPanel) checkoutUpiPanel.style.display = "none";
-    if (mainSubmitOrderBtn) {
-      mainSubmitOrderBtn.style.display = "block";
-      mainSubmitOrderBtn.disabled = false;
-      mainSubmitOrderBtn.textContent = "Confirm & Place Order 🛵";
-    }
-    prefillSavedCustomerAddress();
+    if (document.getElementById("modalArtTitle")) document.getElementById("modalArtTitle").textContent = getDisplayTitle(currentActiveProduct);
+    if (document.getElementById("modalArtCategory")) document.getElementById("modalArtCategory").textContent = getDisplayCategoryLine(currentActiveProduct);
+    if (document.getElementById("modalCustomChoicePreview")) document.getElementById("modalCustomChoicePreview").textContent = liveSummaryText ? liveSummaryText.textContent : "";
+    applyStoreLanguage();
     resetCheckoutPromoState();
     recalculateCheckoutTotals();
     if (orderModal) orderModal.classList.add("active");
   });
 }
-
-if (closeModal) {
-  closeModal.addEventListener("click", () => {
-    if (orderModal) orderModal.classList.remove("active");
-  });
-}
-
-if (sendWhatsAppReceiptBtn) {
-  sendWhatsAppReceiptBtn.addEventListener("click", () => {
-    if (!lastPlacedOrderData) return;
-    window.open(generateWhatsAppOrderUrl(lastPlacedOrderData), "_blank");
-  });
-}
-
-if (trackThisOrderNowBtn) {
-  trackThisOrderNowBtn.addEventListener("click", () => {
-    if (orderModal) orderModal.classList.remove("active");
-    if (lastPlacedOrderData) openOrderTrackerWithQuery(lastPlacedOrderData.orderId);
-  });
-}
-
-const whatsappChatOnlyBtn = document.getElementById("whatsappChatOnlyBtn");
-if (whatsappChatOnlyBtn) {
-  whatsappChatOnlyBtn.addEventListener("click", () => {
+if (closeModal) closeModal.addEventListener("click", () => orderModal.classList.remove("active"));
+if (document.getElementById("sendWhatsAppReceiptBtn")) document.getElementById("sendWhatsAppReceiptBtn").addEventListener("click", () => { if (lastPlacedOrderData) window.open(generateWhatsAppOrderUrl(lastPlacedOrderData), "_blank"); });
+if (document.getElementById("trackThisOrderNowBtn")) document.getElementById("trackThisOrderNowBtn").addEventListener("click", () => { orderModal.classList.remove("active"); if (lastPlacedOrderData) openOrderTrackerWithQuery(lastPlacedOrderData.orderId); });
+if (document.getElementById("whatsappChatOnlyBtn")) {
+  document.getElementById("whatsappChatOnlyBtn").addEventListener("click", () => {
     if (!currentActiveProduct) return;
-    const blueprint = liveSummaryText ? liveSummaryText.textContent : "Standard";
-    let msg = `*Hi INTIBUTTA (ఇంటిబుట్ట)!* 🥬🍗\n\nI want to order:\n• *Item:* ${currentActiveProduct.title}\n• *Option:* ${blueprint}\n• *Price:* ${detailDiscountPrice ? detailDiscountPrice.textContent : currentActiveProduct.discountPrice}\n\nPlease deliver to my Amalapuram address!`;
+    const msg = `*Hi INTIBUTTA (ఇంటిబుట్ట)!* 🥬🍗\nI want to order: *${currentActiveProduct.title}* (${liveSummaryText ? liveSummaryText.textContent : ""})`;
     window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
   });
 }
 
-// ==========================================================================
-// LIVE ORDER TRACKER
-// ==========================================================================
 const customerTrackModal = document.getElementById("customerTrackModal");
-const openTrackModalBtn = document.getElementById("openTrackModalBtn");
-const heroTrackBtn = document.getElementById("heroTrackBtn");
-const closeTrackModal = document.getElementById("closeTrackModal");
 const trackInputQuery = document.getElementById("trackInputQuery");
-const searchTrackBtn = document.getElementById("searchTrackBtn");
 const trackErrorMsg = document.getElementById("trackErrorMsg");
 const trackResultContainer = document.getElementById("trackResultContainer");
 
@@ -1291,210 +1101,91 @@ function openCustomerTrackModal() {
   if (trackErrorMsg) trackErrorMsg.style.display = "none";
   if (trackResultContainer) trackResultContainer.style.display = "none";
   if (trackInputQuery) trackInputQuery.value = "";
+  applyStoreLanguage();
   if (customerTrackModal) customerTrackModal.classList.add("active");
 }
+if (document.getElementById("openTrackModalBtn")) document.getElementById("openTrackModalBtn").addEventListener("click", openCustomerTrackModal);
+if (document.getElementById("heroTrackBtn")) document.getElementById("heroTrackBtn").addEventListener("click", openCustomerTrackModal);
+if (document.getElementById("closeTrackModal")) document.getElementById("closeTrackModal").addEventListener("click", () => customerTrackModal.classList.remove("active"));
 
-if (openTrackModalBtn) openTrackModalBtn.addEventListener("click", openCustomerTrackModal);
-if (heroTrackBtn) heroTrackBtn.addEventListener("click", openCustomerTrackModal);
-if (closeTrackModal) closeTrackModal.addEventListener("click", () => customerTrackModal.classList.remove("active"));
-
-function openOrderTrackerWithQuery(queryId) {
-  openCustomerTrackModal();
-  if (trackInputQuery) trackInputQuery.value = queryId;
-  executeOrderTrack(queryId);
-}
+function openOrderTrackerWithQuery(id) { openCustomerTrackModal(); if (trackInputQuery) trackInputQuery.value = id; executeOrderTrack(id); }
 
 async function executeOrderTrack(query) {
   const q = (query || (trackInputQuery ? trackInputQuery.value : "")).trim().toLowerCase();
   if (!q) return;
-
-  if (trackErrorMsg) trackErrorMsg.style.display = "none";
-  if (searchTrackBtn) {
-    searchTrackBtn.textContent = "⏳ Searching...";
-    searchTrackBtn.disabled = true;
-  }
-
+  const isTe = currentLang === "te";
   let orders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
-
-  if (GOOGLE_SHEET_WEBHOOK_URL) {
-    try {
-      const res = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?t=${Date.now()}`);
-      const data = await res.json();
-      if (data && data.result === "success" && Array.isArray(data.orders)) {
-        const mergedMap = new Map();
-        orders.forEach(o => { if (o.orderId) mergedMap.set(o.orderId, o); });
-        data.orders.forEach(cloudOrder => {
-          if (!cloudOrder.orderId) return;
-          if (mergedMap.has(cloudOrder.orderId)) {
-            const existing = mergedMap.get(cloudOrder.orderId);
-            existing.status = cloudOrder.status || existing.status;
-            mergedMap.set(cloudOrder.orderId, existing);
-          } else {
-            mergedMap.set(cloudOrder.orderId, cloudOrder);
-          }
-        });
-        orders = Array.from(mergedMap.values());
-        localStorage.setItem("intibutta_orders", JSON.stringify(orders));
-      }
-    } catch (err) {}
-  }
-
-  if (searchTrackBtn) {
-    searchTrackBtn.textContent = "Track 🔍";
-    searchTrackBtn.disabled = false;
-  }
-
-  const matched = orders.slice().reverse().find(o =>
-    (o.orderId && o.orderId.toLowerCase() === q) ||
-    (o.phone && o.phone.replace(/[^0-9]/g, "") === q.replace(/[^0-9]/g, ""))
-  );
-
+  const matched = orders.slice().reverse().find(o => (o.orderId && o.orderId.toLowerCase() === q) || (o.phone && o.phone.replace(/[^0-9]/g, "") === q.replace(/[^0-9]/g, "")));
   if (!matched) {
     if (trackErrorMsg) trackErrorMsg.style.display = "block";
     if (trackResultContainer) trackResultContainer.style.display = "none";
     return;
   }
-
-  const status = matched.status || "Pending";
-  let stageText = "🟡 Order Confirmed — Scheduled for Your Delivery Slot";
-  if (status === "Crafting") stageText = "🔪 Packing & Cutting Fresh Items Now";
-  else if (status === "Shipped") stageText = "🛵 Out for Delivery in Amalapuram!";
-  else if (status === "Delivered") stageText = "✅ Delivered at Doorstep";
-
-  trackResultContainer.innerHTML = `
-    <div style="background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:14px; padding:16px;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-        <span style="font-weight:700; color:#15803d;">${matched.orderId}</span>
-        <span style="font-weight:700; color:#ea580c;">${matched.price}</span>
-      </div>
-      <div style="text-align:center; padding:8px; background:#fff; border-radius:8px; font-size:0.85rem; font-weight:700; color:#1e293b; margin-bottom:10px;">
-        ${stageText}
-      </div>
-      <div style="font-size:0.84rem; line-height:1.6; color:#334155;">
-        <p><strong>⏰ Delivery Slot:</strong> ${matched.customDeliveryDate || "Morning Slot"}</p>
-        <p><strong>Items:</strong> ${matched.item}</p>
-        <p><strong>Options:</strong> ${matched.customSelection}</p>
-        <p><strong>Address:</strong> ${matched.address}</p>
-      </div>
-    </div>
-  `;
+  trackResultContainer.innerHTML = `<div style="background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:14px; padding:16px;"><strong>${matched.orderId}</strong> — ${matched.price}<br><p style="margin-top:6px;"><strong>${isTe ? "సరుకులు" : "Items"}:</strong> ${matched.item}</p><p><strong>${isTe ? "స్థితి" : "Status"}:</strong> ${matched.status || "Pending"}</p></div>`;
   trackResultContainer.style.display = "block";
 }
+if (document.getElementById("searchTrackBtn")) document.getElementById("searchTrackBtn").addEventListener("click", () => executeOrderTrack());
 
-if (searchTrackBtn) searchTrackBtn.addEventListener("click", () => executeOrderTrack());
-if (trackInputQuery) {
-  trackInputQuery.addEventListener("keypress", (e) => {
-    if (e.key === "Enter") executeOrderTrack();
-  });
-}
-
-// ==========================================================================
-// MOBILE DRAWER & CATEGORY BUBBLES
-// ==========================================================================
 const mobileNavToggle = document.getElementById("mobileNavToggle");
 const mobileNavDrawer = document.getElementById("mobileNavDrawer");
-const mobileTrackOrderLink = document.getElementById("mobileTrackOrderLink");
-const mobileBottomTrackBtn = document.getElementById("mobileBottomTrackBtn");
-
 if (mobileNavToggle && mobileNavDrawer) {
   mobileNavToggle.addEventListener("click", () => mobileNavDrawer.classList.toggle("active"));
-  mobileNavDrawer.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => mobileNavDrawer.classList.remove("active"));
-  });
+  mobileNavDrawer.querySelectorAll("a").forEach(l => l.addEventListener("click", () => mobileNavDrawer.classList.remove("active")));
 }
+if (document.getElementById("mobileTrackOrderLink")) document.getElementById("mobileTrackOrderLink").addEventListener("click", () => { mobileNavDrawer.classList.remove("active"); openCustomerTrackModal(); });
+if (document.getElementById("mobileBottomTrackBtn")) document.getElementById("mobileBottomTrackBtn").addEventListener("click", openCustomerTrackModal);
 
-if (mobileTrackOrderLink) {
-  mobileTrackOrderLink.addEventListener("click", () => {
-    if (mobileNavDrawer) mobileNavDrawer.classList.remove("active");
-    openCustomerTrackModal();
-  });
-}
-if (mobileBottomTrackBtn) mobileBottomTrackBtn.addEventListener("click", openCustomerTrackModal);
-
-const categoryBubbles = document.querySelectorAll(".category-bubble-card");
-const currentCategoryHeading = document.getElementById("currentCategoryHeading");
-
-categoryBubbles.forEach(bubble => {
+document.querySelectorAll(".category-bubble-card").forEach(bubble => {
   bubble.addEventListener("click", () => {
-    categoryBubbles.forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".category-bubble-card").forEach(b => b.classList.remove("active"));
     bubble.classList.add("active");
-
     activeFilter = bubble.getAttribute("data-category-filter");
     currentPage = 1;
     const label = bubble.querySelector(".bubble-label") ? bubble.querySelector(".bubble-label").textContent : "Market";
-
-    if (currentCategoryHeading) {
-      currentCategoryHeading.textContent = activeFilter === "all"
-        ? (currentLang === "te" ? "నేటి తాజా మార్కెట్" : "Today's Fresh Market")
-        : label;
+    if (document.getElementById("currentCategoryHeading")) {
+      document.getElementById("currentCategoryHeading").textContent = activeFilter === "all" ? (currentLang === "te" ? "నేటి తాజా మార్కెట్" : "Today's Fresh Market") : label;
     }
     renderProductGrid();
   });
 });
 
-// ==========================================================================
-// MULTI-ITEM SHOPPING BASKET
-// ==========================================================================
 let intibuttaCart = JSON.parse(localStorage.getItem("intibutta_cart") || "[]");
 let isCartCheckoutMode = false;
 
 function saveCartToStorage() {
   localStorage.setItem("intibutta_cart", JSON.stringify(intibuttaCart));
-  updateFloatingCartBadge();
-}
-
-function updateFloatingCartBadge() {
   const pill = document.getElementById("floatingCartBtn");
   const countEl = document.getElementById("floatingCartCount");
-  if (!pill || !countEl) return;
-
-  const totalQty = intibuttaCart.reduce((sum, item) => sum + item.qty, 0);
-  countEl.textContent = totalQty;
-  pill.style.display = totalQty > 0 ? "flex" : "none";
+  const totalQty = intibuttaCart.reduce((s, i) => s + i.qty, 0);
+  if (countEl) countEl.textContent = totalQty;
+  if (pill) pill.style.display = totalQty > 0 ? "flex" : "none";
 }
 
 function addCurrentProductToCart() {
   if (!currentActiveProduct) return;
-
-  const unitPrice = getEffectiveUnitPrice(currentActiveProduct);
-  const blueprint = liveSummaryText ? liveSummaryText.textContent : "Standard Fresh Pack";
-  const note = customPersonalNote ? customPersonalNote.value.trim() : "";
-
-  const existingIndex = intibuttaCart.findIndex(
-    item => item.id === currentActiveProduct.id && item.customization === blueprint
-  );
-
-  if (existingIndex > -1) {
-    intibuttaCart[existingIndex].qty += selectedModalQty;
-  } else {
-    intibuttaCart.push({
-      id: currentActiveProduct.id,
-      title: getDisplayTitle(currentActiveProduct),
-      category: `${currentActiveProduct.mainCategoryName} (${currentActiveProduct.subCategoryName})`,
-      unitPrice: unitPrice,
-      qty: selectedModalQty,
-      customization: blueprint,
-      note: note,
-      image: (currentActiveProduct.images && currentActiveProduct.images[0]) || "images/logo1.png?v=2"
-    });
-  }
-
+  intibuttaCart.push({
+    id: currentActiveProduct.id,
+    title: currentActiveProduct.title,
+    titleTe: currentActiveProduct.titleTe || "",
+    category: currentActiveProduct.mainCategoryName,
+    unitPrice: getEffectiveUnitPrice(currentActiveProduct),
+    qty: selectedModalQty,
+    customization: liveSummaryText ? liveSummaryText.textContent : "Standard",
+    image: (currentActiveProduct.images && currentActiveProduct.images[0]) || "images/logo1.png?v=2"
+  });
   saveCartToStorage();
   if (productModal) productModal.classList.remove("active");
   openCartDrawer();
 }
 
 function openCartDrawer() {
+  applyStoreLanguage();
   renderCartDrawerItems();
-  const drawer = document.getElementById("cartDrawerModal");
-  if (drawer) drawer.classList.add("active");
+  if (document.getElementById("cartDrawerModal")) document.getElementById("cartDrawerModal").classList.add("active");
 }
-
 function closeCartDrawer() {
-  const drawer = document.getElementById("cartDrawerModal");
-  if (drawer) drawer.classList.remove("active");
+  if (document.getElementById("cartDrawerModal")) document.getElementById("cartDrawerModal").classList.remove("active");
 }
-
 function changeCartItemQty(index, delta) {
   if (!intibuttaCart[index]) return;
   intibuttaCart[index].qty += delta;
@@ -1504,452 +1195,80 @@ function changeCartItemQty(index, delta) {
 }
 
 function getFreeDeliveryRule() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("intibutta_delivery_rule") || "null");
-    if (saved && typeof saved.threshold === "number") return saved;
-  } catch (err) {}
-  return { enabled: true, threshold: 299 };
-}
-
-function updateFreeDeliveryProgressBar(subtotal) {
-  const wrap = document.getElementById("freeDeliveryProgressWrap");
-  const textEl = document.getElementById("freeDeliveryProgressText");
-  const fillEl = document.getElementById("freeDeliveryProgressFill");
-  if (!wrap || !textEl || !fillEl) return;
-
-  const rule = getFreeDeliveryRule();
-  if (!rule.enabled) {
-    wrap.style.display = "none";
-    return;
-  }
-
-  wrap.style.display = "block";
-  const threshold = Number(rule.threshold) || 299;
-  const remaining = Math.max(0, threshold - subtotal);
-  const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
-  fillEl.style.width = pct + "%";
-
-  if (remaining === 0 && subtotal > 0) {
-    textEl.style.color = "#15803d";
-    textEl.innerHTML = currentLang === "te"
-      ? "🎉 మీకు <strong>ఉచిత అమలాపురం డెలివరీ</strong> లభించింది!"
-      : "🎉 You unlocked <strong>FREE Amalapuram Delivery!</strong>";
-  } else {
-    textEl.style.color = "#1e293b";
-    textEl.innerHTML = currentLang === "te"
-      ? `ఉచిత డెలివరీ కోసం మరో <strong>₹${remaining}</strong> సరుకులు జత చేయండి!`
-      : `Add <strong>₹${remaining}</strong> more for <strong>FREE Amalapuram delivery!</strong>`;
-  }
+  try { return JSON.parse(localStorage.getItem("intibutta_delivery_rule") || '{"enabled":true,"threshold":299}'); } catch (e) { return { enabled: true, threshold: 299 }; }
 }
 
 function renderCartDrawerItems() {
   const container = document.getElementById("cartItemsContainer");
   const subtotalEl = document.getElementById("cartDrawerSubtotal");
-  const checkoutBtn = document.getElementById("proceedCartCheckoutBtn");
   if (!container) return;
-
-  if (intibuttaCart.length === 0) {
-    container.innerHTML = `<div style="text-align:center; padding: 30px 10px; color:#64748b; font-size:0.9rem;">Your Intibutta basket is empty. Add fresh vegetables, fruits, meat, or groceries!</div>`;
-    if (subtotalEl) subtotalEl.textContent = "₹0";
-    if (checkoutBtn) checkoutBtn.style.display = "none";
-    updateFreeDeliveryProgressBar(0);
-    return;
-  }
-
-  if (checkoutBtn) checkoutBtn.style.display = "block";
   let subtotal = 0;
   container.innerHTML = "";
-
   intibuttaCart.forEach((item, idx) => {
-    const lineTotal = item.unitPrice * item.qty;
-    subtotal += lineTotal;
-
+    subtotal += item.unitPrice * item.qty;
+    const name = (currentLang === "te" && item.titleTe) ? item.titleTe : item.title;
     const row = document.createElement("div");
     row.style.cssText = "display:flex; gap:10px; align-items:center; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:10px;";
-    row.innerHTML = `
-      <img src="${item.image}" alt="${item.title}" onerror="this.src='images/logo1.png?v=2'" style="width:52px; height:52px; border-radius:8px; object-fit:cover; flex-shrink:0;">
-      <div style="flex:1; min-width:0;">
-        <div style="font-size:0.86rem; font-weight:700; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.title}</div>
-        <div style="font-size:0.72rem; color:#ea580c; font-weight:600;">${item.customization}</div>
-        <div style="font-size:0.82rem; font-weight:700; color:#15803d; margin-top:2px;">₹${item.unitPrice} × ${item.qty} = ₹${lineTotal}</div>
-      </div>
-      <div style="display:flex; align-items:center; gap:6px; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:3px 6px;">
-        <button type="button" onclick="changeCartItemQty(${idx}, -1)" style="border:none; background:none; font-weight:800; color:#ea580c; cursor:pointer; padding:2px 6px;">−</button>
-        <span style="font-size:0.84rem; font-weight:700; color:#1e293b;">${item.qty}</span>
-        <button type="button" onclick="changeCartItemQty(${idx}, 1)" style="border:none; background:none; font-weight:800; color:#15803d; cursor:pointer; padding:2px 6px;">+</button>
-      </div>
-    `;
+    row.innerHTML = `<div style="flex:1;"><strong>${name}</strong><div style="font-size:0.75rem; color:#ea580c;">${item.customization}</div><div style="font-size:0.82rem; color:#15803d; font-weight:700;">₹${item.unitPrice} × ${item.qty}</div></div><button type="button" onclick="changeCartItemQty(${idx}, -1)" style="padding:4px 10px;">−</button><span>${item.qty}</span><button type="button" onclick="changeCartItemQty(${idx}, 1)" style="padding:4px 10px;">+</button>`;
     container.appendChild(row);
   });
-
   if (subtotalEl) subtotalEl.textContent = `₹${subtotal.toLocaleString("en-IN")}`;
-  updateFreeDeliveryProgressBar(subtotal);
 }
 
-const addToCartModalBtn = document.getElementById("addToCartModalBtn");
-if (addToCartModalBtn) addToCartModalBtn.addEventListener("click", addCurrentProductToCart);
-
-const proceedCartCheckoutBtn = document.getElementById("proceedCartCheckoutBtn");
-if (proceedCartCheckoutBtn) {
-  proceedCartCheckoutBtn.addEventListener("click", () => {
+if (document.getElementById("addToCartModalBtn")) document.getElementById("addToCartModalBtn").addEventListener("click", addCurrentProductToCart);
+if (document.getElementById("proceedCartCheckoutBtn")) {
+  document.getElementById("proceedCartCheckoutBtn").addEventListener("click", () => {
     if (intibuttaCart.length === 0) return;
     isCartCheckoutMode = true;
     closeCartDrawer();
-
-    const totalItems = intibuttaCart.reduce((sum, i) => sum + i.qty, 0);
-    const itemsListSummary = intibuttaCart.map(i => `${i.qty}x ${i.title}`).join(", ");
-    const customSummary = intibuttaCart.map(i => `${i.title}: ${i.customization}`).join(" | ");
-
-    if (modalArtTitle) modalArtTitle.textContent = `Intibutta Basket (${totalItems} Items)`;
-    if (modalArtCategory) modalArtCategory.textContent = itemsListSummary;
-    if (modalCustomChoicePreview) modalCustomChoicePreview.textContent = customSummary;
-
     if (checkoutFormView) checkoutFormView.style.display = "block";
-    if (paymentVerifyingView) paymentVerifyingView.style.display = "none";
     if (orderSuccessView) orderSuccessView.style.display = "none";
-
-    const codRadio = document.querySelector('input[name="paymentMethod"][value="COD"]');
-    if (codRadio) codRadio.checked = true;
-    if (checkoutUpiPanel) checkoutUpiPanel.style.display = "none";
-    if (mainSubmitOrderBtn) {
-      mainSubmitOrderBtn.style.display = "block";
-      mainSubmitOrderBtn.disabled = false;
-      mainSubmitOrderBtn.textContent = "Confirm & Place Order 🛵";
-    }
-    prefillSavedCustomerAddress();
-    resetCheckoutPromoState();
+    applyStoreLanguage();
     recalculateCheckoutTotals();
     if (orderModal) orderModal.classList.add("active");
   });
 }
 
-const _originalRecalculate = recalculateCheckoutTotals;
-recalculateCheckoutTotals = function() {
-  if (!isCartCheckoutMode) {
-    _originalRecalculate();
-    applyActiveDiscountToSummary();
-    return;
-  }
-
-  enforceAmalapuramDeliveryGuard();
-  const itemPriceNum = intibuttaCart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
-  let deliveryFeeNum = parseInt(deliveryZoneSelect ? deliveryZoneSelect.value : "25", 10) || 0;
-  const freeRule = getFreeDeliveryRule();
-  if (freeRule.enabled && deliveryFeeNum > 0 && itemPriceNum >= (Number(freeRule.threshold) || 299)) {
-    deliveryFeeNum = 0;
-  }
-
-  currentCalculatedTotal = itemPriceNum + deliveryFeeNum;
-  if (summaryItemPrice) summaryItemPrice.textContent = `₹${itemPriceNum.toLocaleString("en-IN")}`;
-  if (summaryDeliveryFee) summaryDeliveryFee.textContent = deliveryFeeNum === 0 ? "FREE" : `+₹${deliveryFeeNum}`;
-  if (summaryGrandTotal) summaryGrandTotal.textContent = `₹${currentCalculatedTotal.toLocaleString("en-IN")}`;
-  if (modalArtPrice) modalArtPrice.textContent = `₹${currentCalculatedTotal.toLocaleString("en-IN")}`;
-
-  applyActiveDiscountToSummary();
-
-  const tempOrderRef = "IB-" + Math.floor(100000 + Math.random() * 900000);
-  const upiDeepLink = `upi://pay?pa=${encodeURIComponent(STORE_UPI_ID)}&pn=${encodeURIComponent(STORE_UPI_NAME)}&am=${currentCalculatedTotal}&cu=INR&tn=${encodeURIComponent(tempOrderRef)}`;
-  if (formUpiQrImg) {
-    formUpiQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(upiDeepLink)}`;
-  }
-};
-
-const _originalCollectOrder = collectCurrentOrderData;
-collectCurrentOrderData = function(paymentMode) {
-  if (!isCartCheckoutMode) return _originalCollectOrder(paymentMode);
-
-  const name = document.getElementById("custName").value.trim();
-  const phone = document.getElementById("custPhone").value.trim();
-  const street = document.getElementById("custStreet").value.trim();
-  const city = document.getElementById("custCity").value.trim();
-  const pincode = document.getElementById("custPincode").value.trim();
-  const mapLink = custGpsMapLink ? custGpsMapLink.value : "";
-  const slotSelect = document.getElementById("deliverySlotSelect");
-  const chosenSlot = slotSelect ? slotSelect.value : "Morning Slot (7:30 AM - 10:30 AM)";
-
-  const orderId = "IB-" + Math.floor(100000 + Math.random() * 900000);
-  const itemsCombinedTitle = intibuttaCart.map(i => `${i.qty}x ${i.title}`).join(" + ");
-  const categoriesCombined = [...new Set(intibuttaCart.map(i => i.category))].join(", ");
-  const customCombined = intibuttaCart.map(i => `[${i.title}: ${i.customization}]`).join(" | ");
-  const checkoutNote = (document.getElementById("orderCustomMessage")?.value || "").trim();
-
-  const itemSubtotal = intibuttaCart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
-  let deliveryFeeNum = parseInt(deliveryZoneSelect ? deliveryZoneSelect.value : "25", 10) || 0;
-  const freeRule = getFreeDeliveryRule();
-  if (freeRule.enabled && deliveryFeeNum > 0 && itemSubtotal >= (Number(freeRule.threshold) || 299)) {
-    deliveryFeeNum = 0;
-  }
-  const selectedOption = deliveryZoneSelect ? deliveryZoneSelect.options[deliveryZoneSelect.selectedIndex] : null;
-  const zoneName = selectedOption ? (selectedOption.getAttribute("data-name") || "Amalapuram") : "Amalapuram";
-
-  return {
-    orderId: orderId,
-    status: "Pending",
-    customDeliveryDate: chosenSlot,
-    item: itemsCombinedTitle,
-    category: categoriesCombined,
-    customSelection: checkoutNote ? `${customCombined} | Note: ${checkoutNote}` : customCombined,
-    specialNotes: checkoutNote || "Basket Order",
-    giftWrap: false,
-    itemPrice: `₹${itemSubtotal}`,
-    deliveryFee: `₹${deliveryFeeNum}`,
-    deliveryZone: zoneName,
-    price: `₹${currentCalculatedTotal}`,
-    customerName: name,
-    phone: phone,
-    address: `${street}, ${city} - ${pincode}`,
-    googleMapsLink: mapLink,
-    payment: paymentMode,
-    orderDate: new Date().toLocaleDateString("en-IN")
-  };
-};
-
-const _originalFinalize = finalizeAndShowReceipt;
-finalizeAndShowReceipt = function(orderData) {
-  _originalFinalize(orderData);
-  if (isCartCheckoutMode) {
-    intibuttaCart = [];
-    saveCartToStorage();
-    isCartCheckoutMode = false;
-  }
-};
-
-// ==========================================================================
-// PROMO CODE SYSTEM
-// ==========================================================================
 function getStorePromoSettings() {
-  const saved = localStorage.getItem("intibutta_promo_settings");
-  if (saved) return JSON.parse(saved);
-  return {
-    enabled: true,
-    code: "BUTTA10",
-    type: "percent",
-    value: 10,
-    label: "10% OFF on your first Amalapuram basket"
-  };
+  try { return JSON.parse(localStorage.getItem("intibutta_promo_settings") || '{"enabled":true,"code":"BUTTA10","type":"percent","value":10}'); } catch (e) { return { enabled: true, code: "BUTTA10", type: "percent", value: 10 }; }
 }
-
 let activeAppliedPromo = null;
-
-function syncStorePromoVisibility() {
-  const settings = getStorePromoSettings();
-  const couponContainer = document.querySelector(".coupon-box");
-  const surpriseOfferPill = document.getElementById("surpriseOfferPill");
-  if (couponContainer) couponContainer.style.display = settings.enabled ? "block" : "none";
-  if (surpriseOfferPill) surpriseOfferPill.style.display = settings.enabled ? "flex" : "none";
+function resetCheckoutPromoState() { activeAppliedPromo = null; }
+function applyActiveDiscountToSummary() {}
+function applyStorePromo(code) {
+  const s = getStorePromoSettings();
+  const fb = document.getElementById("couponFeedback");
+  if ((code || "").trim().toUpperCase() === s.code.toUpperCase()) {
+    activeAppliedPromo = s;
+    if (fb) { fb.textContent = "✅ Applied!"; fb.style.color = "#15803d"; fb.style.display = "block"; }
+  } else if (fb) {
+    fb.textContent = "Invalid code"; fb.style.color = "#dc2626"; fb.style.display = "block";
+  }
 }
-
-function resetCheckoutPromoState() {
-  activeAppliedPromo = null;
-  const input = document.getElementById("couponInput");
-  const feedback = document.getElementById("couponFeedback");
-  const discountRow = document.getElementById("discountRow");
-  if (input) input.value = "";
-  if (feedback) feedback.style.display = "none";
-  if (discountRow) discountRow.style.display = "none";
-}
-
-function applyActiveDiscountToSummary() {
-  const discountRow = document.getElementById("discountRow");
-  const discountDisplay = document.getElementById("discountValueDisplay");
-  if (!activeAppliedPromo) {
-    if (discountRow) discountRow.style.display = "none";
-    return;
-  }
-
-  let discountAmount = 0;
-  if (activeAppliedPromo.type === "percent") {
-    discountAmount = Math.round((currentCalculatedTotal * activeAppliedPromo.value) / 100);
-  } else if (activeAppliedPromo.type === "flat") {
-    discountAmount = activeAppliedPromo.value;
-  }
-
-  currentCalculatedTotal = Math.max(0, currentCalculatedTotal - discountAmount);
-  if (discountRow && discountDisplay) {
-    discountDisplay.textContent = `-₹${discountAmount}`;
-    discountRow.style.display = discountAmount > 0 ? "flex" : "none";
-  }
-  if (summaryGrandTotal) summaryGrandTotal.textContent = `₹${currentCalculatedTotal.toLocaleString("en-IN")}`;
-  if (modalArtPrice) modalArtPrice.textContent = `₹${currentCalculatedTotal.toLocaleString("en-IN")}`;
-}
-
-function applyStorePromo(inputCode) {
-  const settings = getStorePromoSettings();
-  const feedback = document.getElementById("couponFeedback");
-  const cleanInput = (inputCode || "").trim().toUpperCase();
-
-  if (!settings.enabled || !cleanInput || cleanInput !== settings.code.toUpperCase()) {
-    activeAppliedPromo = null;
-    if (feedback) {
-      feedback.textContent = "Invalid or inactive promo code.";
-      feedback.style.color = "#dc2626";
-      feedback.style.display = "block";
-    }
-    recalculateCheckoutTotals();
-    return;
-  }
-
-  activeAppliedPromo = settings;
-  const offerText = settings.type === "flat" ? `₹${settings.value} OFF` : `${settings.value}% OFF`;
-  if (feedback) {
-    feedback.textContent = `✅ Applied! (${offerText})`;
-    feedback.style.color = "#15803d";
-    feedback.style.display = "block";
-  }
-  recalculateCheckoutTotals();
-}
-
-const couponInput = document.getElementById("couponInput");
-const applyCouponBtn = document.getElementById("applyCouponBtn");
-if (applyCouponBtn && couponInput) {
-  applyCouponBtn.addEventListener("click", () => applyStorePromo(couponInput.value));
-}
-
-// ==========================================================================
-// CUSTOMER REVIEWS
-// ==========================================================================
-const defaultStarterReviews = [
-  {
-    author: "Srinivas K. (Edarapalli)",
-    stars: 5,
-    item: "Sunday Chicken & Veg Butta",
-    comment: "Ordered Saturday night and received fresh skinless chicken and leafy greens at 8:15 AM sharp. Very convenient for Amalapuram!",
-    date: "2 days ago"
-  },
-  {
-    author: "Padmavathi R. (Clock Tower Area)",
-    stars: 5,
-    item: "Fresh Fruits & Kitchen Vegetable Box",
-    comment: "Bananas, apples, gongura, and bendakaya were super fresh—just like picking them directly at the morning market.",
-    date: "5 days ago"
-  }
-];
-
-function getStoredReviews() {
-  const stored = localStorage.getItem("intibutta_reviews");
-  if (stored === null) {
-    localStorage.setItem("intibutta_reviews", JSON.stringify(defaultStarterReviews));
-    return defaultStarterReviews;
-  }
-  try { return JSON.parse(stored); } catch (e) { return []; }
-}
+if (document.getElementById("applyCouponBtn")) document.getElementById("applyCouponBtn").addEventListener("click", () => applyStorePromo(document.getElementById("couponInput").value));
 
 function renderReviews() {
   const container = document.getElementById("reviewsDisplayGrid");
   if (!container) return;
-  const reviews = getStoredReviews();
-  container.innerHTML = "";
-
-  reviews.forEach(rev => {
-    const card = document.createElement("div");
-    card.style.cssText = "background: #fff; padding: 20px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 4px 15px rgba(0,0,0,0.03); display: flex; flex-direction: column;";
-    const starsHtml = "★".repeat(rev.stars) + "☆".repeat(5 - rev.stars);
-    const itemTag = rev.item ? `<span style="font-size: 0.72rem; background: #f0fdf4; color: #15803d; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 8px; display: inline-block;">${rev.item}</span>` : "";
-
-    card.innerHTML = `
-      <div style="color: #f59e0b; font-size: 1.1rem; margin-bottom: 6px;">${starsHtml}</div>
-      ${itemTag}
-      <p style="font-size: 0.88rem; color: #475569; line-height: 1.5; margin-bottom: 12px; flex-grow: 1;">"${rev.comment}"</p>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #f1f5f9; padding-top: 8px;">
-        <strong style="font-size: 0.84rem; color: #1e293b;">${rev.author}</strong>
-        <span style="font-size: 0.74rem; color: #94a3b8;">${rev.date || "Amalapuram Buyer"}</span>
-      </div>
-    `;
-    container.appendChild(card);
-  });
+  const reviews = JSON.parse(localStorage.getItem("intibutta_reviews") || '[{"author":"Srinivas K. (Edarapalli)","stars":5,"item":"Sunday Chicken & Veg Butta","comment":"Fresh skinless chicken and leafy greens at 8:15 AM sharp!","date":"2 days ago"}]');
+  container.innerHTML = reviews.map(r => `<div style="background:#fff; padding:18px; border-radius:14px; border:1px solid #e2e8f0;"><div style="color:#f59e0b;">★★★★★</div><p style="font-size:0.88rem; margin:8px 0;">"${r.comment}"</p><strong>${r.author}</strong></div>`).join("");
 }
 
-const toggleReviewFormBtn = document.getElementById("toggleReviewFormBtn");
-const reviewSubmissionForm = document.getElementById("reviewSubmissionForm");
-const cancelReviewBtn = document.getElementById("cancelReviewBtn");
-const starRatingPicker = document.getElementById("starRatingPicker");
-const reviewStarValue = document.getElementById("reviewStarValue");
-
-if (toggleReviewFormBtn && reviewSubmissionForm) {
-  toggleReviewFormBtn.addEventListener("click", () => {
-    const isHidden = reviewSubmissionForm.style.display === "none";
-    reviewSubmissionForm.style.display = isHidden ? "block" : "none";
-    toggleReviewFormBtn.textContent = isHidden ? "▲ Close Form" : "✍️ Write a Review";
-  });
-}
-if (cancelReviewBtn && reviewSubmissionForm) {
-  cancelReviewBtn.addEventListener("click", () => {
-    reviewSubmissionForm.style.display = "none";
-    if (toggleReviewFormBtn) toggleReviewFormBtn.textContent = "✍️ Write a Review";
-  });
-}
-if (starRatingPicker && reviewStarValue) {
-  const stars = starRatingPicker.querySelectorAll("span");
-  stars.forEach(s => {
-    s.addEventListener("click", () => {
-      const selected = parseInt(s.getAttribute("data-star"), 10);
-      reviewStarValue.value = selected;
-      stars.forEach(st => {
-        st.style.color = parseInt(st.getAttribute("data-star"), 10) <= selected ? "#f59e0b" : "#cbd5e1";
-      });
-    });
-  });
-}
-if (reviewSubmissionForm) {
-  reviewSubmissionForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("reviewAuthor").value.trim();
-    const item = document.getElementById("reviewItemPurchased").value.trim();
-    const comment = document.getElementById("reviewComment").value.trim();
-    const stars = parseInt(reviewStarValue.value, 10) || 5;
-    if (!name || !comment) return;
-
-    const newReview = { author: name, stars, item, comment, date: "Just now" };
-    const existing = getStoredReviews();
-    existing.unshift(newReview);
-    localStorage.setItem("intibutta_reviews", JSON.stringify(existing));
-
-    fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "addReview", review: newReview })
-    }).catch(() => {});
-
-    renderReviews();
-    reviewSubmissionForm.reset();
-    reviewSubmissionForm.style.display = "none";
-    if (toggleReviewFormBtn) toggleReviewFormBtn.textContent = "✍️ Write a Review";
-    alert("✨ Thank you! Your review has been posted.");
-  });
-}
-
-// Search & Sort Listeners
-const storeSearchInput = document.getElementById("storeSearchInput");
-const clearStoreSearchBtn = document.getElementById("clearStoreSearchBtn");
-const storeSortSelect = document.getElementById("storeSortSelect");
-
-if (storeSearchInput) {
-  storeSearchInput.addEventListener("input", (e) => {
+if (document.getElementById("storeSearchInput")) {
+  document.getElementById("storeSearchInput").addEventListener("input", (e) => {
     currentSearchQuery = e.target.value;
     currentPage = 1;
-    if (clearStoreSearchBtn) clearStoreSearchBtn.style.display = currentSearchQuery ? "block" : "none";
     renderProductGrid();
   });
 }
-if (clearStoreSearchBtn && storeSearchInput) {
-  clearStoreSearchBtn.addEventListener("click", () => {
-    storeSearchInput.value = "";
-    currentSearchQuery = "";
-    currentPage = 1;
-    clearStoreSearchBtn.style.display = "none";
-    renderProductGrid();
-  });
-}
-if (storeSortSelect) {
-  storeSortSelect.addEventListener("change", (e) => {
+if (document.getElementById("storeSortSelect")) {
+  document.getElementById("storeSortSelect").addEventListener("change", (e) => {
     currentSortOrder = e.target.value;
     currentPage = 1;
     renderProductGrid();
   });
 }
 
-// Cloud Sync: If Google Sheet Products tab is empty, seed the 9 sample INTIBUTTA items into it automatically
 async function syncStorefrontFromCloud() {
   if (!GOOGLE_SHEET_WEBHOOK_URL) return;
   try {
@@ -1964,25 +1283,12 @@ async function syncStorefrontFromCloud() {
         renderProductGrid();
         seedStarterCatalogToSheet(defaultStarterProducts);
       }
-      if (Array.isArray(data.reviews)) {
-        localStorage.setItem("intibutta_reviews", JSON.stringify(data.reviews));
-        renderReviews();
-      }
-      if (data.promo && typeof data.promo === "object") {
-        localStorage.setItem("intibutta_promo_settings", JSON.stringify(data.promo));
-        syncStorePromoVisibility();
-      }
-      if (data.deliveryRule) {
-        localStorage.setItem("intibutta_delivery_rule", JSON.stringify(data.deliveryRule));
-      }
     }
   } catch (err) {}
 }
 
-// Initialize Everything
 applyStoreLanguage();
 renderProductGrid();
 renderReviews();
-updateFloatingCartBadge();
-syncStorePromoVisibility();
+saveCartToStorage();
 syncStorefrontFromCloud();

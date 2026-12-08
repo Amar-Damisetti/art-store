@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>INTIBUTTA (ఇంటిబుట్ట) — Fresh Vegetables, Meat & Groceries in Amalapuram</title>
+  <title>INTIBUTTA (ఇంటిబుట్ట) — Fresh Vegetables, Fruits, Meat & Groceries in Amalapuram</title>
  
   <!-- WhatsApp & Social Media Preview Cards -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="INTIBUTTA (ఇంటిబుట్ట) — Amalapuram Fresh Market Delivery" />
-  <meta property="og:description" content="Farm-fresh vegetables, hygienic morning-cut chicken, mutton & fish, and daily groceries delivered in Morning & Evening slots across Amalapuram." />
-  <meta property="og:image" content="https://vyora-scc.vercel.app/images/logo1.png?v=2" />
-  <meta property="og:url" content="https://vyora-scc.vercel.app/" />
+  <meta property="og:description" content="Farm-fresh vegetables, fruits, hygienic morning-cut chicken, mutton & fish, and daily groceries delivered in Morning & Evening slots across Amalapuram." />
+  <meta property="og:image" content="https://intibuuta.vercel.app/images/logo1.png?v=2" />
+  <meta property="og:url" content="https://intibuuta.vercel.app/" />
 
   <!-- PWA Manifest & App Metas -->
   <link rel="manifest" href="./manifest.json" />
@@ -35,12 +35,12 @@
     <div style="display: flex; align-items: center; gap: 10px;">
       <img src="images/logo1.png?v=2" alt="INTIBUTTA" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid #bbf7d0;" onerror="this.src='https://placehold.co/100x100?text=IB';" />
       <div>
-        <strong style="font-size: 0.88rem; color: #1e293b; display: block; line-height: 1.2;">Install INTIBUTTA App</strong>
-        <span style="font-size: 0.74rem; color: #64748b;">Morning &amp; evening Amalapuram delivery</span>
+        <strong style="font-size: 0.88rem; color: #1e293b; display: block; line-height: 1.2;" data-i18n="pwaTitle">Install INTIBUTTA App</strong>
+        <span style="font-size: 0.74rem; color: #64748b;" data-i18n="pwaSub">Morning &amp; evening Amalapuram delivery</span>
       </div>
     </div>
     <div style="display: flex; align-items: center; gap: 6px;">
-      <button type="button" id="btnInstallPwa" style="background: #15803d; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">Install</button>
+      <button type="button" id="btnInstallPwa" style="background: #15803d; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;" data-i18n="pwaInstallBtn">Install</button>
       <button type="button" id="btnClosePwaBanner" style="background: none; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer; padding: 4px;">&times;</button>
     </div>
   </div>
@@ -80,11 +80,11 @@
 
     <!-- Mobile Dropdown Drawer -->
     <div class="mobile-nav-drawer" id="mobileNavDrawer">
-      <a href="#home" class="mobile-nav-item" data-i18n="navHome">🏠 Home</a>
-      <a href="#categoriesSection" class="mobile-nav-item" data-i18n="navCategories">🥬 Vegetables, Meat &amp; Groceries</a>
-      <a href="#store" class="mobile-nav-item" data-i18n="navShop">🛒 Today's Fresh Stock</a>
-      <a href="#slotsSection" class="mobile-nav-item" data-i18n="navSlots">🛵 Morning &amp; Evening Slots</a>
-      <a href="#reviews" class="mobile-nav-item" data-i18n="navReviews">⭐ Customer Reviews</a>
+      <a href="#home" class="mobile-nav-item" data-i18n="mobNavHome">🏠 Home</a>
+      <a href="#categoriesSection" class="mobile-nav-item" data-i18n="mobNavCat">🥬 Vegetables, Fruits, Meat &amp; Groceries</a>
+      <a href="#store" class="mobile-nav-item" data-i18n="mobNavShop">🛒 Today's Fresh Stock</a>
+      <a href="#slotsSection" class="mobile-nav-item" data-i18n="mobNavSlots">🛵 Morning &amp; Evening Slots</a>
+      <a href="#reviews" class="mobile-nav-item" data-i18n="mobNavRev">⭐ Customer Reviews</a>
       <a href="javascript:void(0)" id="mobileTrackOrderLink" class="mobile-nav-item" style="color: #ea580c; font-weight: 700;" data-i18n="navTrack">📍 Track Order</a>
     </div>
   </header>
@@ -105,7 +105,7 @@
     </a>
     <a href="javascript:void(0)" id="mobileBottomTrackBtn" class="mobile-bar-btn" style="color:#ea580c;">
       <span>📍</span>
-      <small data-i18n="navTrack">Track</small>
+      <small data-i18n="navTrackShort">Track</small>
     </a>
   </nav>
 
@@ -163,9 +163,9 @@
   <section class="hero-section" id="home">
     <div class="hero-content">
       <span class="hero-badge" data-i18n="heroBadge">📍 Serving Amalapuram (533201) • Fresh Daily</span>
-      <h1 data-i18n="heroHeading">Fresh Vegetables, Meat &amp; Groceries.<br><span class="gradient-text">Delivered to Your Doorstep.</span></h1>
+      <h1 data-i18n="heroHeading">Vegetables, Fruits, Meat &amp; Groceries.<br><span class="gradient-text">Delivered to Your Doorstep.</span></h1>
       <p class="hero-subtitle" data-i18n="heroSubtitle">
-        Handpicked farm vegetables, hygienic morning-cut chicken, mutton &amp; fish, and everyday kitchen groceries delivered across Amalapuram in convenient Morning &amp; Evening slots.
+        Handpicked Konaseema vegetables &amp; fruits, hygienic morning-cut chicken, mutton &amp; fish, and everyday kitchen groceries delivered across Amalapuram in Morning &amp; Evening slots.
       </p>
 
       <div class="hero-cta-group">
@@ -177,7 +177,7 @@
         <div class="highlight-item">
           <span class="highlight-icon">🥬</span>
           <div>
-            <strong data-i18n="hlVegTitle">Fresh Vegetables</strong>
+            <strong data-i18n="hlVegTitle">Vegetables &amp; Fruits</strong>
             <p data-i18n="hlVegDesc">Morning mandi harvest</p>
           </div>
         </div>
@@ -261,20 +261,22 @@
     <!-- Live Search & Price Sort Toolbar -->
     <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; max-width: 760px; margin: 0 auto 20px;">
       <div style="position: relative; flex: 1; min-width: 220px;">
-        <input type="text" id="storeSearchInput" placeholder="🔍 Search brinjal, chicken, fish, rice, or 'under 100'..." style="width: 100%; padding: 11px 36px 11px 14px; border: 1.5px solid #bbf7d0; border-radius: 12px; font-size: 0.88rem; outline: none; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.03);" />
+        <input type="text" id="storeSearchInput" placeholder="🔍 Search brinjal, fruits, chicken, fish, rice, or 'under 100'..." style="width: 100%; padding: 11px 36px 11px 14px; border: 1.5px solid #bbf7d0; border-radius: 12px; font-size: 0.88rem; outline: none; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.03);" />
         <button type="button" id="clearStoreSearchBtn" style="display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; font-size: 1.1rem; cursor: pointer;">&times;</button>
       </div>
 
       <select id="storeSortSelect" style="padding: 11px 14px; border: 1.5px solid #bbf7d0; border-radius: 12px; font-size: 0.85rem; font-weight: 600; color: #1e293b; background: #f0fdf4; cursor: pointer; outline: none;">
-        <option value="featured">✨ Sort: Daily Essentials</option>
-        <option value="price_asc">💰 Price: Low to High</option>
-        <option value="price_desc">💎 Price: High to Low</option>
+        <option value="featured" data-i18n="sortFeatured">✨ Sort: Daily Essentials</option>
+        <option value="price_asc" data-i18n="sortLowHigh">💰 Price: Low to High</option>
+        <option value="price_desc" data-i18n="sortHighLow">💎 Price: High to Low</option>
       </select>
     </div>
 
     <!-- Product Grid -->
     <div class="gallery-grid" id="productGrid"></div>
-    <div id="paginationControls" style="display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 26px;"></div>
+
+    <!-- Pagination Bar (Page 1, Page 2, Previous Page, Next Page) -->
+    <div id="paginationControls" style="display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 28px; padding: 12px; background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 14px;"></div>
   </section>
 
   <!-- Amalapuram Delivery Slots Banner -->
@@ -285,7 +287,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
         <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:14px;">
           <strong style="color:#15803d; font-size:0.95rem; display:block;" data-i18n="morningSlotTitle">🌅 Morning Fresh Slot (7:30 AM – 10:30 AM)</strong>
-          <p style="font-size:0.82rem; color:#475569; margin-top:4px;" data-i18n="morningSlotDesc">Best for fresh morning-cut chicken, mutton, fish, leafy greens &amp; breakfast vegetables.</p>
+          <p style="font-size:0.82rem; color:#475569; margin-top:4px;" data-i18n="morningSlotDesc">Best for fresh morning-cut chicken, mutton, fish, leafy greens, fruits &amp; breakfast vegetables.</p>
         </div>
         <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:14px;">
           <strong style="color:#ea580c; font-size:0.95rem; display:block;" data-i18n="eveningSlotTitle">🌆 Evening Market Slot (5:00 PM – 8:00 PM)</strong>
@@ -311,7 +313,7 @@
 
       <form id="reviewSubmissionForm" style="display: none; text-align: left; margin-top: 18px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
         <div style="margin-bottom: 12px;">
-          <label style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Your Rating *</label>
+          <label style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;" data-i18n="revRatingLabel">Your Rating *</label>
           <div id="starRatingPicker" style="display: flex; gap: 8px; font-size: 1.6rem; cursor: pointer; color: #cbd5e1; user-select: none;">
             <span data-star="1">★</span>
             <span data-star="2">★</span>
@@ -324,23 +326,23 @@
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
           <div>
-            <label style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Your Name *</label>
+            <label style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;" data-i18n="revNameLabel">Your Name *</label>
             <input type="text" id="reviewAuthor" placeholder="e.g. Srinivas K." required style="width: 100%; padding: 9px 12px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.88rem;" />
           </div>
           <div>
-            <label style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Items Ordered</label>
+            <label style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;" data-i18n="revItemsLabel">Items Ordered</label>
             <input type="text" id="reviewItemPurchased" placeholder="e.g. Sunday Chicken & Veg Butta" style="width: 100%; padding: 9px 12px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.88rem;" />
           </div>
         </div>
 
         <div style="margin-bottom: 12px;">
-          <label style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Your Review *</label>
-          <textarea id="reviewComment" rows="3" placeholder="How was the vegetable freshness, meat cut quality & delivery timing?" required style="width: 100%; padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.88rem;"></textarea>
+          <label style="font-size: 0.8rem; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;" data-i18n="revCommentLabel">Your Review *</label>
+          <textarea id="reviewComment" rows="3" placeholder="How was the freshness & delivery timing?" required style="width: 100%; padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.88rem;"></textarea>
         </div>
 
         <div style="display: flex; gap: 8px; justify-content: flex-end;">
-          <button type="button" id="cancelReviewBtn" style="background: #f1f5f9; color: #475569; border: none; padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;">Cancel</button>
-          <button type="submit" style="background: #15803d; color: #fff; border: none; padding: 8px 20px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer;">Post Review ⭐</button>
+          <button type="button" id="cancelReviewBtn" style="background: #f1f5f9; color: #475569; border: none; padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;" data-i18n="btnCancel">Cancel</button>
+          <button type="submit" style="background: #15803d; color: #fff; border: none; padding: 8px 20px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer;" data-i18n="btnPostReview">Post Review ⭐</button>
         </div>
       </form>
     </div>
@@ -351,8 +353,8 @@
   <!-- Site Footer -->
   <footer style="background:#ffffff; border-top:1px solid #e2e8f0; padding:30px 20px; text-align:center; color:#64748b; font-size:0.84rem;">
     <img src="images/logo1.png?v=2" alt="INTIBUTTA" onerror="this.style.display='none'" style="width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 10px; display: block;" />
-    <p><strong>INTIBUTTA — ఇంటిబుట్ట</strong> | Amalapuram, Konaseema District, AP (533201)</p>
-    <p style="margin-top:6px;">&copy; 2026 INTIBUTTA. Fresh Vegetables, Meat &amp; Daily Groceries.</p>
+    <p><strong data-i18n="footerTitle">INTIBUTTA — ఇంటిబుట్ట</strong> | <span data-i18n="footerLoc">Amalapuram, Konaseema District, AP (533201)</span></p>
+    <p style="margin-top:6px;" data-i18n="footerCopy">&copy; 2026 INTIBUTTA. Fresh Vegetables, Fruits, Meat &amp; Daily Groceries.</p>
   </footer>
 
   <!-- Product Details Quick-View Modal -->
@@ -380,20 +382,20 @@
 
           <p id="detailDesc" style="font-size:0.88rem; color:#64748b; line-height:1.6; margin-bottom:14px;"></p>
 
-          <div style="background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #15803d; padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px;">
+          <div style="background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #15803d; padding: 8px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px;" data-i18n="qvLocalBadge">
             📍 Amalapuram Local Delivery (533201 &amp; nearby areas) • Morning &amp; Evening Slots
           </div>
 
           <div id="customizationSection">
             <!-- Weight / Pack Size Selector -->
             <div id="packSizeWrapper" style="display:none; margin-bottom:12px;">
-              <label style="font-size:0.82rem; font-weight:700; color:#1e293b;">⚖️ Select Weight / Pack Size:</label>
+              <label style="font-size:0.82rem; font-weight:700; color:#1e293b;" data-i18n="qvWeightLabel">⚖️ Select Weight / Pack Size:</label>
               <div class="custom-options-grid" id="packSizeOptionsContainer"></div>
             </div>
 
             <!-- Quantity Selector -->
             <div style="display:flex; align-items:center; justify-content:space-between; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:8px 12px; margin-bottom:12px;">
-              <span style="font-size:0.82rem; font-weight:700; color:#1e293b;">🔢 Quantity:</span>
+              <span style="font-size:0.82rem; font-weight:700; color:#1e293b;" data-i18n="qvQtyLabel">🔢 Quantity:</span>
               <div style="display:flex; align-items:center; gap:10px;">
                 <button type="button" id="detailQtyMinusBtn" style="width:28px; height:28px; border-radius:8px; border:1.5px solid #bbf7d0; background:#fff; color:#15803d; font-weight:800; cursor:pointer;">−</button>
                 <span id="detailQtyDisplay" style="font-size:0.95rem; font-weight:700; color:#1e293b; min-width:20px; text-align:center;">1</span>
@@ -403,47 +405,47 @@
 
             <!-- Meat Cut / Add-on Selector -->
             <div id="nutToppingWrapper" style="display:none; margin-bottom:12px;">
-              <label style="font-size:0.82rem; font-weight:700; color:#1e293b;">🔪 Select Cut Style / Cleaning Preference:</label>
+              <label style="font-size:0.82rem; font-weight:700; color:#1e293b;" data-i18n="qvCutLabel">🔪 Select Cut Style / Cleaning Preference:</label>
               <div class="custom-options-grid" id="customOptionsContainer"></div>
             </div>
 
-            <!-- Ripeness / Cleaning Preference for Vegetables & Groceries -->
+            <!-- Ripeness / Cleaning Preference for Vegetables, Fruits & Groceries -->
             <div id="artCustomWrapper" style="display:none; margin-bottom:12px;">
-              <label style="font-size:0.82rem; font-weight:700; color:#1e293b;">🌿 Freshness Preference:</label>
+              <label style="font-size:0.82rem; font-weight:700; color:#1e293b;" data-i18n="qvFreshPrefLabel">🌿 Freshness Preference:</label>
               <div class="custom-options-grid">
                 <label class="custom-chip-label">
                   <input type="radio" name="artLightGlow" value="Regular Fresh Selection" checked />
-                  <span>✅ Standard Fresh</span>
+                  <span data-i18n="qvPrefRegular">✅ Standard Fresh</span>
                 </label>
                 <label class="custom-chip-label">
                   <input type="radio" name="artLightGlow" value="Raw / Firm (For Next Day)" />
-                  <span>🌱 Firm / Next-Day Use</span>
+                  <span data-i18n="qvPrefFirm">🌱 Firm / Next-Day Use</span>
                 </label>
               </div>
             </div>
 
             <div style="margin-bottom:14px;">
-              <label style="font-size:0.82rem; font-weight:700; color:#1e293b;">✍️ Kitchen / Cutting Note (Optional):</label>
-              <input type="text" id="customPersonalNote" placeholder="e.g. 'Medium curry pieces' or 'Tender brinjals for gutti vankaya'" style="width:100%; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem; margin-top:4px;" />
+              <label style="font-size:0.82rem; font-weight:700; color:#1e293b;" data-i18n="qvNoteLabel">✍️ Kitchen / Cutting Note (Optional):</label>
+              <input type="text" id="customPersonalNote" placeholder="e.g. 'Medium curry pieces' or 'Tender brinjals'" style="width:100%; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.9rem; margin-top:4px;" />
             </div>
 
             <div style="background:#f0fdf4; border: 1px solid #bbf7d0; padding:10px 12px; border-radius:10px; font-size:0.8rem; color:#15803d; margin-bottom:16px;">
-              <strong>Selected Option:</strong>
+              <strong data-i18n="qvSelectedLabel">Selected Option:</strong>
               <div id="liveSummaryText">Standard Fresh Pack</div>
             </div>
           </div>
 
-          <div id="modalSoldOutBanner" style="display:none; background:#fee2e2; border:1.5px solid #fca5a5; color:#b91c1c; padding:12px; border-radius:12px; font-size:0.86rem; font-weight:700; text-align:center; margin-bottom:10px;">
+          <div id="modalSoldOutBanner" style="display:none; background:#fee2e2; border:1.5px solid #fca5a5; color:#b91c1c; padding:12px; border-radius:12px; font-size:0.86rem; font-weight:700; text-align:center; margin-bottom:10px;" data-i18n="qvSoldOutMsg">
             🚫 Out of Stock for Today — Message on WhatsApp for tomorrow morning's batch!
           </div>
           <div style="display:flex; flex-direction:column; gap:8px;">
-            <button type="button" id="addToCartModalBtn" style="width:100%; padding:13px; font-size:0.95rem; font-weight:700; background:#f0fdf4; color:#15803d; border:1.5px solid #15803d; border-radius:12px; cursor:pointer;">
+            <button type="button" id="addToCartModalBtn" style="width:100%; padding:13px; font-size:0.95rem; font-weight:700; background:#f0fdf4; color:#15803d; border:1.5px solid #15803d; border-radius:12px; cursor:pointer;" data-i18n="qvAddBasketBtn">
               🛒 Add to Intibutta (Combine Items)
             </button>
-            <button type="button" class="btn-primary" id="openCheckoutModalBtn" style="width:100%; padding:14px; border:none; cursor:pointer;">
+            <button type="button" class="btn-primary" id="openCheckoutModalBtn" style="width:100%; padding:14px; border:none; cursor:pointer;" data-i18n="qvBuyNowBtn">
               ⚡ Order Now (Single Item Checkout)
             </button>
-            <button type="button" id="whatsappChatOnlyBtn" style="width:100%; padding:11px; font-size:0.88rem; font-weight:600; background:#fff7ed; color:#ea580c; border:1.5px solid #fed7aa; border-radius:12px; cursor:pointer;">
+            <button type="button" id="whatsappChatOnlyBtn" style="width:100%; padding:11px; font-size:0.88rem; font-weight:600; background:#fff7ed; color:#ea580c; border:1.5px solid #fed7aa; border-radius:12px; cursor:pointer;" data-i18n="qvWhatsappBtn">
               💬 Quick Order on WhatsApp
             </button>
           </div>
@@ -459,8 +461,8 @@
       
       <div id="checkoutFormView">
         <div style="border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 16px;">
-          <span style="font-size: 0.75rem; font-weight: 700; color: #ea580c; text-transform: uppercase;">INTIBUTTA AMALAPURAM CHECKOUT</span>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.45rem; color: #1e293b; margin-top: 2px;">Delivery Slot &amp; Order Summary</h3>
+          <span style="font-size: 0.75rem; font-weight: 700; color: #ea580c; text-transform: uppercase;" data-i18n="coTag">INTIBUTTA AMALAPURAM CHECKOUT</span>
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.45rem; color: #1e293b; margin-top: 2px;" data-i18n="coTitle">Delivery Slot &amp; Order Summary</h3>
         </div>
         
         <div style="background: #f0fdf4; border: 1.5px solid #bbf7d0; padding: 12px 14px; border-radius: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
@@ -477,19 +479,19 @@
         <form id="orderForm">
           <!-- Delivery Slot Picker -->
           <div style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 14px; margin-bottom: 14px;">
-            <label style="font-size: 0.85rem; font-weight: 700; color: #ea580c; display: block; margin-bottom: 6px;">
+            <label style="font-size: 0.85rem; font-weight: 700; color: #ea580c; display: block; margin-bottom: 6px;" data-i18n="coStep1Slot">
               ⏰ 1. Choose Preferred Delivery Slot *
             </label>
             <select id="deliverySlotSelect" required style="width: 100%; padding: 10px 12px; border: 1.5px solid #fdba74; background: #fff; border-radius: 10px; font-size: 0.88rem; font-weight: 600; color: #1e293b;">
-              <option value="Morning Slot (7:30 AM - 10:30 AM)">🌅 Morning Fresh Slot (7:30 AM – 10:30 AM)</option>
-              <option value="Evening Slot (5:00 PM - 8:00 PM)">🌆 Evening Market Slot (5:00 PM – 8:00 PM)</option>
+              <option value="Morning Slot (7:30 AM - 10:30 AM)" data-i18n="coSlotMorning">🌅 Morning Fresh Slot (7:30 AM – 10:30 AM)</option>
+              <option value="Evening Slot (5:00 PM - 8:00 PM)" data-i18n="coSlotEvening">🌆 Evening Market Slot (5:00 PM – 8:00 PM)</option>
             </select>
             <textarea id="orderCustomMessage" placeholder="Any extra instruction (e.g. 'Call at gate', 'Pack chicken & vegetables separately')..." rows="2" style="width: 100%; border: 1px solid #fed7aa; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; font-family: inherit; resize: none; margin-top: 8px; background: #fff;"></textarea>
           </div>
 
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 0.85rem; font-weight: 700; color: #1e293b;">2. Contact &amp; Amalapuram Address</span>
-            <button type="button" id="btnGetLocation" style="background: #e0f2fe; color: #0284c7; border: 1.5px solid #bae6fd; border-radius: 8px; padding: 5px 10px; font-size: 0.74rem; font-weight: 700; cursor: pointer;">
+            <span style="font-size: 0.85rem; font-weight: 700; color: #1e293b;" data-i18n="coStep2Addr">2. Contact &amp; Amalapuram Address</span>
+            <button type="button" id="btnGetLocation" style="background: #e0f2fe; color: #0284c7; border: 1.5px solid #bae6fd; border-radius: 8px; padding: 5px 10px; font-size: 0.74rem; font-weight: 700; cursor: pointer;" data-i18n="coGpsBtn">
               📍 Drop GPS Pin
             </button>
           </div>
@@ -498,90 +500,90 @@
           
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
             <div>
-              <label style="font-size: 0.78rem; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;">Full Name *</label>
+              <label style="font-size: 0.78rem; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;" data-i18n="coNameLabel">Full Name *</label>
               <input type="text" id="custName" placeholder="Name" required style="width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem;" />
             </div>
             <div>
-              <label style="font-size: 0.78rem; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;">Mobile Number *</label>
+              <label style="font-size: 0.78rem; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;" data-i18n="coPhoneLabel">Mobile Number *</label>
               <input type="tel" id="custPhone" placeholder="10-digit number" pattern="[0-9]{10}" required style="width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem;" />
             </div>
           </div>
 
           <div style="margin-bottom: 8px;">
-            <label style="font-size: 0.78rem; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;">Door No., Street / Colony, Landmark *</label>
+            <label style="font-size: 0.78rem; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;" data-i18n="coStreetLabel">Door No., Street / Colony, Landmark *</label>
             <input type="text" id="custStreet" placeholder="e.g. Near Clock Tower, Edarapalli, Amalapuram" required style="width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem;" />
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
             <div>
-              <label style="font-size: 0.78rem; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;">Town / Village *</label>
+              <label style="font-size: 0.78rem; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;" data-i18n="coCityLabel">Town / Village *</label>
               <input type="text" id="custCity" value="Amalapuram" required style="width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem;" />
             </div>
             <div>
-              <label style="font-size: 0.78rem; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;">Pincode *</label>
+              <label style="font-size: 0.78rem; font-weight: 600; color: #475569; display: block; margin-bottom: 3px;" data-i18n="coPinLabel">Pincode *</label>
               <input type="text" id="custPincode" value="533201" placeholder="533201" pattern="[0-9]{6}" required style="width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem;" />
             </div>
           </div>
 
           <input type="hidden" id="custGpsMapLink" value="" />
 
-          <div style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 6px;">3. Amalapuram Delivery Area</div>
+          <div style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 6px;" data-i18n="coStep3Area">3. Amalapuram Delivery Area</div>
           <div style="margin-bottom: 12px;">
-            <div id="amalapuramZoneWarning" style="display: none; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; padding: 10px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; margin-bottom: 10px;">
-              📍 <strong>Amalapuram Service Area Only:</strong> We currently deliver fresh vegetables, meat &amp; groceries across Amalapuram &amp; nearby villages (533201–533222).
+            <div id="amalapuramZoneWarning" style="display: none; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; padding: 10px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; margin-bottom: 10px;" data-i18n="coAreaWarn">
+              📍 <strong>Amalapuram Service Area Only:</strong> We currently deliver fresh vegetables, fruits, meat &amp; groceries across Amalapuram &amp; nearby villages (533201–533222).
             </div>
             <select id="deliveryZoneSelect" style="width: 100%; padding: 10px 12px; border: 1.5px solid #bbf7d0; background: #f0fdf4; border-radius: 10px; font-size: 0.88rem; font-weight: 600;">
-              <option value="25" data-name="Amalapuram Town (533201)" selected>🛵 Amalapuram Town (Within 5 km) — +₹25</option>
-              <option value="40" data-name="Nearby Villages (5–10 km)">🏍️ Nearby Villages (Edarapalli, Indupalli, Bandarulanka) — +₹40</option>
-              <option value="0" data-name="Store Self Pickup">🏬 Self Pickup (Amalapuram) — ₹0 Free</option>
+              <option value="25" data-name="Amalapuram Town (533201)" selected data-i18n="coZoneTown">🛵 Amalapuram Town (Within 5 km) — +₹25</option>
+              <option value="40" data-name="Nearby Villages (5–10 km)" data-i18n="coZoneVillage">🏍️ Nearby Villages (Edarapalli, Indupalli, Bandarulanka) — +₹40</option>
+              <option value="0" data-name="Store Self Pickup" data-i18n="coZonePickup">🏬 Self Pickup (Amalapuram) — ₹0 Free</option>
             </select>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.85rem;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px; color: #475569;">
-              <span>Items Subtotal:</span>
+              <span data-i18n="coItemsSubtotal">Items Subtotal:</span>
               <span id="summaryItemPrice" style="font-weight: 600;">₹0</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px; color: #475569;">
-              <span>Delivery Fee:</span>
+              <span data-i18n="coDelFee">Delivery Fee:</span>
               <span id="summaryDeliveryFee" style="font-weight: 600; color: #15803d;">+₹25</span>
             </div>
 
             <!-- Promo Coupon Code Box -->
             <div class="coupon-box" style="margin: 12px 0; background: #f0fdf4; border: 1.5px dashed #86efac; padding: 10px; border-radius: 10px;">
-              <label style="font-size: 0.8rem; font-weight: 600; color: #1e293b; display: block; margin-bottom: 6px;">Have a Promo Code?</label>
+              <label style="font-size: 0.8rem; font-weight: 600; color: #1e293b; display: block; margin-bottom: 6px;" data-i18n="coPromoLabel">Have a Promo Code?</label>
               <div style="display: flex; gap: 8px;">
                 <input type="text" id="couponInput" placeholder="e.g. BUTTA10" style="flex: 1; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem;" />
-                <button type="button" id="applyCouponBtn" style="background: #15803d; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;">Apply</button>
+                <button type="button" id="applyCouponBtn" style="background: #15803d; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;" data-i18n="coApplyBtn">Apply</button>
               </div>
               <div id="couponFeedback" style="font-size: 0.76rem; font-weight: 600; margin-top: 6px; display: none;"></div>
             </div>
 
             <div id="discountRow" style="display: none; justify-content: space-between; font-size: 0.85rem; color: #15803d; font-weight: 600; margin-bottom: 6px;">
-              <span>Coupon Discount:</span>
+              <span data-i18n="coDiscount">Coupon Discount:</span>
               <span id="discountValueDisplay">-₹0</span>
             </div>
             <div style="display: flex; justify-content: space-between; border-top: 1px solid #cbd5e1; padding-top: 5px; font-size: 0.95rem; font-weight: 700; color: #15803d;">
-              <span>Grand Total:</span>
+              <span data-i18n="coGrandTotal">Grand Total:</span>
               <span id="summaryGrandTotal">₹0</span>
             </div>
           </div>
 
-          <div style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 6px;">4. Payment Method</div>
+          <div style="font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 6px;" data-i18n="coStep4Pay">4. Payment Method</div>
           <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;">
             <label style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fafafa; cursor: pointer;">
               <input type="radio" name="paymentMethod" value="COD" checked style="accent-color: #15803d;" />
-              <strong style="font-size: 0.88rem; color: #1e293b;">Cash / UPI at Doorstep (COD)</strong>
+              <strong style="font-size: 0.88rem; color: #1e293b;" data-i18n="coPayCod">Cash / UPI at Doorstep (COD)</strong>
             </label>
 
             <label style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1.5px solid #bbf7d0; border-radius: 8px; background: #f0fdf4; cursor: pointer;">
               <input type="radio" name="paymentMethod" value="UPI Online" style="accent-color: #15803d;" />
-              <strong style="font-size: 0.88rem; color: #1e293b;">Pay Now via UPI (PhonePe / GPay / Paytm)</strong>
+              <strong style="font-size: 0.88rem; color: #1e293b;" data-i18n="coPayUpi">Pay Now via UPI (PhonePe / GPay / Paytm)</strong>
             </label>
           </div>
 
           <div id="checkoutUpiPanel" style="display: none; background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 12px; margin-bottom: 14px;">
-            <p style="font-size: 0.78rem; color: #475569; margin-bottom: 8px;">Tap your UPI app to pay now:</p>
+            <p style="font-size: 0.78rem; color: #475569; margin-bottom: 8px;" data-i18n="coUpiTapHint">Tap your UPI app to pay now:</p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px;">
               <button type="button" class="direct-upi-trigger-btn" data-app="PhonePe" style="padding: 9px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.82rem; font-weight: 700; color: #5f259f; cursor: pointer;">🟣 PhonePe</button>
               <button type="button" class="direct-upi-trigger-btn" data-app="Google Pay" style="padding: 9px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 0.82rem; font-weight: 700; color: #1f2937; cursor: pointer;">🔵 GPay</button>
@@ -590,11 +592,11 @@
             </div>
             <div style="text-align: center; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
               <img id="formUpiQrImg" src="" alt="UPI QR" style="width: 155px; height: 155px; display: block; margin: 0 auto 4px;" />
-              <small style="color:#64748b; font-size:0.75rem; display:block;">Scan QR code with any UPI app</small>
+              <small style="color:#64748b; font-size:0.75rem; display:block;" data-i18n="coUpiScanHint">Scan QR code with any UPI app</small>
             </div>
           </div>
 
-          <button type="submit" id="mainSubmitOrderBtn" class="btn-primary" style="width: 100%; padding: 13px; font-size: 1rem; border: none; cursor: pointer;">
+          <button type="submit" id="mainSubmitOrderBtn" class="btn-primary" style="width: 100%; padding: 13px; font-size: 1rem; border: none; cursor: pointer;" data-i18n="coSubmitBtn">
             Confirm &amp; Place Order 🛵
           </button>
         </form>
@@ -603,8 +605,8 @@
       <!-- Verifying Screen -->
       <div id="paymentVerifyingView" style="display: none; text-align: center; padding: 40px 10px;">
         <div style="width: 50px; height: 50px; border: 4px solid #f1f5f9; border-top: 4px solid #15803d; border-radius: 50%; animation: spinLoader 0.9s linear infinite; margin: 0 auto 12px;"></div>
-        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #1e293b;">Verifying Your Payment...</h3>
-        <p style="font-size: 0.82rem; color: #64748b;">Generating your INTIBUTTA order receipt.</p>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #1e293b;" data-i18n="coVerifyingTitle">Verifying Your Payment...</h3>
+        <p style="font-size: 0.82rem; color: #64748b;" data-i18n="coVerifyingSub">Generating your INTIBUTTA order receipt.</p>
       </div>
 
       <!-- Confirmed Invoice Screen -->
@@ -616,10 +618,10 @@
         <div class="receipt-box" id="receiptContent" style="background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 14px; margin-bottom: 14px; text-align: left; font-size: 0.85rem; line-height: 1.6;"></div>
 
         <div style="display: flex; gap: 8px;">
-          <button type="button" id="sendWhatsAppReceiptBtn" style="flex: 1; padding: 11px; background: #25d366; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;">
+          <button type="button" id="sendWhatsAppReceiptBtn" style="flex: 1; padding: 11px; background: #25d366; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;" data-i18n="coWhatsappBtn">
             💬 WhatsApp
           </button>
-          <button type="button" id="trackThisOrderNowBtn" style="flex: 1; padding: 11px; background: #ea580c; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;">
+          <button type="button" id="trackThisOrderNowBtn" style="flex: 1; padding: 11px; background: #ea580c; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;" data-i18n="coTrackBtn">
             📍 Track
           </button>
         </div>
@@ -633,18 +635,18 @@
       <button type="button" class="close-btn" id="closeTrackModal">&times;</button>
       
       <div style="text-align: center; margin-bottom: 16px;">
-        <span style="font-size: 0.75rem; font-weight: 700; color: #ea580c; letter-spacing: 1.5px; text-transform: uppercase;">LIVE DELIVERY TRACKER</span>
-        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #1e293b; margin-top: 2px;">Track Your Intibutta</h3>
+        <span style="font-size: 0.75rem; font-weight: 700; color: #ea580c; letter-spacing: 1.5px; text-transform: uppercase;" data-i18n="trTag">LIVE DELIVERY TRACKER</span>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #1e293b; margin-top: 2px;" data-i18n="trTitle">Track Your Intibutta</h3>
       </div>
 
       <div style="display: flex; gap: 8px; margin-bottom: 16px;">
         <input type="text" id="trackInputQuery" placeholder="Enter Order ID (e.g. IB-123456) or Mobile" style="flex: 1; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.88rem; outline: none;" />
-        <button type="button" id="searchTrackBtn" style="padding: 10px 18px; background: #15803d; color: #fff; border: none; border-radius: 10px; font-weight: 600; font-size: 0.88rem; cursor: pointer;">
+        <button type="button" id="searchTrackBtn" style="padding: 10px 18px; background: #15803d; color: #fff; border: none; border-radius: 10px; font-weight: 600; font-size: 0.88rem; cursor: pointer;" data-i18n="trSearchBtn">
           Track 🔍
         </button>
       </div>
 
-      <div id="trackErrorMsg" style="display: none; background: #fee2e2; color: #dc2626; padding: 8px 12px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 12px; text-align: center;">
+      <div id="trackErrorMsg" style="display: none; background: #fee2e2; color: #dc2626; padding: 8px 12px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 12px; text-align: center;" data-i18n="trNotFound">
         No active orders found matching that ID or phone number.
       </div>
 
@@ -654,7 +656,7 @@
 
   <!-- Floating Promo Coupon Pill -->
   <div id="surpriseOfferPill" 
-       onclick="openintibuttaVoucherModal()" 
+       onclick="openIntibuttaVoucherModal()" 
        style="position: fixed; bottom: 80px; left: 20px; z-index: 990; background: #ffffff; border: 1.5px solid #15803d; border-radius: 30px; padding: 8px 16px; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(21, 128, 61, 0.2); cursor: pointer;">
     <span style="font-size: 1.2rem;">🎁</span>
     <span style="font-size: 0.82rem; font-weight: 700; color: #1e293b;" data-i18n="couponPill">Offer Code</span>
@@ -666,7 +668,7 @@
       <button id="closeVoucherModalBtn" type="button" onclick="document.getElementById('voucherModalOverlay').style.display='none'" style="position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 1.6rem; color: #94a3b8; cursor: pointer; line-height: 1;">&times;</button>
       
       <div style="font-size: 2.6rem; margin-bottom: 6px;">🥬</div>
-      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #1e293b; margin-bottom: 6px;">Amalapuram Special Offer!</h3>
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #1e293b; margin-bottom: 6px;" data-i18n="vouchTitle">Amalapuram Special Offer!</h3>
       
       <div id="voucherModalOfferBadge" style="display: inline-block; background: #dcfce7; color: #15803d; font-weight: 800; font-size: 0.92rem; padding: 5px 14px; border-radius: 20px; margin-bottom: 8px;">
         10% OFF
@@ -676,14 +678,14 @@
       </p>
 
       <div style="background: #f0fdf4; border: 2px dashed #15803d; border-radius: 12px; padding: 14px; margin-bottom: 18px;">
-        <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; color: #15803d; display: block; margin-bottom: 4px;">USE CODE AT CHECKOUT</span>
+        <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; color: #15803d; display: block; margin-bottom: 4px;" data-i18n="vouchUseCode">USE CODE AT CHECKOUT</span>
         <div id="voucherModalCodeDisplay" style="font-size: 1.6rem; font-weight: 800; letter-spacing: 3px; color: #15803d;">BUTTA10</div>
       </div>
 
-      <button id="copyVoucherOnlyBtn" type="button" onclick="copyintibuttaVoucherCode()" style="width: 100%; background: #15803d; color: #ffffff; border: none; padding: 12px 18px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; cursor: pointer;">
+      <button id="copyVoucherOnlyBtn" type="button" onclick="copyIntibuttaVoucherCode()" style="width: 100%; background: #15803d; color: #ffffff; border: none; padding: 12px 18px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; cursor: pointer;" data-i18n="vouchCopyBtn">
         📋 Copy Code &amp; Shop
       </button>
-      <div id="voucherCopiedToast" style="display: none; color: #15803d; font-size: 0.82rem; font-weight: 700; margin-top: 10px;">
+      <div id="voucherCopiedToast" style="display: none; color: #15803d; font-size: 0.82rem; font-weight: 700; margin-top: 10px;" data-i18n="vouchCopied">
         ✅ Code copied! Paste &amp; click "Apply" at checkout.
       </div>
     </div>
@@ -704,7 +706,7 @@
 
   <script src="script.js"></script>
   <script>
-    function openintibuttaVoucherModal() {
+    function openIntibuttaVoucherModal() {
       const promo = typeof getStorePromoSettings === 'function'
         ? getStorePromoSettings()
         : { enabled: true, code: "BUTTA10", type: "percent", value: 10, label: "10% OFF on your fresh INTIBUTTA basket" };
@@ -722,14 +724,14 @@
       if (codeEl) codeEl.textContent = promo.code;
       if (toastEl) toastEl.style.display = 'none';
       if (copyBtn) {
-        copyBtn.textContent = '📋 Copy Code & Shop';
+        copyBtn.textContent = currentLang === 'te' ? '📋 కోడ్ కాపీ చేసి షాపింగ్ చేయండి' : '📋 Copy Code & Shop';
         copyBtn.style.background = '#15803d';
       }
       const modal = document.getElementById('voucherModalOverlay');
       if (modal) modal.style.display = 'flex';
     }
 
-    function copyintibuttaVoucherCode() {
+    function copyIntibuttaVoucherCode() {
       const codeEl = document.getElementById('voucherModalCodeDisplay');
       const toastEl = document.getElementById('voucherCopiedToast');
       const copyBtn = document.getElementById('copyVoucherOnlyBtn');
@@ -738,7 +740,7 @@
         navigator.clipboard.writeText(code).catch(() => {});
       }
       if (copyBtn) {
-        copyBtn.textContent = 'Copied! ✓';
+        copyBtn.textContent = currentLang === 'te' ? 'కాపీ అయింది! ✓' : 'Copied! ✓';
         copyBtn.style.background = '#ea580c';
       }
       if (toastEl) toastEl.style.display = 'block';
