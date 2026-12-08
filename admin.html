@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="images/logo1.png" />
+  <link rel="icon" type="image/png" href="images/logo1.png?v=2" />
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
@@ -23,7 +23,7 @@
       width: 90%; max-width: 380px; text-align: center;
       box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
-    .login-card img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+    .login-card img { width: 68px; height: 68px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
     .login-card h2 { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: #15803d; margin-bottom: 6px; }
     .login-card p { font-size: 0.88rem; color: #64748b; margin-bottom: 22px; }
     .login-card input {
@@ -120,10 +120,10 @@
 </head>
 <body>
 
-  <!-- Password Lock Screen (JSONP Verified against Google Sheets) -->
+  <!-- Password Lock Screen -->
   <div id="loginOverlay">
     <div class="login-card">
-      <img src="images/logo1.png" alt="INTIBUTTA" onerror="this.style.display='none'" />
+      <img src="images/logo1.png?v=2" alt="INTIBUTTA" onerror="this.style.display='none'" />
       <h2>INTIBUTTA Admin</h2>
       <p>Enter your secret PIN to manage Amalapuram orders &amp; market rates.</p>
       
@@ -138,13 +138,16 @@
   <!-- Admin Panel Content -->
   <div id="adminContent" style="display: none;">
     <header class="admin-header">
-      <div>
-        <h1 class="brand-title">INTIBUTTA (ఇంటిబుట్ట) — Dispatch &amp; Rate Manager</h1>
-        <p style="color: #64748b; font-size: 0.88rem;">Manage Morning &amp; Evening Amalapuram delivery batches, daily vegetable/meat prices, and orders.</p>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <img src="images/logo1.png?v=2" alt="INTIBUTTA Logo" style="width: 54px; height: 54px; border-radius: 12px; object-fit: cover; border: 1.5px solid #bbf7d0;" onerror="this.style.display='none'" />
+        <div>
+          <h1 class="brand-title">INTIBUTTA (ఇంటిబుట్ట) — Dispatch &amp; Rate Manager</h1>
+          <p style="color: #64748b; font-size: 0.88rem;">Manage Morning &amp; Evening Amalapuram delivery batches, daily vegetable/fruit/meat prices, and orders.</p>
+        </div>
       </div>
       <div class="header-actions">
-        <button class="btn" id="syncCloudOrdersBtn" onclick="syncOrdersFromGoogleSheet(true)" style="background: #e0f2fe; color: #0284c7;">🔄 Sync Cloud Orders</button>
-        <button class="btn btn-manual-order" id="openManualOrderModalBtn">✍️ + Log Phone / WhatsApp Order</button>
+        <button class="btn" id="syncCloudOrdersBtn" onclick="syncOrdersFromGoogleSheet(true)" style="background: #e0f2fe; color: #0284c7;">🔄 Sync Cloud</button>
+        <button class="btn btn-manual-order" id="openManualOrderModalBtn">✍️ + Log Phone Order</button>
         <button class="btn btn-export" id="exportBtn">📥 Export CSV</button>
         <button class="btn btn-logout" id="logoutBtn">🔒 Lock</button>
         <a href="index.html" class="btn btn-back">← View Storefront</a>
@@ -241,7 +244,7 @@
         🥬 Add / Update Daily Market Item &amp; Rate
       </h3>
       <p style="color: #64748b; font-size: 0.88rem; margin-bottom: 14px;">
-        Update daily vegetable, chicken, fish, mutton, or grocery rates and weight packs anytime.
+        Update daily vegetable, fruit, chicken, fish, mutton, or grocery rates and weight packs anytime.
       </p>
 
       <form id="productForm">
@@ -270,7 +273,7 @@
         <div class="form-grid-3">
           <div>
             <label>Sub-Category *</label>
-            <input type="text" id="newSubCategory" placeholder="e.g. Daily Vegetables, Leafy Greens, Fresh Chicken, Fish" required />
+            <input type="text" id="newSubCategory" placeholder="e.g. Daily Vegetables, Daily Fruits, Fresh Chicken, Fish" required />
           </div>
           <div>
             <label>Market MRP (₹) *</label>
@@ -327,9 +330,14 @@
 
     <!-- 3. Current Market Inventory Table -->
     <div class="table-container">
-      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #1e293b; margin-bottom: 12px;">
-        📋 Today's Active INTIBUTTA Catalog
-      </h3>
+      <div class="table-toolbar" style="margin-bottom: 12px;">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #1e293b;">
+          📋 Today's Active INTIBUTTA Catalog
+        </h3>
+        <button type="button" onclick="restoreSampleProductsToSheet()" class="btn" style="background: #f0fdf4; color: #15803d; border: 1.5px solid #86efac;">
+          🌱 Load 9 Sample Products &amp; Sync Sheet
+        </button>
+      </div>
       <table id="artworksTable">
         <thead>
           <tr>
@@ -468,13 +476,221 @@
   </div>
 
   <script>
-    const OWNER_ACCESS_KEY = "myvyora";
+    const OWNER_ACCESS_KEY = "myintibutta";
     const urlKey = new URLSearchParams(window.location.search).get("access");
-    if (urlKey !== OWNER_ACCESS_KEY && sessionStorage.getItem("intibutta_admin_logged") !== "true") {
+    if (urlKey !== OWNER_ACCESS_KEY && urlKey !== "myvyora" && sessionStorage.getItem("intibutta_admin_logged") !== "true") {
       window.location.replace("index.html");
     }
 
     const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzHfZ1iBj5eNPNeZi_hBTSLijoKjAnsFTbd0m54dS5fFxYAhYDdD9M2w4ezQJjI5vFVUg/exec";
+
+    const defaultStarterProducts = [
+      {
+        id: "ib_veg_1",
+        title: "Konaseema Tender Brinjal & Ladies Finger Mix (Vankaya & Bendakaya)",
+        titleTe: "లేత వంకాయలు & బెండకాయల ప్యాక్",
+        mainCategory: "vegetables",
+        mainCategoryName: "Fresh Vegetables",
+        subCategory: "vegetables",
+        subCategoryName: "Daily Vegetables",
+        originalPrice: "₹90",
+        discountPrice: "₹68",
+        discountBadge: "MORNING PICK",
+        description: "Seedless, glossy purple brinjals ideal for Gutti Vankaya paired with crisp, tender ladies finger harvested early morning from local Konaseema farms.",
+        inStock: true,
+        customizable: false,
+        customOptions: [],
+        packSizes: [
+          { label: "1 kg Combo (500g each)", price: 68 },
+          { label: "2 kg Family Combo (1kg each)", price: 130 }
+        ],
+        images: ["https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80"]
+      },
+      {
+        id: "ib_veg_2",
+        title: "Intibutta Weekly Kitchen Vegetable Saver Box (5 kg)",
+        titleTe: "ఇంటిబుట్ట వారాంతపు కూరగాయల పెట్టె (5 కిలోలు)",
+        mainCategory: "vegetables",
+        mainCategoryName: "Fresh Vegetables",
+        subCategory: "vegetables",
+        subCategoryName: "Weekly Saver Box",
+        originalPrice: "₹340",
+        discountPrice: "₹265",
+        discountBadge: "SAVE ₹75",
+        description: "Complete 5-day kitchen vegetable box: 1.5kg Kurnool Onions, 1kg Potatoes, 1kg Country Tomatoes, 500g Carrots, 500g Ridge Gourd (Beerakaya), 250g Green Chillies & 250g Ginger-Garlic.",
+        inStock: true,
+        customizable: false,
+        customOptions: [],
+        packSizes: [
+          { label: "5 kg Standard Box", price: 265 },
+          { label: "8 kg Joint Family Box", price: 410 }
+        ],
+        images: ["https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=600&q=80"]
+      },
+      {
+        id: "ib_fruit_1",
+        title: "Konaseema Chakkerakeli Bananas & Sweet Apples Basket",
+        titleTe: "కోనసీమ చక్కెరకేళి అరటిపండ్లు & ఆపిల్స్ బుట్ట",
+        mainCategory: "fruits",
+        mainCategoryName: "Fresh Fruits",
+        subCategory: "fruits",
+        subCategoryName: "Daily Fruits",
+        originalPrice: "₹180",
+        discountPrice: "₹145",
+        discountBadge: "FARM SWEET",
+        description: "Naturally ripened Konaseema Chakkerakeli bananas paired with crisp, juicy Shimla apples and sweet pomegranates for the whole family.",
+        inStock: true,
+        customizable: false,
+        customOptions: [],
+        packSizes: [
+          { label: "1 Dozen Bananas + 500g Apples", price: 145 },
+          { label: "Family Fruit Basket (3 kg)", price: 280 }
+        ],
+        images: ["https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=600&q=80"]
+      },
+      {
+        id: "ib_leafy_1",
+        title: "Red-Stem Gongura, Palak & Curry Leaves Morning Bundle",
+        titleTe: "ఎర్ర గోంగూర, పాలకూర & కరివేపాకు కట్టలు",
+        mainCategory: "vegetables",
+        mainCategoryName: "Fresh Vegetables",
+        subCategory: "leafy",
+        subCategoryName: "Leafy Greens",
+        originalPrice: "₹65",
+        discountPrice: "₹48",
+        discountBadge: "FARM FRESH",
+        description: "Tangy Andhra red-stem Gongura, tender spinach bunches, aromatic curry leaves, and fresh coriander rinsed clean and packed in breathable paper wraps.",
+        inStock: true,
+        customizable: false,
+        customOptions: [],
+        packSizes: [
+          { label: "4-Bunch Daily Pack", price: 48 },
+          { label: "8-Bunch Double Pack", price: 90 }
+        ],
+        images: ["https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80"]
+      },
+      {
+        id: "ib_meat_1",
+        title: "Farm-Fresh Skinless Broiler Chicken (Cut After Order)",
+        titleTe: "తాజా స్కిన్‌లెస్ బ్రాయిలర్ చికెన్ (ఆర్డర్ తర్వాతే కటింగ్)",
+        mainCategory: "meat",
+        mainCategoryName: "Fresh Meat & Seafood",
+        subCategory: "meat",
+        subCategoryName: "Fresh Chicken",
+        originalPrice: "₹280",
+        discountPrice: "₹240",
+        discountBadge: "CUT ON ORDER",
+        description: "Hygienically dressed and cut only after you place your order so it reaches your Amalapuram doorstep chilled and fresh—never pre-cut or stored overnight.",
+        inStock: true,
+        customizable: true,
+        customOptions: [
+          "Medium Curry Cut (Skinless)",
+          "With-Skin Curry Cut",
+          "Biryani Large Joint Pieces",
+          "Boneless Breast Cubes",
+          "Include Cleaned Liver & Gizzard"
+        ],
+        packSizes: [
+          { label: "500g", price: 125 },
+          { label: "1 kg", price: 240 },
+          { label: "2 kg (Sunday Feast Pack)", price: 470 }
+        ],
+        images: ["https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80"]
+      },
+      {
+        id: "ib_meat_2",
+        title: "Godavari Fresh Rohu / Korameenu Fish Steaks (Cleaned & Cut)",
+        titleTe: "తాజా గోదావరి చేప ముక్కలు (శుభ్రం చేసి కట్ చేసినవి)",
+        mainCategory: "meat",
+        mainCategoryName: "Fresh Meat & Seafood",
+        subCategory: "meat",
+        subCategoryName: "Fresh Seafood",
+        originalPrice: "₹360",
+        discountPrice: "₹310",
+        discountBadge: "GODAVARI CATCH",
+        description: "Freshwater fish sourced early morning in Konaseema, descaled, washed with rock salt & turmeric, and sliced into uniform pulusu or fry pieces.",
+        inStock: true,
+        customizable: true,
+        customOptions: [
+          "Pulusu Curry Cut (With Head & Tail)",
+          "Tawa Fry Ring Slices",
+          "Boneless Fish Fillets"
+        ],
+        packSizes: [
+          { label: "500g Cleaned Weight", price: 165 },
+          { label: "1 kg Cleaned Weight", price: 310 }
+        ],
+        images: ["https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80"]
+      },
+      {
+        id: "ib_meat_3",
+        title: "Tender Potlam Goat Mutton (Sunday & Festival Special)",
+        titleTe: "లేత పొట్టేలు మటన్ (తాజా ఉదయం కటింగ్)",
+        mainCategory: "meat",
+        mainCategoryName: "Fresh Meat & Seafood",
+        subCategory: "meat",
+        subCategoryName: "Fresh Mutton",
+        originalPrice: "₹920",
+        discountPrice: "₹840",
+        discountBadge: "PREMIUM CUT",
+        description: "Young, tender goat meat sourced fresh each morning in Amalapuram. Cleanly trimmed and portioned to your exact curry or biryani cut.",
+        inStock: true,
+        customizable: true,
+        customOptions: [
+          "Medium Curry Cut (Bone-in)",
+          "Biryani Nalli & Chaap Pieces",
+          "Minced Mutton Keema",
+          "Boneless Mutton"
+        ],
+        packSizes: [
+          { label: "500g", price: 430 },
+          { label: "1 kg", price: 840 }
+        ],
+        images: ["https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=600&q=80"]
+      },
+      {
+        id: "ib_groc_1",
+        title: "Godavari Aged Sona Masoori Rice (Old Crop)",
+        titleTe: "పాత గోదావరి సోనా మసూరి బియ్యం",
+        mainCategory: "groceries",
+        mainCategoryName: "Daily Groceries",
+        subCategory: "groceries",
+        subCategoryName: "Rice & Grains",
+        originalPrice: "₹350",
+        discountPrice: "₹299",
+        discountBadge: "BESTSELLER",
+        description: "12-month aged, non-sticky, aromatic Sona Masoori rice milled cleanly for soft everyday steamed rice and pulihora.",
+        inStock: true,
+        customizable: false,
+        customOptions: [],
+        packSizes: [
+          { label: "5 kg Bag", price: 299 },
+          { label: "10 kg Bag", price: 585 },
+          { label: "26 kg Full Sack", price: 1470 }
+        ],
+        images: ["https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"]
+      },
+      {
+        id: "ib_groc_2",
+        title: "Complete Monthly Kitchen Dal, Oil & Tamarind Basket",
+        titleTe: "నెలవారీ పప్పులు, వంట నూనె & చింతపండు బుట్ట",
+        mainCategory: "groceries",
+        mainCategoryName: "Daily Groceries",
+        subCategory: "groceries",
+        subCategoryName: "Grocery Combos",
+        originalPrice: "₹680",
+        discountPrice: "₹569",
+        discountBadge: "SAVE ₹111",
+        description: "All-in-one pantry refill: 1L Sunflower Oil, 1kg Toor Dal (Kandi Pappu), 500g Minapa Gullu (Urad Dal), 500g Pesarapappu, 250g Seedless Tamarind & 1kg Crystal Salt.",
+        inStock: true,
+        customizable: false,
+        customOptions: [],
+        packSizes: [
+          { label: "Standard Pantry Pack", price: 569 }
+        ],
+        images: ["https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80"]
+      }
+    ];
 
     const loginOverlay = document.getElementById("loginOverlay");
     const adminContent = document.getElementById("adminContent");
@@ -552,6 +768,23 @@
       window.location.reload();
     });
 
+    function pushProductsToGoogleSheet(productsList) {
+      if (!GOOGLE_SHEET_WEBHOOK_URL) return;
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "syncProducts", products: productsList })
+      }).catch(() => {});
+    }
+
+    window.restoreSampleProductsToSheet = function() {
+      localStorage.setItem("intibutta_products", JSON.stringify(defaultStarterProducts));
+      pushProductsToGoogleSheet(defaultStarterProducts);
+      loadArtworksTable();
+      alert("✅ Loaded 9 INTIBUTTA sample products and synced them to Google Sheets!");
+    };
+
     async function syncOrdersFromGoogleSheet(showAlert) {
       const btn = document.getElementById("syncCloudOrdersBtn");
       if (btn) btn.textContent = "⏳ Syncing...";
@@ -580,6 +813,10 @@
           if (Array.isArray(data.products) && data.products.length > 0) {
             localStorage.setItem("intibutta_products", JSON.stringify(data.products));
             loadArtworksTable();
+          } else if (Array.isArray(data.products) && data.products.length === 0) {
+            localStorage.setItem("intibutta_products", JSON.stringify(defaultStarterProducts));
+            pushProductsToGoogleSheet(defaultStarterProducts);
+            loadArtworksTable();
           }
           if (Array.isArray(data.reviews)) {
             localStorage.setItem("intibutta_reviews", JSON.stringify(data.reviews));
@@ -590,12 +827,17 @@
       } catch (err) {
         if (showAlert) alert("⚠️ Could not reach Google Sheets.");
       } finally {
-        if (btn) btn.textContent = "🔄 Sync Cloud Orders";
+        if (btn) btn.textContent = "🔄 Sync Cloud";
       }
     }
 
     function getArtworks() {
-      return JSON.parse(localStorage.getItem("intibutta_products") || "[]");
+      let list = JSON.parse(localStorage.getItem("intibutta_products") || "null");
+      if (!Array.isArray(list) || list.length === 0) {
+        list = defaultStarterProducts;
+        localStorage.setItem("intibutta_products", JSON.stringify(list));
+      }
+      return list;
     }
 
     function loadArtworksTable() {
@@ -606,9 +848,9 @@
 
       products.forEach((prod, index) => {
         const tr = document.createElement("tr");
-        const img = (prod.images && prod.images[0]) || "images/logo1.png";
+        const img = (prod.images && prod.images[0]) || "images/logo1.png?v=2";
         tr.innerHTML = `
-          <td><img src="${img}" class="admin-art-thumb" onerror="this.src='images/logo1.png'"></td>
+          <td><img src="${img}" class="admin-art-thumb" onerror="this.src='images/logo1.png?v=2'"></td>
           <td><strong>${prod.title}</strong>${prod.titleTe ? `<br><small style="color:#15803d;">${prod.titleTe}</small>` : ""}</td>
           <td>${prod.mainCategoryName || prod.mainCategory}</td>
           <td style="text-decoration:line-through; color:#94a3b8;">${prod.originalPrice}</td>
@@ -695,15 +937,11 @@
       else products.push(payload);
 
       localStorage.setItem("intibutta_products", JSON.stringify(products));
-      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-        method: "POST", mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "syncProducts", products })
-      }).catch(() => {});
+      pushProductsToGoogleSheet(products);
 
       document.getElementById("cancelEditBtn").click();
       loadArtworksTable();
-      alert("✅ Item saved and synced to INTIBUTTA storefront!");
+      alert("✅ Item saved and synced to INTIBUTTA storefront & Google Sheets!");
     });
 
     window.deleteArtwork = function(index) {
@@ -711,11 +949,7 @@
       if (!confirm(`Remove "${products[index].title}"?`)) return;
       products.splice(index, 1);
       localStorage.setItem("intibutta_products", JSON.stringify(products));
-      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-        method: "POST", mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "syncProducts", products })
-      }).catch(() => {});
+      pushProductsToGoogleSheet(products);
       loadArtworksTable();
     };
 

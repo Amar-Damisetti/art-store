@@ -145,32 +145,243 @@ function toggleStoreLanguage() {
 }
 
 // ==========================================================================
-// PRODUCT STORAGE (RESPECTS EMPTY STATE WHEN ALL PRODUCTS ARE DELETED)
+// INTIBUTTA SAMPLE PRODUCTS (VEGETABLES, FRUITS, LEAFY, MEAT & GROCERIES)
 // ==========================================================================
+const defaultStarterProducts = [
+  {
+    id: "ib_veg_1",
+    title: "Konaseema Tender Brinjal & Ladies Finger Mix (Vankaya & Bendakaya)",
+    titleTe: "లేత వంకాయలు & బెండకాయల ప్యాక్",
+    mainCategory: "vegetables",
+    mainCategoryName: "Fresh Vegetables",
+    subCategory: "vegetables",
+    subCategoryName: "Daily Vegetables",
+    originalPrice: "₹90",
+    discountPrice: "₹68",
+    discountBadge: "MORNING PICK",
+    description: "Seedless, glossy purple brinjals ideal for Gutti Vankaya paired with crisp, tender ladies finger harvested early morning from local Konaseema farms.",
+    inStock: true,
+    customizable: false,
+    customOptions: [],
+    packSizes: [
+      { label: "1 kg Combo (500g each)", price: 68 },
+      { label: "2 kg Family Combo (1kg each)", price: 130 }
+    ],
+    images: ["https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80"]
+  },
+  {
+    id: "ib_veg_2",
+    title: "Intibutta Weekly Kitchen Vegetable Saver Box (5 kg)",
+    titleTe: "ఇంటిబుట్ట వారాంతపు కూరగాయల పెట్టె (5 కిలోలు)",
+    mainCategory: "vegetables",
+    mainCategoryName: "Fresh Vegetables",
+    subCategory: "vegetables",
+    subCategoryName: "Weekly Saver Box",
+    originalPrice: "₹340",
+    discountPrice: "₹265",
+    discountBadge: "SAVE ₹75",
+    description: "Complete 5-day kitchen vegetable box: 1.5kg Kurnool Onions, 1kg Potatoes, 1kg Country Tomatoes, 500g Carrots, 500g Ridge Gourd (Beerakaya), 250g Green Chillies & 250g Ginger-Garlic.",
+    inStock: true,
+    customizable: false,
+    customOptions: [],
+    packSizes: [
+      { label: "5 kg Standard Box", price: 265 },
+      { label: "8 kg Joint Family Box", price: 410 }
+    ],
+    images: ["https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=600&q=80"]
+  },
+  {
+    id: "ib_fruit_1",
+    title: "Konaseema Chakkerakeli Bananas & Sweet Apples Basket",
+    titleTe: "కోనసీమ చక్కెరకేళి అరటిపండ్లు & ఆపిల్స్ బుట్ట",
+    mainCategory: "fruits",
+    mainCategoryName: "Fresh Fruits",
+    subCategory: "fruits",
+    subCategoryName: "Daily Fruits",
+    originalPrice: "₹180",
+    discountPrice: "₹145",
+    discountBadge: "FARM SWEET",
+    description: "Naturally ripened Konaseema Chakkerakeli bananas paired with crisp, juicy Shimla apples and sweet pomegranates for the whole family.",
+    inStock: true,
+    customizable: false,
+    customOptions: [],
+    packSizes: [
+      { label: "1 Dozen Bananas + 500g Apples", price: 145 },
+      { label: "Family Fruit Basket (3 kg)", price: 280 }
+    ],
+    images: ["https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=600&q=80"]
+  },
+  {
+    id: "ib_leafy_1",
+    title: "Red-Stem Gongura, Palak & Curry Leaves Morning Bundle",
+    titleTe: "ఎర్ర గోంగూర, పాలకూర & కరివేపాకు కట్టలు",
+    mainCategory: "vegetables",
+    mainCategoryName: "Fresh Vegetables",
+    subCategory: "leafy",
+    subCategoryName: "Leafy Greens",
+    originalPrice: "₹65",
+    discountPrice: "₹48",
+    discountBadge: "FARM FRESH",
+    description: "Tangy Andhra red-stem Gongura, tender spinach bunches, aromatic curry leaves, and fresh coriander rinsed clean and packed in breathable paper wraps.",
+    inStock: true,
+    customizable: false,
+    customOptions: [],
+    packSizes: [
+      { label: "4-Bunch Daily Pack", price: 48 },
+      { label: "8-Bunch Double Pack", price: 90 }
+    ],
+    images: ["https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80"]
+  },
+  {
+    id: "ib_meat_1",
+    title: "Farm-Fresh Skinless Broiler Chicken (Cut After Order)",
+    titleTe: "తాజా స్కిన్‌లెస్ బ్రాయిలర్ చికెన్ (ఆర్డర్ తర్వాతే కటింగ్)",
+    mainCategory: "meat",
+    mainCategoryName: "Fresh Meat & Seafood",
+    subCategory: "meat",
+    subCategoryName: "Fresh Chicken",
+    originalPrice: "₹280",
+    discountPrice: "₹240",
+    discountBadge: "CUT ON ORDER",
+    description: "Hygienically dressed and cut only after you place your order so it reaches your Amalapuram doorstep chilled and fresh—never pre-cut or stored overnight.",
+    inStock: true,
+    customizable: true,
+    customOptions: [
+      "Medium Curry Cut (Skinless)",
+      "With-Skin Curry Cut",
+      "Biryani Large Joint Pieces",
+      "Boneless Breast Cubes",
+      "Include Cleaned Liver & Gizzard"
+    ],
+    packSizes: [
+      { label: "500g", price: 125 },
+      { label: "1 kg", price: 240 },
+      { label: "2 kg (Sunday Feast Pack)", price: 470 }
+    ],
+    images: ["https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80"]
+  },
+  {
+    id: "ib_meat_2",
+    title: "Godavari Fresh Rohu / Korameenu Fish Steaks (Cleaned & Cut)",
+    titleTe: "తాజా గోదావరి చేప ముక్కలు (శుభ్రం చేసి కట్ చేసినవి)",
+    mainCategory: "meat",
+    mainCategoryName: "Fresh Meat & Seafood",
+    subCategory: "meat",
+    subCategoryName: "Fresh Seafood",
+    originalPrice: "₹360",
+    discountPrice: "₹310",
+    discountBadge: "GODAVARI CATCH",
+    description: "Freshwater fish sourced early morning in Konaseema, descaled, washed with rock salt & turmeric, and sliced into uniform pulusu or fry pieces.",
+    inStock: true,
+    customizable: true,
+    customOptions: [
+      "Pulusu Curry Cut (With Head & Tail)",
+      "Tawa Fry Ring Slices",
+      "Boneless Fish Fillets"
+    ],
+    packSizes: [
+      { label: "500g Cleaned Weight", price: 165 },
+      { label: "1 kg Cleaned Weight", price: 310 }
+    ],
+    images: ["https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80"]
+  },
+  {
+    id: "ib_meat_3",
+    title: "Tender Potlam Goat Mutton (Sunday & Festival Special)",
+    titleTe: "లేత పొట్టేలు మటన్ (తాజా ఉదయం కటింగ్)",
+    mainCategory: "meat",
+    mainCategoryName: "Fresh Meat & Seafood",
+    subCategory: "meat",
+    subCategoryName: "Fresh Mutton",
+    originalPrice: "₹920",
+    discountPrice: "₹840",
+    discountBadge: "PREMIUM CUT",
+    description: "Young, tender goat meat sourced fresh each morning in Amalapuram. Cleanly trimmed and portioned to your exact curry or biryani cut.",
+    inStock: true,
+    customizable: true,
+    customOptions: [
+      "Medium Curry Cut (Bone-in)",
+      "Biryani Nalli & Chaap Pieces",
+      "Minced Mutton Keema",
+      "Boneless Mutton"
+    ],
+    packSizes: [
+      { label: "500g", price: 430 },
+      { label: "1 kg", price: 840 }
+    ],
+    images: ["https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=600&q=80"]
+  },
+  {
+    id: "ib_groc_1",
+    title: "Godavari Aged Sona Masoori Rice (Old Crop)",
+    titleTe: "పాత గోదావరి సోనా మసూరి బియ్యం",
+    mainCategory: "groceries",
+    mainCategoryName: "Daily Groceries",
+    subCategory: "groceries",
+    subCategoryName: "Rice & Grains",
+    originalPrice: "₹350",
+    discountPrice: "₹299",
+    discountBadge: "BESTSELLER",
+    description: "12-month aged, non-sticky, aromatic Sona Masoori rice milled cleanly for soft everyday steamed rice and pulihora.",
+    inStock: true,
+    customizable: false,
+    customOptions: [],
+    packSizes: [
+      { label: "5 kg Bag", price: 299 },
+      { label: "10 kg Bag", price: 585 },
+      { label: "26 kg Full Sack", price: 1470 }
+    ],
+    images: ["https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"]
+  },
+  {
+    id: "ib_groc_2",
+    title: "Complete Monthly Kitchen Dal, Oil & Tamarind Basket",
+    titleTe: "నెలవారీ పప్పులు, వంట నూనె & చింతపండు బుట్ట",
+    mainCategory: "groceries",
+    mainCategoryName: "Daily Groceries",
+    subCategory: "groceries",
+    subCategoryName: "Grocery Combos",
+    originalPrice: "₹680",
+    discountPrice: "₹569",
+    discountBadge: "SAVE ₹111",
+    description: "All-in-one pantry refill: 1L Sunflower Oil, 1kg Toor Dal (Kandi Pappu), 500g Minapa Gullu (Urad Dal), 500g Pesarapappu, 250g Seedless Tamarind & 1kg Crystal Salt.",
+    inStock: true,
+    customizable: false,
+    customOptions: [],
+    packSizes: [
+      { label: "Standard Pantry Pack", price: 569 }
+    ],
+    images: ["https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80"]
+  }
+];
+
 const ALLOWED_INTIBUTTA_CATS = ["vegetables", "fruits", "leafy", "meat", "groceries"];
 
 function isValidIntibuttaCatalog(list) {
-  if (!Array.isArray(list)) return false;
-  if (list.length === 0) return true; // Empty array is valid when admin deletes all products!
+  if (!Array.isArray(list) || list.length === 0) return false;
   return list.every(p => ALLOWED_INTIBUTTA_CATS.includes((p.mainCategory || "").toLowerCase()));
 }
 
+function seedStarterCatalogToSheet(list) {
+  if (!GOOGLE_SHEET_WEBHOOK_URL) return;
+  fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "syncProducts", products: list })
+  }).catch(() => {});
+}
+
 function getProducts() {
-  const raw = localStorage.getItem("intibutta_products");
-  if (raw === null) {
-    localStorage.setItem("intibutta_products", JSON.stringify([]));
-    return [];
-  }
   try {
-    const parsed = JSON.parse(raw);
-    if (!isValidIntibuttaCatalog(parsed)) {
-      localStorage.setItem("intibutta_products", JSON.stringify([]));
-      return [];
+    const parsed = JSON.parse(localStorage.getItem("intibutta_products") || "null");
+    if (isValidIntibuttaCatalog(parsed)) {
+      return parsed;
     }
-    return parsed;
-  } catch (e) {
-    return [];
-  }
+  } catch (e) {}
+
+  localStorage.setItem("intibutta_products", JSON.stringify(defaultStarterProducts));
+  return defaultStarterProducts;
 }
 
 function getDisplayTitle(prod) {
@@ -182,7 +393,7 @@ let activeFilter = "all";
 let currentSearchQuery = "";
 let currentSortOrder = "featured";
 let currentPage = 1;
-const ITEMS_PER_PAGE = 8;
+const ITEMS_PER_PAGE = 9;
 
 function getNumericPrice(priceStr) {
   return parseInt((priceStr || "0").replace(/[^0-9]/g, ""), 10) || 0;
@@ -223,23 +434,6 @@ function renderProductGrid() {
 
   const products = getProducts();
   productGrid.innerHTML = "";
-
-  if (products.length === 0) {
-    productGrid.innerHTML = `
-      <div style="grid-column: 1/-1; text-align:center; padding: 48px 20px; background:#ffffff; border:1.5px dashed #bbf7d0; border-radius:16px; color:#475569;">
-        <div style="font-size:2.4rem; margin-bottom:8px;">🧺</div>
-        <strong style="font-size:1.1rem; color:#15803d; display:block; margin-bottom:6px;">
-          ${currentLang === "te" ? "నేటి సరుకుల జాబితా త్వరలో అప్‌డేట్ అవుతుంది" : "Today's Fresh Stock is Being Updated"}
-        </strong>
-        <p style="font-size:0.86rem; color:#64748b; max-width:440px; margin:0 auto;">
-          ${currentLang === "te"
-            ? "ఉదయం మరియు సాయంత్రం డెలివరీ కోసం కొత్త కూరగాయలు, పండ్లు, చికెన్ & కిరాణా ధరలు జత చేయబడుతున్నాయి."
-            : "Fresh vegetables, fruits, meat & grocery rates are being added for today's Morning & Evening slots."}
-        </p>
-      </div>`;
-    renderPaginationControls(0);
-    return;
-  }
 
   let filtered = products.filter(p => {
     if (activeFilter === "all") return true;
@@ -300,7 +494,7 @@ function renderProductGrid() {
   pageItems.forEach(prod => {
     const card = document.createElement("div");
     card.className = "art-card";
-    const mainImg = (prod.images && prod.images.length > 0) ? prod.images[0] : "images/logo1.png";
+    const mainImg = (prod.images && prod.images.length > 0) ? prod.images[0] : "images/logo1.png?v=2";
     const isSoldOut = prod.inStock === false;
     const shownTitle = getDisplayTitle(prod);
 
@@ -313,7 +507,7 @@ function renderProductGrid() {
         <span class="card-badge" style="${isSoldOut ? "background:#dc2626; color:#fff;" : ""}">
           ${isSoldOut ? "🚫 Sold Out Today" : (prod.customizable ? "🔪 Custom Cut" : "🌿 Fresh Daily")}
         </span>
-        <img src="${mainImg}" alt="${shownTitle}" onerror="this.src='images/logo1.png'">
+        <img src="${mainImg}" alt="${shownTitle}" onerror="this.src='images/logo1.png?v=2'">
       </div>
       <div class="art-info">
         <div class="category-labels">
@@ -454,7 +648,7 @@ function openQuickView(prod) {
   refreshQuickViewPriceDisplay();
 
   if (detailMainImg) {
-    detailMainImg.src = (prod.images && prod.images.length > 0) ? prod.images[0] : "images/logo1.png";
+    detailMainImg.src = (prod.images && prod.images.length > 0) ? prod.images[0] : "images/logo1.png?v=2";
   }
 
   if (thumbnailRow) {
@@ -1241,11 +1435,11 @@ categoryBubbles.forEach(bubble => {
 // ==========================================================================
 // MULTI-ITEM SHOPPING BASKET
 // ==========================================================================
-let vyoraCart = JSON.parse(localStorage.getItem("intibutta_cart") || "[]");
+let intibuttaCart = JSON.parse(localStorage.getItem("intibutta_cart") || "[]");
 let isCartCheckoutMode = false;
 
 function saveCartToStorage() {
-  localStorage.setItem("intibutta_cart", JSON.stringify(vyoraCart));
+  localStorage.setItem("intibutta_cart", JSON.stringify(intibuttaCart));
   updateFloatingCartBadge();
 }
 
@@ -1254,7 +1448,7 @@ function updateFloatingCartBadge() {
   const countEl = document.getElementById("floatingCartCount");
   if (!pill || !countEl) return;
 
-  const totalQty = vyoraCart.reduce((sum, item) => sum + item.qty, 0);
+  const totalQty = intibuttaCart.reduce((sum, item) => sum + item.qty, 0);
   countEl.textContent = totalQty;
   pill.style.display = totalQty > 0 ? "flex" : "none";
 }
@@ -1266,14 +1460,14 @@ function addCurrentProductToCart() {
   const blueprint = liveSummaryText ? liveSummaryText.textContent : "Standard Fresh Pack";
   const note = customPersonalNote ? customPersonalNote.value.trim() : "";
 
-  const existingIndex = vyoraCart.findIndex(
+  const existingIndex = intibuttaCart.findIndex(
     item => item.id === currentActiveProduct.id && item.customization === blueprint
   );
 
   if (existingIndex > -1) {
-    vyoraCart[existingIndex].qty += selectedModalQty;
+    intibuttaCart[existingIndex].qty += selectedModalQty;
   } else {
-    vyoraCart.push({
+    intibuttaCart.push({
       id: currentActiveProduct.id,
       title: getDisplayTitle(currentActiveProduct),
       category: `${currentActiveProduct.mainCategoryName} (${currentActiveProduct.subCategoryName})`,
@@ -1281,7 +1475,7 @@ function addCurrentProductToCart() {
       qty: selectedModalQty,
       customization: blueprint,
       note: note,
-      image: (currentActiveProduct.images && currentActiveProduct.images[0]) || "images/logo1.png"
+      image: (currentActiveProduct.images && currentActiveProduct.images[0]) || "images/logo1.png?v=2"
     });
   }
 
@@ -1302,9 +1496,9 @@ function closeCartDrawer() {
 }
 
 function changeCartItemQty(index, delta) {
-  if (!vyoraCart[index]) return;
-  vyoraCart[index].qty += delta;
-  if (vyoraCart[index].qty <= 0) vyoraCart.splice(index, 1);
+  if (!intibuttaCart[index]) return;
+  intibuttaCart[index].qty += delta;
+  if (intibuttaCart[index].qty <= 0) intibuttaCart.splice(index, 1);
   saveCartToStorage();
   renderCartDrawerItems();
 }
@@ -1354,7 +1548,7 @@ function renderCartDrawerItems() {
   const checkoutBtn = document.getElementById("proceedCartCheckoutBtn");
   if (!container) return;
 
-  if (vyoraCart.length === 0) {
+  if (intibuttaCart.length === 0) {
     container.innerHTML = `<div style="text-align:center; padding: 30px 10px; color:#64748b; font-size:0.9rem;">Your Intibutta basket is empty. Add fresh vegetables, fruits, meat, or groceries!</div>`;
     if (subtotalEl) subtotalEl.textContent = "₹0";
     if (checkoutBtn) checkoutBtn.style.display = "none";
@@ -1366,14 +1560,14 @@ function renderCartDrawerItems() {
   let subtotal = 0;
   container.innerHTML = "";
 
-  vyoraCart.forEach((item, idx) => {
+  intibuttaCart.forEach((item, idx) => {
     const lineTotal = item.unitPrice * item.qty;
     subtotal += lineTotal;
 
     const row = document.createElement("div");
     row.style.cssText = "display:flex; gap:10px; align-items:center; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:10px;";
     row.innerHTML = `
-      <img src="${item.image}" alt="${item.title}" onerror="this.src='images/logo1.png'" style="width:52px; height:52px; border-radius:8px; object-fit:cover; flex-shrink:0;">
+      <img src="${item.image}" alt="${item.title}" onerror="this.src='images/logo1.png?v=2'" style="width:52px; height:52px; border-radius:8px; object-fit:cover; flex-shrink:0;">
       <div style="flex:1; min-width:0;">
         <div style="font-size:0.86rem; font-weight:700; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.title}</div>
         <div style="font-size:0.72rem; color:#ea580c; font-weight:600;">${item.customization}</div>
@@ -1398,13 +1592,13 @@ if (addToCartModalBtn) addToCartModalBtn.addEventListener("click", addCurrentPro
 const proceedCartCheckoutBtn = document.getElementById("proceedCartCheckoutBtn");
 if (proceedCartCheckoutBtn) {
   proceedCartCheckoutBtn.addEventListener("click", () => {
-    if (vyoraCart.length === 0) return;
+    if (intibuttaCart.length === 0) return;
     isCartCheckoutMode = true;
     closeCartDrawer();
 
-    const totalItems = vyoraCart.reduce((sum, i) => sum + i.qty, 0);
-    const itemsListSummary = vyoraCart.map(i => `${i.qty}x ${i.title}`).join(", ");
-    const customSummary = vyoraCart.map(i => `${i.title}: ${i.customization}`).join(" | ");
+    const totalItems = intibuttaCart.reduce((sum, i) => sum + i.qty, 0);
+    const itemsListSummary = intibuttaCart.map(i => `${i.qty}x ${i.title}`).join(", ");
+    const customSummary = intibuttaCart.map(i => `${i.title}: ${i.customization}`).join(" | ");
 
     if (modalArtTitle) modalArtTitle.textContent = `Intibutta Basket (${totalItems} Items)`;
     if (modalArtCategory) modalArtCategory.textContent = itemsListSummary;
@@ -1438,7 +1632,7 @@ recalculateCheckoutTotals = function() {
   }
 
   enforceAmalapuramDeliveryGuard();
-  const itemPriceNum = vyoraCart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+  const itemPriceNum = intibuttaCart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
   let deliveryFeeNum = parseInt(deliveryZoneSelect ? deliveryZoneSelect.value : "25", 10) || 0;
   const freeRule = getFreeDeliveryRule();
   if (freeRule.enabled && deliveryFeeNum > 0 && itemPriceNum >= (Number(freeRule.threshold) || 299)) {
@@ -1474,12 +1668,12 @@ collectCurrentOrderData = function(paymentMode) {
   const chosenSlot = slotSelect ? slotSelect.value : "Morning Slot (7:30 AM - 10:30 AM)";
 
   const orderId = "IB-" + Math.floor(100000 + Math.random() * 900000);
-  const itemsCombinedTitle = vyoraCart.map(i => `${i.qty}x ${i.title}`).join(" + ");
-  const categoriesCombined = [...new Set(vyoraCart.map(i => i.category))].join(", ");
-  const customCombined = vyoraCart.map(i => `[${i.title}: ${i.customization}]`).join(" | ");
+  const itemsCombinedTitle = intibuttaCart.map(i => `${i.qty}x ${i.title}`).join(" + ");
+  const categoriesCombined = [...new Set(intibuttaCart.map(i => i.category))].join(", ");
+  const customCombined = intibuttaCart.map(i => `[${i.title}: ${i.customization}]`).join(" | ");
   const checkoutNote = (document.getElementById("orderCustomMessage")?.value || "").trim();
 
-  const itemSubtotal = vyoraCart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+  const itemSubtotal = intibuttaCart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
   let deliveryFeeNum = parseInt(deliveryZoneSelect ? deliveryZoneSelect.value : "25", 10) || 0;
   const freeRule = getFreeDeliveryRule();
   if (freeRule.enabled && deliveryFeeNum > 0 && itemSubtotal >= (Number(freeRule.threshold) || 299)) {
@@ -1514,7 +1708,7 @@ const _originalFinalize = finalizeAndShowReceipt;
 finalizeAndShowReceipt = function(orderData) {
   _originalFinalize(orderData);
   if (isCartCheckoutMode) {
-    vyoraCart = [];
+    intibuttaCart = [];
     saveCartToStorage();
     isCartCheckoutMode = false;
   }
@@ -1626,7 +1820,7 @@ const defaultStarterReviews = [
     author: "Padmavathi R. (Clock Tower Area)",
     stars: 5,
     item: "Fresh Fruits & Kitchen Vegetable Box",
-    comment: "Bananas, mangoes, gongura, and bendakaya were super fresh—just like picking them directly at the morning market.",
+    comment: "Bananas, apples, gongura, and bendakaya were super fresh—just like picking them directly at the morning market.",
     date: "5 days ago"
   }
 ];
@@ -1755,7 +1949,7 @@ if (storeSortSelect) {
   });
 }
 
-// Cloud Sync (Syncs INTIBUTTA products from Google Sheets—including empty list if deleted!)
+// Cloud Sync: If Google Sheet Products tab is empty, seed the 9 sample INTIBUTTA items into it automatically
 async function syncStorefrontFromCloud() {
   if (!GOOGLE_SHEET_WEBHOOK_URL) return;
   try {
@@ -1765,6 +1959,10 @@ async function syncStorefrontFromCloud() {
       if (isValidIntibuttaCatalog(data.products)) {
         localStorage.setItem("intibutta_products", JSON.stringify(data.products));
         renderProductGrid();
+      } else if (Array.isArray(data.products) && data.products.length === 0) {
+        localStorage.setItem("intibutta_products", JSON.stringify(defaultStarterProducts));
+        renderProductGrid();
+        seedStarterCatalogToSheet(defaultStarterProducts);
       }
       if (Array.isArray(data.reviews)) {
         localStorage.setItem("intibutta_reviews", JSON.stringify(data.reviews));

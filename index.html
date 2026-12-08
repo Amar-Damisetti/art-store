@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="INTIBUTTA (ఇంటిబుట్ట) — Amalapuram Fresh Market Delivery" />
   <meta property="og:description" content="Farm-fresh vegetables, hygienic morning-cut chicken, mutton & fish, and daily groceries delivered in Morning & Evening slots across Amalapuram." />
-  <meta property="og:image" content="https://vyora-scc.vercel.app/images/logo1.png" />
+  <meta property="og:image" content="https://vyora-scc.vercel.app/images/logo1.png?v=2" />
   <meta property="og:url" content="https://vyora-scc.vercel.app/" />
 
   <!-- PWA Manifest & App Metas -->
@@ -20,8 +20,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="INTIBUTTA" />
 
-  <link rel="icon" type="image/png" sizes="192x192" href="images/logo1.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="images/logo1.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="images/logo1.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/logo1.png?v=2" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -33,7 +33,7 @@
   <!-- PWA Install Popup Banner -->
   <div id="pwaInstallBanner" style="display: none; position: fixed; top: 12px; left: 16px; right: 16px; background: #ffffff; border: 1.5px solid #bbf7d0; border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); z-index: 10001; align-items: center; justify-content: space-between; gap: 10px;">
     <div style="display: flex; align-items: center; gap: 10px;">
-      <img src="images/logo1.png" alt="INTIBUTTA" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid #bbf7d0;" onerror="this.src='https://placehold.co/100x100?text=IB';" />
+      <img src="images/logo1.png?v=2" alt="INTIBUTTA" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid #bbf7d0;" onerror="this.src='https://placehold.co/100x100?text=IB';" />
       <div>
         <strong style="font-size: 0.88rem; color: #1e293b; display: block; line-height: 1.2;">Install INTIBUTTA App</strong>
         <span style="font-size: 0.74rem; color: #64748b;">Morning &amp; evening Amalapuram delivery</span>
@@ -49,7 +49,7 @@
   <header class="main-header">
     <div class="header-container">
       <div class="brand-logo" title="INTIBUTTA — ఇంటిబుట్ట">
-        <img src="images/logo1.png" alt="INTIBUTTA Logo" class="brand-logo-img" id="brandLogoThumb" onerror="this.style.display='none'" />
+        <img src="images/logo1.png?v=2" alt="INTIBUTTA Logo" class="brand-logo-img" id="brandLogoThumb" onerror="this.style.display='none'" />
         <div class="brand-text-stack">
           <span class="brand-title-large" data-i18n="brandTitle">INTIBUTTA</span>
           <span class="brand-tagline-sub" data-i18n="brandTagline">ఇంటిబుట్ట • AMALAPURAM FRESH</span>
@@ -350,7 +350,7 @@
 
   <!-- Site Footer -->
   <footer style="background:#ffffff; border-top:1px solid #e2e8f0; padding:30px 20px; text-align:center; color:#64748b; font-size:0.84rem;">
-    <img src="images/logo1.png" alt="INTIBUTTA" onerror="this.style.display='none'" style="width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 10px; display: block;" />
+    <img src="images/logo1.png?v=2" alt="INTIBUTTA" onerror="this.style.display='none'" style="width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 10px; display: block;" />
     <p><strong>INTIBUTTA — ఇంటిబుట్ట</strong> | Amalapuram, Konaseema District, AP (533201)</p>
     <p style="margin-top:6px;">&copy; 2026 INTIBUTTA. Fresh Vegetables, Meat &amp; Daily Groceries.</p>
   </footer>
@@ -654,7 +654,7 @@
 
   <!-- Floating Promo Coupon Pill -->
   <div id="surpriseOfferPill" 
-       onclick="openVyoraVoucherModal()" 
+       onclick="openintibuttaVoucherModal()" 
        style="position: fixed; bottom: 80px; left: 20px; z-index: 990; background: #ffffff; border: 1.5px solid #15803d; border-radius: 30px; padding: 8px 16px; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(21, 128, 61, 0.2); cursor: pointer;">
     <span style="font-size: 1.2rem;">🎁</span>
     <span style="font-size: 0.82rem; font-weight: 700; color: #1e293b;" data-i18n="couponPill">Offer Code</span>
@@ -680,7 +680,7 @@
         <div id="voucherModalCodeDisplay" style="font-size: 1.6rem; font-weight: 800; letter-spacing: 3px; color: #15803d;">BUTTA10</div>
       </div>
 
-      <button id="copyVoucherOnlyBtn" type="button" onclick="copyVyoraVoucherCode()" style="width: 100%; background: #15803d; color: #ffffff; border: none; padding: 12px 18px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; cursor: pointer;">
+      <button id="copyVoucherOnlyBtn" type="button" onclick="copyintibuttaVoucherCode()" style="width: 100%; background: #15803d; color: #ffffff; border: none; padding: 12px 18px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; cursor: pointer;">
         📋 Copy Code &amp; Shop
       </button>
       <div id="voucherCopiedToast" style="display: none; color: #15803d; font-size: 0.82rem; font-weight: 700; margin-top: 10px;">
@@ -704,7 +704,7 @@
 
   <script src="script.js"></script>
   <script>
-    function openVyoraVoucherModal() {
+    function openintibuttaVoucherModal() {
       const promo = typeof getStorePromoSettings === 'function'
         ? getStorePromoSettings()
         : { enabled: true, code: "BUTTA10", type: "percent", value: 10, label: "10% OFF on your fresh INTIBUTTA basket" };
@@ -729,7 +729,7 @@
       if (modal) modal.style.display = 'flex';
     }
 
-    function copyVyoraVoucherCode() {
+    function copyintibuttaVoucherCode() {
       const codeEl = document.getElementById('voucherModalCodeDisplay');
       const toastEl = document.getElementById('voucherCopiedToast');
       const copyBtn = document.getElementById('copyVoucherOnlyBtn');
