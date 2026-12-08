@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MANA ANGADI Admin | Amalapuram Fresh Market Manager</title>
+  <title>INTIBUTTA Admin | Amalapuram Fresh Market Manager</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -23,7 +23,7 @@
       width: 90%; max-width: 380px; text-align: center;
       box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
-    .login-card img { width: 60px; height: 60px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+    .login-card img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
     .login-card h2 { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: #15803d; margin-bottom: 6px; }
     .login-card p { font-size: 0.88rem; color: #64748b; margin-bottom: 22px; }
     .login-card input {
@@ -123,8 +123,8 @@
   <!-- Password Lock Screen (JSONP Verified against Google Sheets) -->
   <div id="loginOverlay">
     <div class="login-card">
-      <img src="images/logo1.png" alt="MANA ANGADI" onerror="this.style.display='none'" />
-      <h2>MANA ANGADI Admin</h2>
+      <img src="images/logo1.png" alt="INTIBUTTA" onerror="this.style.display='none'" />
+      <h2>INTIBUTTA Admin</h2>
       <p>Enter your secret PIN to manage Amalapuram orders &amp; market rates.</p>
       
       <form id="loginForm">
@@ -139,8 +139,8 @@
   <div id="adminContent" style="display: none;">
     <header class="admin-header">
       <div>
-        <h1 class="brand-title">MANA ANGADI (మన అంగడి) — Dispatch &amp; Rate Manager</h1>
-        <p style="color: #64748b; font-size: 0.88rem;">Manage Morning &amp; Evening Amalapuram delivery batches, daily vegetable/meat prices, and riders.</p>
+        <h1 class="brand-title">INTIBUTTA (ఇంటిబుట్ట) — Dispatch &amp; Rate Manager</h1>
+        <p style="color: #64748b; font-size: 0.88rem;">Manage Morning &amp; Evening Amalapuram delivery batches, daily vegetable/meat prices, and orders.</p>
       </div>
       <div class="header-actions">
         <button class="btn" id="syncCloudOrdersBtn" onclick="syncOrdersFromGoogleSheet(true)" style="background: #e0f2fe; color: #0284c7;">🔄 Sync Cloud Orders</button>
@@ -241,7 +241,7 @@
         🥬 Add / Update Daily Market Item &amp; Rate
       </h3>
       <p style="color: #64748b; font-size: 0.88rem; margin-bottom: 14px;">
-        Update daily vegetable, chicken, mutton, or grocery rates and weight packs anytime.
+        Update daily vegetable, chicken, fish, mutton, or grocery rates and weight packs anytime.
       </p>
 
       <form id="productForm">
@@ -250,11 +250,11 @@
         <div class="form-grid-3">
           <div>
             <label>Item Name (English) *</label>
-            <input type="text" id="newTitle" placeholder="e.g. Fresh Broiler Chicken" required />
+            <input type="text" id="newTitle" placeholder="e.g. Farm-Fresh Skinless Broiler Chicken" required />
           </div>
           <div>
             <label>Item Name (Telugu - Optional)</label>
-            <input type="text" id="newTitleTe" placeholder="e.g. తాజా బ్రాయిలర్ చికెన్" />
+            <input type="text" id="newTitleTe" placeholder="e.g. తాజా స్కిన్‌లెస్ బ్రాయిలర్ చికెన్" />
           </div>
           <div>
             <label>Department *</label>
@@ -269,7 +269,7 @@
         <div class="form-grid-3">
           <div>
             <label>Sub-Category *</label>
-            <input type="text" id="newSubCategory" placeholder="e.g. Daily Vegetables, Leafy Greens, Fresh Chicken, Rice" required />
+            <input type="text" id="newSubCategory" placeholder="e.g. Daily Vegetables, Leafy Greens, Fresh Chicken, Fish" required />
           </div>
           <div>
             <label>Market MRP (₹) *</label>
@@ -284,11 +284,11 @@
         <div class="form-grid-3">
           <div>
             <label>Tag / Badge</label>
-            <input type="text" id="newBadge" placeholder="e.g. FRESH DAILY, 20% OFF" value="FRESH DAILY" />
+            <input type="text" id="newBadge" placeholder="e.g. FRESH DAILY, CUT ON ORDER" value="FRESH DAILY" />
           </div>
           <div>
             <label>Weight / Pack Tiers (Label: Price)</label>
-            <input type="text" id="newPackSizes" placeholder="e.g. 250g: 15, 500g: 28, 1 kg: 52" />
+            <input type="text" id="newPackSizes" placeholder="e.g. 500g: 125, 1 kg: 240, 2 kg: 470" />
           </div>
           <div>
             <label>Availability</label>
@@ -304,7 +304,7 @@
             <input type="checkbox" id="newCustomizable" style="width: auto; accent-color: #15803d;">
             <span>Allow Cut / Preparation Options? (Ideal for Chicken, Mutton &amp; Fish)</span>
           </label>
-          <input type="text" id="newCustomOptions" placeholder="Comma-separated: Skinless Curry Cut, With-Skin Curry Cut, Biryani Pieces, Boneless" />
+          <input type="text" id="newCustomOptions" placeholder="Comma-separated: Medium Curry Cut (Skinless), With-Skin Curry Cut, Biryani Pieces, Boneless" />
         </div>
 
         <div style="margin-top: 12px;">
@@ -327,7 +327,7 @@
     <!-- 3. Current Market Inventory Table -->
     <div class="table-container">
       <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #1e293b; margin-bottom: 12px;">
-        📋 Today's Active Market Catalog
+        📋 Today's Active INTIBUTTA Catalog
       </h3>
       <table id="artworksTable">
         <thead>
@@ -371,7 +371,7 @@
         </div>
         <div style="flex: 1; min-width: 150px;">
           <label style="margin-top: 0;">Coupon Code</label>
-          <input type="text" id="adminPromoCode" value="ANGADI10" required style="text-transform: uppercase; font-weight: 700;" />
+          <input type="text" id="adminPromoCode" value="BUTTA10" required style="text-transform: uppercase; font-weight: 700;" />
         </div>
         <div style="flex: 1; min-width: 140px;">
           <label style="margin-top: 0;">Type</label>
@@ -431,17 +431,17 @@
           </div>
         </div>
         <div>
-          <label>Items Ordered (e.g. 1kg Chicken + 2kg Tomatoes) *</label>
-          <input type="text" id="manualCustomItemTitle" required placeholder="1kg Skinless Chicken + 1kg Tomatoes" />
+          <label>Items Ordered (e.g. 1kg Chicken + 2kg Brinjal) *</label>
+          <input type="text" id="manualCustomItemTitle" required placeholder="1kg Skinless Chicken + 1kg Brinjal & Bendakaya" />
         </div>
         <div class="form-grid-3">
           <div>
             <label>Items Total (₹) *</label>
-            <input type="number" id="manualItemPrice" required placeholder="270" />
+            <input type="number" id="manualItemPrice" required placeholder="308" />
           </div>
           <div>
             <label>Delivery Fee (₹) *</label>
-            <input type="number" id="manualDeliveryFee" value="25" required />
+            <input type="number" id="manualDeliveryFee" value="0" required />
           </div>
         </div>
         <div class="form-grid-3">
@@ -469,7 +469,7 @@
   <script>
     const OWNER_ACCESS_KEY = "myvyora";
     const urlKey = new URLSearchParams(window.location.search).get("access");
-    if (urlKey !== OWNER_ACCESS_KEY && sessionStorage.getItem("mana_angadi_admin_logged") !== "true") {
+    if (urlKey !== OWNER_ACCESS_KEY && sessionStorage.getItem("intibutta_admin_logged") !== "true") {
       window.location.replace("index.html");
     }
 
@@ -494,7 +494,7 @@
 
     function verifyPinViaJsonp(pin) {
       return new Promise((resolve, reject) => {
-        const cbName = "maPinCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        const cbName = "ibPinCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
         const script = document.createElement("script");
         const timer = setTimeout(() => {
           cleanup();
@@ -532,7 +532,7 @@
       try {
         const data = await verifyPinViaJsonp(enteredPin);
         if (data && data.valid === true) {
-          sessionStorage.setItem("mana_angadi_admin_logged", "true");
+          sessionStorage.setItem("intibutta_admin_logged", "true");
           unlockDashboard();
         } else {
           loginError.style.display = "block";
@@ -547,7 +547,7 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("mana_angadi_admin_logged");
+      sessionStorage.removeItem("intibutta_admin_logged");
       window.location.reload();
     });
 
@@ -559,8 +559,8 @@
         const data = await res.json();
         if (data && data.result === "success") {
           if (Array.isArray(data.orders)) {
-            const deletedIds = JSON.parse(localStorage.getItem("mana_angadi_deleted_ids") || "[]");
-            const localOrders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+            const deletedIds = JSON.parse(localStorage.getItem("intibutta_deleted_ids") || "[]");
+            const localOrders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
             const merged = new Map();
             localOrders.forEach(o => { if (o.orderId && !deletedIds.includes(o.orderId)) merged.set(o.orderId, o); });
             data.orders.forEach(c => {
@@ -573,18 +573,18 @@
                 merged.set(c.orderId, c);
               }
             });
-            localStorage.setItem("mana_angadi_orders", JSON.stringify(Array.from(merged.values())));
+            localStorage.setItem("intibutta_orders", JSON.stringify(Array.from(merged.values())));
             loadAdminDashboard();
           }
           if (Array.isArray(data.products) && data.products.length > 0) {
-            localStorage.setItem("mana_angadi_products", JSON.stringify(data.products));
+            localStorage.setItem("intibutta_products", JSON.stringify(data.products));
             loadArtworksTable();
           }
           if (Array.isArray(data.reviews)) {
-            localStorage.setItem("mana_angadi_reviews", JSON.stringify(data.reviews));
+            localStorage.setItem("intibutta_reviews", JSON.stringify(data.reviews));
             loadAdminReviewsTable();
           }
-          if (showAlert) alert("✅ Synced latest Amalapuram orders & rates from Google Sheets!");
+          if (showAlert) alert("✅ Synced latest INTIBUTTA orders & rates from Google Sheets!");
         }
       } catch (err) {
         if (showAlert) alert("⚠️ Could not reach Google Sheets.");
@@ -594,7 +594,7 @@
     }
 
     function getArtworks() {
-      return JSON.parse(localStorage.getItem("mana_angadi_products") || "[]");
+      return JSON.parse(localStorage.getItem("intibutta_products") || "[]");
     }
 
     function loadArtworksTable() {
@@ -672,7 +672,7 @@
       }).filter(Boolean) : [];
 
       const payload = {
-        id: idx >= 0 ? products[idx].id : "ma_" + Date.now(),
+        id: idx >= 0 ? products[idx].id : "ib_" + Date.now(),
         title: document.getElementById("newTitle").value.trim(),
         titleTe: document.getElementById("newTitleTe").value.trim(),
         mainCategory: mainCat,
@@ -693,7 +693,7 @@
       if (idx >= 0) products[idx] = payload;
       else products.push(payload);
 
-      localStorage.setItem("mana_angadi_products", JSON.stringify(products));
+      localStorage.setItem("intibutta_products", JSON.stringify(products));
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "application/json" },
@@ -702,14 +702,14 @@
 
       document.getElementById("cancelEditBtn").click();
       loadArtworksTable();
-      alert("✅ Item saved and synced to storefront!");
+      alert("✅ Item saved and synced to INTIBUTTA storefront!");
     });
 
     window.deleteArtwork = function(index) {
       const products = getArtworks();
       if (!confirm(`Remove "${products[index].title}"?`)) return;
       products.splice(index, 1);
-      localStorage.setItem("mana_angadi_products", JSON.stringify(products));
+      localStorage.setItem("intibutta_products", JSON.stringify(products));
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "application/json" },
@@ -722,7 +722,7 @@
     const orderSearchInput = document.getElementById("orderSearchInput");
 
     function loadAdminDashboard() {
-      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      const orders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
       document.getElementById("totalOrders").textContent = orders.length;
 
       let totalSum = 0, todaySum = 0, monthSum = 0;
@@ -756,7 +756,7 @@
     }
 
     function renderOrdersTableRows() {
-      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      const orders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
       const tbody = document.getElementById("ordersTbody");
       const q = (orderSearchInput ? orderSearchInput.value : "").trim().toLowerCase();
       tbody.innerHTML = "";
@@ -817,10 +817,10 @@
     });
 
     window.updateOrderStatusDirect = function(idx, newStatus) {
-      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      const orders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
       if (!orders[idx]) return;
       orders[idx].status = newStatus;
-      localStorage.setItem("mana_angadi_orders", JSON.stringify(orders));
+      localStorage.setItem("intibutta_orders", JSON.stringify(orders));
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "application/json" },
@@ -830,24 +830,24 @@
     };
 
     window.pingCustomerWhatsApp = function(idx) {
-      const o = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]")[idx];
+      const o = JSON.parse(localStorage.getItem("intibutta_orders") || "[]")[idx];
       if (!o) return;
       const phone = (o.phone || "").replace(/[^0-9]/g, "");
       const fullPhone = phone.length === 10 ? "91" + phone : phone;
-      const msg = `Namaskaram ${o.customerName}! 🥬🍗\n\nUpdate from *MANA ANGADI (మన అంగడి)* for Order *${o.orderId}*:\n• *Status:* ${o.status || "Confirmed"}\n• *Slot:* ${o.customDeliveryDate || "Morning Slot"}\n• *Items:* ${o.item}\n• *Total:* ${o.price}\n\nThank you for ordering in Amalapuram!`;
+      const msg = `Namaskaram ${o.customerName}! 🥬🍗\n\nUpdate from *INTIBUTTA (ఇంటిబుట్ట)* for Order *${o.orderId}*:\n• *Status:* ${o.status || "Confirmed"}\n• *Slot:* ${o.customDeliveryDate || "Morning Slot"}\n• *Items:* ${o.item}\n• *Total:* ${o.price}\n\nThank you for ordering in Amalapuram!`;
       window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(msg)}`, "_blank");
     };
 
     window.deleteOrder = function(idx) {
-      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      const orders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
       const target = orders[idx];
       if (!target || !confirm(`Delete order ${target.orderId}?`)) return;
       orders.splice(idx, 1);
-      localStorage.setItem("mana_angadi_orders", JSON.stringify(orders));
-      const delIds = JSON.parse(localStorage.getItem("mana_angadi_deleted_ids") || "[]");
+      localStorage.setItem("intibutta_orders", JSON.stringify(orders));
+      const delIds = JSON.parse(localStorage.getItem("intibutta_deleted_ids") || "[]");
       if (target.orderId && !delIds.includes(target.orderId)) {
         delIds.push(target.orderId);
-        localStorage.setItem("mana_angadi_deleted_ids", JSON.stringify(delIds));
+        localStorage.setItem("intibutta_deleted_ids", JSON.stringify(delIds));
       }
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST", mode: "no-cors",
@@ -859,7 +859,7 @@
 
     const manualOrderModal = document.getElementById("manualOrderModal");
     document.getElementById("openManualOrderModalBtn").addEventListener("click", () => {
-      document.getElementById("manualOrderId").value = "MA-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("manualOrderId").value = "IB-" + Math.floor(100000 + Math.random() * 900000);
       manualOrderModal.style.display = "flex";
     });
     document.getElementById("closeManualOrderModalBtn").addEventListener("click", () => manualOrderModal.style.display = "none");
@@ -887,9 +887,9 @@
         orderDate: new Date().toLocaleDateString("en-IN")
       };
 
-      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      const orders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
       orders.push(orderData);
-      localStorage.setItem("mana_angadi_orders", JSON.stringify(orders));
+      localStorage.setItem("intibutta_orders", JSON.stringify(orders));
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "application/json" },
@@ -902,7 +902,7 @@
     });
 
     function loadAdminDeliveryRule() {
-      const rule = JSON.parse(localStorage.getItem("mana_angadi_delivery_rule") || '{"enabled":true,"threshold":299}');
+      const rule = JSON.parse(localStorage.getItem("intibutta_delivery_rule") || '{"enabled":true,"threshold":299}');
       document.getElementById("freeDeliveryEnabled").checked = rule.enabled !== false;
       document.getElementById("freeDeliveryThreshold").value = Number(rule.threshold) || 299;
     }
@@ -913,7 +913,7 @@
         enabled: document.getElementById("freeDeliveryEnabled").checked,
         threshold: parseInt(document.getElementById("freeDeliveryThreshold").value, 10) || 299
       };
-      localStorage.setItem("mana_angadi_delivery_rule", JSON.stringify(rule));
+      localStorage.setItem("intibutta_delivery_rule", JSON.stringify(rule));
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "application/json" },
@@ -923,9 +923,9 @@
     });
 
     function loadAdminPromoSettings() {
-      const s = JSON.parse(localStorage.getItem("mana_angadi_promo_settings") || '{"enabled":true,"code":"ANGADI10","type":"percent","value":10}');
+      const s = JSON.parse(localStorage.getItem("intibutta_promo_settings") || '{"enabled":true,"code":"BUTTA10","type":"percent","value":10}');
       document.getElementById("adminPromoToggle").checked = s.enabled !== false;
-      document.getElementById("adminPromoCode").value = s.code || "ANGADI10";
+      document.getElementById("adminPromoCode").value = s.code || "BUTTA10";
       document.getElementById("adminPromoType").value = s.type || "percent";
       document.getElementById("adminPromoValue").value = s.value || 10;
     }
@@ -937,9 +937,9 @@
         code: document.getElementById("adminPromoCode").value.trim().toUpperCase(),
         type: document.getElementById("adminPromoType").value,
         value: parseInt(document.getElementById("adminPromoValue").value, 10) || 10,
-        label: "Special Amalapuram Basket Offer"
+        label: "Special Amalapuram INTIBUTTA Offer"
       };
-      localStorage.setItem("mana_angadi_promo_settings", JSON.stringify(promo));
+      localStorage.setItem("intibutta_promo_settings", JSON.stringify(promo));
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "application/json" },
@@ -949,7 +949,7 @@
     });
 
     function loadAdminReviewsTable() {
-      const reviews = JSON.parse(localStorage.getItem("mana_angadi_reviews") || "[]");
+      const reviews = JSON.parse(localStorage.getItem("intibutta_reviews") || "[]");
       document.getElementById("totalReviewsCount").textContent = reviews.length;
       const tbody = document.getElementById("reviewsAdminTbody");
       tbody.innerHTML = "";
@@ -968,10 +968,10 @@
     }
 
     window.deleteCustomerReview = function(idx) {
-      const reviews = JSON.parse(localStorage.getItem("mana_angadi_reviews") || "[]");
+      const reviews = JSON.parse(localStorage.getItem("intibutta_reviews") || "[]");
       if (!confirm("Delete this review?")) return;
       reviews.splice(idx, 1);
-      localStorage.setItem("mana_angadi_reviews", JSON.stringify(reviews));
+      localStorage.setItem("intibutta_reviews", JSON.stringify(reviews));
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "application/json" },
@@ -981,7 +981,7 @@
     };
 
     document.getElementById("exportBtn").addEventListener("click", () => {
-      const orders = JSON.parse(localStorage.getItem("mana_angadi_orders") || "[]");
+      const orders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
       if (orders.length === 0) return alert("No orders to export!");
       let csv = "data:text/csv;charset=utf-8,Order ID,Date,Status,Delivery Slot,Items,Preferences,Total,Customer,Phone,Address\n";
       orders.forEach(o => {
@@ -989,13 +989,13 @@
       });
       const link = document.createElement("a");
       link.href = encodeURI(csv);
-      link.download = `mana_angadi_orders_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.download = `intibutta_orders_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
     });
 
-    if (sessionStorage.getItem("mana_angadi_admin_logged") === "true") {
+    if (sessionStorage.getItem("intibutta_admin_logged") === "true") {
       unlockDashboard();
     }
   </script>
