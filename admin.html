@@ -260,6 +260,7 @@
             <label>Department *</label>
             <select id="newMainCategory" required>
               <option value="vegetables">🥬 Fresh Vegetables &amp; Greens</option>
+              <option value="fruits">🍎 Fresh Fruits</option>
               <option value="meat">🍗 Fresh Meat &amp; Seafood</option>
               <option value="groceries">🛒 Daily Groceries &amp; Staples</option>
             </select>
@@ -660,7 +661,7 @@
       const products = getArtworks();
       const idx = parseInt(document.getElementById("editIndex").value, 10);
       const mainCat = document.getElementById("newMainCategory").value;
-      const catNames = { vegetables: "Fresh Vegetables", meat: "Fresh Meat & Seafood", groceries: "Daily Groceries" };
+      const catNames = { vegetables: "Fresh Vegetables", fruits: "Fresh Fruits", meat: "Fresh Meat & Seafood", groceries: "Daily Groceries" };
       const orig = document.getElementById("newOriginalPrice").value.trim();
       const disc = document.getElementById("newDiscountPrice").value.trim();
 

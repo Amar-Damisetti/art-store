@@ -6,7 +6,7 @@ const STORE_WHATSAPP_NUMBER = "919491396383";
 const STORE_UPI_ID = "7842161638@ibl";
 const STORE_UPI_NAME = "INTIBUTTA";
 
-// Existing Google Apps Script Web App URL
+// Google Apps Script Web App URL
 const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzHfZ1iBj5eNPNeZi_hBTSLijoKjAnsFTbd0m54dS5fFxYAhYDdD9M2w4ezQJjI5vFVUg/exec";
 
 const AMALAPURAM_LOCAL_PINCODES = [
@@ -14,7 +14,7 @@ const AMALAPURAM_LOCAL_PINCODES = [
 ];
 
 // ==========================================================================
-// 🌐 ENGLISH / TELUGU BILINGUAL DICTIONARY
+// ENGLISH / TELUGU BILINGUAL DICTIONARY
 // ==========================================================================
 let currentLang = localStorage.getItem("intibutta_lang") || "en";
 
@@ -34,11 +34,11 @@ const I18N_DICT = {
     cartSubtotal: "Basket Subtotal:",
     proceedCheckout: "Proceed to Checkout 🛵",
     heroBadge: "📍 Serving Amalapuram (533201) • Fresh Daily",
-    heroHeading: 'Fresh Vegetables, Meat & Groceries.<br><span class="gradient-text">Delivered to Your Doorstep.</span>',
-    heroSubtitle: "Handpicked Konaseema farm vegetables, hygienic morning-cut chicken, mutton & fish, and everyday kitchen groceries delivered across Amalapuram in Morning & Evening slots.",
+    heroHeading: 'Vegetables, Fruits, Meat & Groceries.<br><span class="gradient-text">Delivered to Your Doorstep.</span>',
+    heroSubtitle: "Handpicked Konaseema vegetables & fruits, hygienic morning-cut chicken, mutton & fish, and everyday kitchen groceries delivered across Amalapuram in Morning & Evening slots.",
     btnShopNow: "Shop Today's Market",
     btnTrackOrder: "📦 Track Order",
-    hlVegTitle: "Fresh Vegetables",
+    hlVegTitle: "Vegetables & Fruits",
     hlVegDesc: "Morning mandi harvest",
     hlMeatTitle: "Fresh Meat & Fish",
     hlMeatDesc: "Cut fresh on order",
@@ -48,6 +48,7 @@ const I18N_DICT = {
     tapToFilter: "Tap to filter",
     catAll: "All Items",
     catVeg: "Vegetables",
+    catFruits: "Fruits",
     catLeafy: "Leafy Greens",
     catMeat: "Meat & Seafood",
     catGroc: "Groceries",
@@ -56,7 +57,7 @@ const I18N_DICT = {
     slotTag: "AMALAPURAM BATCH DELIVERY TIMINGS",
     slotTitle: "Two Fresh Delivery Windows Every Day",
     morningSlotTitle: "🌅 Morning Fresh Slot (7:30 AM – 10:30 AM)",
-    morningSlotDesc: "Best for fresh morning-cut chicken, mutton, fish, leafy greens & breakfast vegetables.",
+    morningSlotDesc: "Best for fresh morning-cut chicken, mutton, fish, leafy greens, fruits & breakfast vegetables.",
     eveningSlotTitle: "🌆 Evening Market Slot (5:00 PM – 8:00 PM)",
     eveningSlotDesc: "Ideal for daily groceries, rice bags, cooking oils, snacks & dinner vegetables.",
     revSub: "TRUSTED IN AMALAPURAM",
@@ -81,11 +82,11 @@ const I18N_DICT = {
     cartSubtotal: "మొత్తం సరుకుల ధర:",
     proceedCheckout: "ఆర్డర్ పూర్తి చేయండి 🛵",
     heroBadge: "📍 అమలాపురం (533201) • ప్రతిరోజూ తాజా డెలివరీ",
-    heroHeading: 'తాజా కూరగాయలు, మాంసం & కిరాణా సరుకులు.<br><span class="gradient-text">నేరుగా మీ ఇంటి వద్దకే.</span>',
-    heroSubtitle: "ఉదయం మార్కెట్ నుండి సేకరించిన తాజా కూరగాయలు, ఆర్డర్ తర్వాతే శుభ్రంగా కట్ చేసిన చికెన్, మటన్ & చేపలు, మరియు ఇంటి కిరాణా సరుకులు అమలాపురంలో ఉదయం & సాయంత్రం వేళల్లో డెలివరీ చేయబడతాయి.",
+    heroHeading: 'కూరగాయలు, పండ్లు, మాంసం & కిరాణా.<br><span class="gradient-text">నేరుగా మీ ఇంటి వద్దకే.</span>',
+    heroSubtitle: "ఉదయం మార్కెట్ నుండి సేకరించిన తాజా కూరగాయలు, పండ్లు, ఆర్డర్ తర్వాతే శుభ్రంగా కట్ చేసిన చికెన్, మటన్ & చేపలు, మరియు ఇంటి కిరాణా సరుకులు అమలాపురంలో ఉదయం & సాయంత్రం వేళల్లో డెలివరీ చేయబడతాయి.",
     btnShopNow: "సరుకులు చూడండి",
     btnTrackOrder: "📦 ఆర్డర్ ట్రాక్ చేయండి",
-    hlVegTitle: "తాజా కూరగాయలు",
+    hlVegTitle: "కూరగాయలు & పండ్లు",
     hlVegDesc: "ఉదయం మార్కెట్ సరుకు",
     hlMeatTitle: "తాజా చికెన్ & చేపలు",
     hlMeatDesc: "ఆర్డర్ తర్వాతే కటింగ్",
@@ -95,6 +96,7 @@ const I18N_DICT = {
     tapToFilter: "ఎంచుకోండి",
     catAll: "అన్నీ",
     catVeg: "కూరగాయలు",
+    catFruits: "పండ్లు",
     catLeafy: "ఆకుకూరలు",
     catMeat: "మాంసం & చేపలు",
     catGroc: "కిరాణా",
@@ -103,7 +105,7 @@ const I18N_DICT = {
     slotTag: "అమలాపురం డెలివరీ సమయాలు",
     slotTitle: "ప్రతిరోజూ రెండు డెలివరీ స్లాట్లు",
     morningSlotTitle: "🌅 ఉదయం స్లాట్ (7:30 AM – 10:30 AM)",
-    morningSlotDesc: "తాజా చికెన్, మటన్, చేపలు, ఆకుకూరలు మరియు ఉదయం కూరగాయల కోసం ఉత్తమం.",
+    morningSlotDesc: "తాజా చికెన్, మటన్, చేపలు, పండ్లు, ఆకుకూరలు మరియు ఉదయం కూరగాయల కోసం ఉత్తమం.",
     eveningSlotTitle: "🌆 సాయంత్రం స్లాట్ (5:00 PM – 8:00 PM)",
     eveningSlotDesc: "కిరాణా సరుకులు, బియ్యం బస్తాలు, వంట నూనెలు మరియు రాత్రి వంట కూరగాయల కోసం.",
     revSub: "అమలాపురం కుటుంబాల నమ్మకం",
@@ -130,8 +132,8 @@ function applyStoreLanguage() {
   const searchInput = document.getElementById("storeSearchInput");
   if (searchInput) {
     searchInput.placeholder = currentLang === "te"
-      ? "🔍 వంకాయ, చికెన్, చేపలు, బియ్యం వెతకండి..."
-      : "🔍 Search brinjal, chicken, fish, rice, or 'under 100'...";
+      ? "🔍 వంకాయ, పండ్లు, చికెన్, చేపలు, బియ్యం వెతకండి..."
+      : "🔍 Search brinjal, fruits, chicken, fish, rice, or 'under 100'...";
   }
 }
 
@@ -143,207 +145,32 @@ function toggleStoreLanguage() {
 }
 
 // ==========================================================================
-// 🥬 INTIBUTTA AMALAPURAM CATALOG (NEW PRODUCTS & DESCRIPTIONS)
+// PRODUCT STORAGE (RESPECTS EMPTY STATE WHEN ALL PRODUCTS ARE DELETED)
 // ==========================================================================
-const defaultStarterProducts = [
-  {
-    id: "ib_veg_1",
-    title: "Konaseema Tender Brinjal & Ladies Finger Mix (Vankaya & Bendakaya)",
-    titleTe: "లేత వంకాయలు & బెండకాయల ప్యాక్",
-    mainCategory: "vegetables",
-    mainCategoryName: "Fresh Vegetables",
-    subCategory: "vegetables",
-    subCategoryName: "Daily Vegetables",
-    originalPrice: "₹90",
-    discountPrice: "₹68",
-    discountBadge: "MORNING PICK",
-    description: "Seedless, glossy purple brinjals ideal for Gutti Vankaya paired with crisp, tender ladies finger harvested early morning from local Konaseema farms.",
-    inStock: true,
-    customizable: false,
-    customOptions: [],
-    packSizes: [
-      { label: "1 kg Combo (500g each)", price: 68 },
-      { label: "2 kg Family Combo (1kg each)", price: 130 }
-    ],
-    images: ["https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80"]
-  },
-  {
-    id: "ib_veg_2",
-    title: "Intibutta Weekly Kitchen Vegetable Saver Box (5 kg)",
-    titleTe: "ఇంటిబుట్ట వారాంతపు కూరగాయల పెట్టె (5 కిలోలు)",
-    mainCategory: "vegetables",
-    mainCategoryName: "Fresh Vegetables",
-    subCategory: "vegetables",
-    subCategoryName: "Weekly Saver Box",
-    originalPrice: "₹340",
-    discountPrice: "₹265",
-    discountBadge: "SAVE ₹75",
-    description: "Complete 5-day kitchen vegetable box: 1.5kg Kurnool Onions, 1kg Potatoes, 1kg Country Tomatoes, 500g Carrots, 500g Ridge Gourd (Beerakaya), 250g Green Chillies & 250g Ginger-Garlic.",
-    inStock: true,
-    customizable: false,
-    customOptions: [],
-    packSizes: [
-      { label: "5 kg Standard Box", price: 265 },
-      { label: "8 kg Joint Family Box", price: 410 }
-    ],
-    images: ["https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=600&q=80"]
-  },
-  {
-    id: "ib_leafy_1",
-    title: "Red-Stem Gongura, Palak & Curry Leaves Morning Bundle",
-    titleTe: "ఎర్ర గోంగూర, పాలకూర & కరివేపాకు కట్టలు",
-    mainCategory: "vegetables",
-    mainCategoryName: "Fresh Vegetables",
-    subCategory: "leafy",
-    subCategoryName: "Leafy Greens",
-    originalPrice: "₹65",
-    discountPrice: "₹48",
-    discountBadge: "FARM FRESH",
-    description: "Tangy Andhra red-stem Gongura, tender spinach bunches, aromatic curry leaves, and fresh coriander rinsed clean and packed in breathable paper wraps.",
-    inStock: true,
-    customizable: false,
-    customOptions: [],
-    packSizes: [
-      { label: "4-Bunch Daily Pack", price: 48 },
-      { label: "8-Bunch Double Pack", price: 90 }
-    ],
-    images: ["https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80"]
-  },
-  {
-    id: "ib_meat_1",
-    title: "Farm-Fresh Skinless Broiler Chicken (Cut After Order)",
-    titleTe: "తాజా స్కిన్‌లెస్ బ్రాయిలర్ చికెన్ (ఆర్డర్ తర్వాతే కటింగ్)",
-    mainCategory: "meat",
-    mainCategoryName: "Fresh Meat & Seafood",
-    subCategory: "meat",
-    subCategoryName: "Fresh Chicken",
-    originalPrice: "₹280",
-    discountPrice: "₹240",
-    discountBadge: "CUT ON ORDER",
-    description: "Hygienically dressed and cut only after you place your order so it reaches your Amalapuram doorstep chilled and fresh—never pre-cut or stored overnight.",
-    inStock: true,
-    customizable: true,
-    customOptions: [
-      "Medium Curry Cut (Skinless)",
-      "With-Skin Curry Cut",
-      "Biryani Large Joint Pieces",
-      "Boneless Breast Cubes",
-      "Include Cleaned Liver & Gizzard"
-    ],
-    packSizes: [
-      { label: "500g", price: 125 },
-      { label: "1 kg", price: 240 },
-      { label: "2 kg (Sunday Feast Pack)", price: 470 }
-    ],
-    images: ["https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80"]
-  },
-  {
-    id: "ib_meat_2",
-    title: "Godavari Fresh Rohu / Korameenu Fish Steaks (Cleaned & Cut)",
-    titleTe: "తాజా గోదావరి చేప ముక్కలు (శుభ్రం చేసి కట్ చేసినవి)",
-    mainCategory: "meat",
-    mainCategoryName: "Fresh Meat & Seafood",
-    subCategory: "meat",
-    subCategoryName: "Fresh Seafood",
-    originalPrice: "₹360",
-    discountPrice: "₹310",
-    discountBadge: "GODAVARI CATCH",
-    description: "Freshwater fish sourced early morning in Konaseema, descaled, washed with rock salt & turmeric, and sliced into uniform pulusu or fry pieces.",
-    inStock: true,
-    customizable: true,
-    customOptions: [
-      "Pulusu Curry Cut (With Head & Tail)",
-      "Tawa Fry Ring Slices",
-      "Boneless Fish Fillets"
-    ],
-    packSizes: [
-      { label: "500g Cleaned Weight", price: 165 },
-      { label: "1 kg Cleaned Weight", price: 310 }
-    ],
-    images: ["https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80"]
-  },
-  {
-    id: "ib_meat_3",
-    title: "Tender Potlam Goat Mutton (Sunday & Festival Special)",
-    titleTe: "లేత పొట్టేలు మటన్ (తాజా ఉదయం కటింగ్)",
-    mainCategory: "meat",
-    mainCategoryName: "Fresh Meat & Seafood",
-    subCategory: "meat",
-    subCategoryName: "Fresh Mutton",
-    originalPrice: "₹920",
-    discountPrice: "₹840",
-    discountBadge: "PREMIUM CUT",
-    description: "Young, tender goat meat sourced fresh each morning in Amalapuram. Cleanly trimmed and portioned to your exact curry or biryani cut.",
-    inStock: true,
-    customizable: true,
-    customOptions: [
-      "Medium Curry Cut (Bone-in)",
-      "Biryani Nalli & Chaap Pieces",
-      "Minced Mutton Keema",
-      "Boneless Mutton"
-    ],
-    packSizes: [
-      { label: "500g", price: 430 },
-      { label: "1 kg", price: 840 }
-    ],
-    images: ["https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=600&q=80"]
-  },
-  {
-    id: "ib_groc_1",
-    title: "Godavari Aged Sona Masoori Rice (Old Crop)",
-    titleTe: "పాత గోదావరి సోనా మసూరి బియ్యం",
-    mainCategory: "groceries",
-    mainCategoryName: "Daily Groceries",
-    subCategory: "groceries",
-    subCategoryName: "Rice & Grains",
-    originalPrice: "₹350",
-    discountPrice: "₹299",
-    discountBadge: "BESTSELLER",
-    description: "12-month aged, non-sticky, aromatic Sona Masoori rice milled cleanly for soft everyday steamed rice and pulihora.",
-    inStock: true,
-    customizable: false,
-    customOptions: [],
-    packSizes: [
-      { label: "5 kg Bag", price: 299 },
-      { label: "10 kg Bag", price: 585 },
-      { label: "26 kg Full Sack", price: 1470 }
-    ],
-    images: ["https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"]
-  },
-  {
-    id: "ib_groc_2",
-    title: "Complete Monthly Kitchen Dal, Oil & Tamarind Basket",
-    titleTe: "నెలవారీ పప్పులు, వంట నూనె & చింతపండు బుట్ట",
-    mainCategory: "groceries",
-    mainCategoryName: "Daily Groceries",
-    subCategory: "groceries",
-    subCategoryName: "Grocery Combos",
-    originalPrice: "₹680",
-    discountPrice: "₹569",
-    discountBadge: "SAVE ₹111",
-    description: "All-in-one pantry refill: 1L Sunflower Oil, 1kg Toor Dal (Kandi Pappu), 500g Minapa Gullu (Urad Dal), 500g Pesarapappu, 250g Seedless Tamarind & 1kg Crystal Salt.",
-    inStock: true,
-    customizable: false,
-    customOptions: [],
-    packSizes: [
-      { label: "Standard Pantry Pack", price: 569 }
-    ],
-    images: ["https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80"]
-  }
-];
+const ALLOWED_INTIBUTTA_CATS = ["vegetables", "fruits", "leafy", "meat", "groceries"];
 
-const CATALOG_SYNC_KEY = "intibutta_catalog_v1";
+function isValidIntibuttaCatalog(list) {
+  if (!Array.isArray(list)) return false;
+  if (list.length === 0) return true; // Empty array is valid when admin deletes all products!
+  return list.every(p => ALLOWED_INTIBUTTA_CATS.includes((p.mainCategory || "").toLowerCase()));
+}
 
 function getProducts() {
-  const currentKey = localStorage.getItem("intibutta_sync_stamp");
-  let stored = JSON.parse(localStorage.getItem("intibutta_products") || "null");
-
-  if (!stored || currentKey !== CATALOG_SYNC_KEY) {
-    localStorage.setItem("intibutta_products", JSON.stringify(defaultStarterProducts));
-    localStorage.setItem("intibutta_sync_stamp", CATALOG_SYNC_KEY);
-    return defaultStarterProducts;
+  const raw = localStorage.getItem("intibutta_products");
+  if (raw === null) {
+    localStorage.setItem("intibutta_products", JSON.stringify([]));
+    return [];
   }
-  return stored;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!isValidIntibuttaCatalog(parsed)) {
+      localStorage.setItem("intibutta_products", JSON.stringify([]));
+      return [];
+    }
+    return parsed;
+  } catch (e) {
+    return [];
+  }
 }
 
 function getDisplayTitle(prod) {
@@ -397,6 +224,23 @@ function renderProductGrid() {
   const products = getProducts();
   productGrid.innerHTML = "";
 
+  if (products.length === 0) {
+    productGrid.innerHTML = `
+      <div style="grid-column: 1/-1; text-align:center; padding: 48px 20px; background:#ffffff; border:1.5px dashed #bbf7d0; border-radius:16px; color:#475569;">
+        <div style="font-size:2.4rem; margin-bottom:8px;">🧺</div>
+        <strong style="font-size:1.1rem; color:#15803d; display:block; margin-bottom:6px;">
+          ${currentLang === "te" ? "నేటి సరుకుల జాబితా త్వరలో అప్‌డేట్ అవుతుంది" : "Today's Fresh Stock is Being Updated"}
+        </strong>
+        <p style="font-size:0.86rem; color:#64748b; max-width:440px; margin:0 auto;">
+          ${currentLang === "te"
+            ? "ఉదయం మరియు సాయంత్రం డెలివరీ కోసం కొత్త కూరగాయలు, పండ్లు, చికెన్ & కిరాణా ధరలు జత చేయబడుతున్నాయి."
+            : "Fresh vegetables, fruits, meat & grocery rates are being added for today's Morning & Evening slots."}
+        </p>
+      </div>`;
+    renderPaginationControls(0);
+    return;
+  }
+
   let filtered = products.filter(p => {
     if (activeFilter === "all") return true;
     const filterKey = activeFilter.toLowerCase();
@@ -442,7 +286,7 @@ function renderProductGrid() {
   }
 
   if (filtered.length === 0) {
-    productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:#64748b;">No items found matching your search.</div>`;
+    productGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:#64748b;">No items found in this category or search.</div>`;
     renderPaginationControls(0);
     return;
   }
@@ -717,7 +561,7 @@ if (closeProductModal) {
 }
 
 // ==========================================================================
-// 📍 GPS CURRENT LOCATION PIN FOR AMALAPURAM DELIVERY
+// GPS CURRENT LOCATION PIN FOR AMALAPURAM DELIVERY
 // ==========================================================================
 const btnGetLocation = document.getElementById("btnGetLocation");
 const locationNotice = document.getElementById("locationNotice");
@@ -1395,7 +1239,7 @@ categoryBubbles.forEach(bubble => {
 });
 
 // ==========================================================================
-// 🛒 MULTI-ITEM SHOPPING BASKET
+// MULTI-ITEM SHOPPING BASKET
 // ==========================================================================
 let vyoraCart = JSON.parse(localStorage.getItem("intibutta_cart") || "[]");
 let isCartCheckoutMode = false;
@@ -1511,7 +1355,7 @@ function renderCartDrawerItems() {
   if (!container) return;
 
   if (vyoraCart.length === 0) {
-    container.innerHTML = `<div style="text-align:center; padding: 30px 10px; color:#64748b; font-size:0.9rem;">Your Intibutta basket is empty. Add fresh vegetables, meat, or groceries!</div>`;
+    container.innerHTML = `<div style="text-align:center; padding: 30px 10px; color:#64748b; font-size:0.9rem;">Your Intibutta basket is empty. Add fresh vegetables, fruits, meat, or groceries!</div>`;
     if (subtotalEl) subtotalEl.textContent = "₹0";
     if (checkoutBtn) checkoutBtn.style.display = "none";
     updateFreeDeliveryProgressBar(0);
@@ -1677,7 +1521,7 @@ finalizeAndShowReceipt = function(orderData) {
 };
 
 // ==========================================================================
-// 🎟️ PROMO CODE SYSTEM
+// PROMO CODE SYSTEM
 // ==========================================================================
 function getStorePromoSettings() {
   const saved = localStorage.getItem("intibutta_promo_settings");
@@ -1768,7 +1612,7 @@ if (applyCouponBtn && couponInput) {
 }
 
 // ==========================================================================
-// ⭐ CUSTOMER REVIEWS
+// CUSTOMER REVIEWS
 // ==========================================================================
 const defaultStarterReviews = [
   {
@@ -1781,8 +1625,8 @@ const defaultStarterReviews = [
   {
     author: "Padmavathi R. (Clock Tower Area)",
     stars: 5,
-    item: "Weekly Kitchen Vegetable Saver Box",
-    comment: "Brinjals, gongura, and bendakaya were super fresh—just like picking them directly at the morning market.",
+    item: "Fresh Fruits & Kitchen Vegetable Box",
+    comment: "Bananas, mangoes, gongura, and bendakaya were super fresh—just like picking them directly at the morning market.",
     date: "5 days ago"
   }
 ];
@@ -1911,16 +1755,15 @@ if (storeSortSelect) {
   });
 }
 
-// Cloud Sync
+// Cloud Sync (Syncs INTIBUTTA products from Google Sheets—including empty list if deleted!)
 async function syncStorefrontFromCloud() {
   if (!GOOGLE_SHEET_WEBHOOK_URL) return;
   try {
     const res = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?t=${Date.now()}`);
     const data = await res.json();
     if (data && data.result === "success") {
-      if (Array.isArray(data.products) && data.products.length > 0) {
+      if (isValidIntibuttaCatalog(data.products)) {
         localStorage.setItem("intibutta_products", JSON.stringify(data.products));
-        localStorage.setItem("intibutta_sync_stamp", CATALOG_SYNC_KEY);
         renderProductGrid();
       }
       if (Array.isArray(data.reviews)) {
