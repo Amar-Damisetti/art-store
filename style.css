@@ -817,3 +817,24 @@ body {
     font-size: 1.75rem;
   }
 }
+@media (max-width: 768px) {
+  .mobile-bottom-bar {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .hero-section,
+  section,
+  footer {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  body {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
