@@ -293,6 +293,7 @@ function toggleStoreLanguage() {
   currentLang = currentLang === "en" ? "te" : "en";
   localStorage.setItem("intibutta_lang", currentLang);
   applyStoreLanguage();
+  applyStoreAvailabilityUI();
   renderProductGrid();
   if (currentActiveProduct && productModal && productModal.classList.contains("active")) {
     openQuickView(currentActiveProduct);
@@ -1362,6 +1363,76 @@ if (document.getElementById("storeSortSelect")) {
   });
 }
 
+function getStoreAvailability() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("intibutta_store_status") || "null");
+    if (saved && typeof saved === "object") {
+      return {
+        isOpen: saved.isOpen !== false,
+        message: saved.message || "We are closed today — no deliveries available. Orders resume tomorrow morning!"
+      };
+    }
+  } catch (e) {}
+  return {
+    isOpen: true,
+    message: "We are closed today — no deliveries available. Orders resume tomorrow morning!"
+  };
+}
+
+function applyStoreAvailabilityUI() {
+  const status = getStoreAvailability();
+  const isTe = currentLang === "te";
+  const banner = document.getElementById("storeClosedBanner");
+  const bannerText = document.getElementById("storeClosedBannerText");
+  const buyNowBtn = document.getElementById("openCheckoutModalBtn");
+  const addCartBtn = document.getElementById("addToCartModalBtn");
+  const cartCheckoutBtn = document.getElementById("proceedCartCheckoutBtn");
+
+  if (!status.isOpen) {
+    if (banner) banner.style.display = "block";
+    if (bannerText) {
+      bannerText.textContent = isTe
+        ? `ఈరోజు ఇంటిబుట్ట సెలవు (డెలివరీ లేదు) — ${status.message}`
+        : status.message;
+    }
+    const closedLabel = isTe ? "🔴 ఈరోజు స్టోర్ మూసివేయబడింది (రేపు తెరవబడుతుంది)" : "🔴 Store Closed Today (Opens Tomorrow)";
+    if (buyNowBtn) {
+      buyNowBtn.disabled = true;
+      buyNowBtn.style.background = "#94a3b8";
+      buyNowBtn.style.cursor = "not-allowed";
+      buyNowBtn.textContent = closedLabel;
+    }
+    if (addCartBtn) {
+      addCartBtn.disabled = true;
+      addCartBtn.style.opacity = "0.55";
+      addCartBtn.style.cursor = "not-allowed";
+    }
+    if (cartCheckoutBtn) {
+      cartCheckoutBtn.disabled = true;
+      cartCheckoutBtn.style.background = "#94a3b8";
+      cartCheckoutBtn.textContent = closedLabel;
+    }
+  } else {
+    if (banner) banner.style.display = "none";
+    if (buyNowBtn) {
+      buyNowBtn.disabled = false;
+      buyNowBtn.style.background = "";
+      buyNowBtn.style.cursor = "pointer";
+      buyNowBtn.textContent = isTe ? "⚡ ఇప్పుడే ఆర్డర్ చేయండి" : "⚡ Order Now (Single Item Checkout)";
+    }
+    if (addCartBtn) {
+      addCartBtn.disabled = false;
+      addCartBtn.style.opacity = "1";
+      addCartBtn.style.cursor = "pointer";
+    }
+    if (cartCheckoutBtn) {
+      cartCheckoutBtn.disabled = false;
+      cartCheckoutBtn.style.background = "";
+      cartCheckoutBtn.textContent = isTe ? "ఆర్డర్ పూర్తి చేయండి 🛵" : "Proceed to Checkout 🛵";
+    }
+  }
+}
+
 async function syncStorefrontFromCloud() {
   if (!GOOGLE_SHEET_WEBHOOK_URL) return;
   try {
@@ -1379,6 +1450,10 @@ async function syncStorefrontFromCloud() {
       if (data.promo && typeof data.promo === "object") {
         localStorage.setItem("intibutta_promo_settings", JSON.stringify(data.promo));
         syncStorePromoVisibility();
+      }
+      if (data.storeStatus && typeof data.storeStatus === "object") {
+        localStorage.setItem("intibutta_store_status", JSON.stringify(data.storeStatus));
+        applyStoreAvailabilityUI();
       }
       if (data.deliveryRule && typeof data.deliveryRule === "object") {
         localStorage.setItem("intibutta_delivery_rule", JSON.stringify(data.deliveryRule));
@@ -1398,4 +1473,5 @@ renderProductGrid();
 renderReviews();
 saveCartToStorage();
 syncStorePromoVisibility();
+applyStoreAvailabilityUI();
 syncStorefrontFromCloud();

@@ -174,6 +174,38 @@
       </div>
     </div>
 
+    <!-- Store Open / Closed Toggle -->
+    <div class="table-container" style="border-left: 5px solid #ea580c;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #1e293b;">
+            🏪 Store Availability (Open / Closed)
+          </h3>
+          <p style="font-size: 0.85rem; color: #64748b;">
+            Switch to <strong>Closed</strong> when nobody is available to deliver in Amalapuram. Customers can still browse items, but checkout is paused.
+          </p>
+        </div>
+        <span id="storeStatusBadge" style="padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; background: #dcfce7; color: #15803d;">
+          🟢 STORE IS OPEN
+        </span>
+      </div>
+
+      <form id="adminStoreStatusForm" style="background: #fff7ed; border: 1.5px solid #fed7aa; padding: 16px; border-radius: 12px; display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; margin-top: 14px;">
+        <div style="min-width: 190px;">
+          <label style="margin-top: 0;">Store Mode *</label>
+          <select id="adminStoreOpenSelect" style="font-weight: 700;">
+            <option value="open">🟢 OPEN — Accepting Orders</option>
+            <option value="closed">🔴 CLOSED — No Delivery Today</option>
+          </select>
+        </div>
+        <div style="flex: 1; min-width: 240px;">
+          <label style="margin-top: 0;">Message Shown to Customers When Closed</label>
+          <input type="text" id="adminStoreClosedNote" placeholder="e.g. Closed today — delivery resumes tomorrow at 7:30 AM!" value="We are closed today — no deliveries available. Orders resume tomorrow morning!" />
+        </div>
+        <button type="submit" id="saveStoreStatusBtn" class="btn" style="background: #ea580c; color: #fff;">Save Status</button>
+      </form>
+    </div>
+
     <!-- 1. Customer Orders & Slot Queue -->
     <div class="table-container">
       <div class="table-toolbar">
@@ -728,6 +760,7 @@
       loadAdminReviewsTable();
       loadAdminPromoSettings();
       loadAdminDeliveryRule();
+      loadAdminStoreStatus();
       syncOrdersFromGoogleSheet(false);
     }
 
@@ -847,6 +880,10 @@
           if (data.promo && typeof data.promo === "object") {
             localStorage.setItem("intibutta_promo_settings", JSON.stringify(data.promo));
             loadAdminPromoSettings();
+          }
+          if (data.storeStatus && typeof data.storeStatus === "object") {
+            localStorage.setItem("intibutta_store_status", JSON.stringify(data.storeStatus));
+            loadAdminStoreStatus();
           }
           if (showAlert) alert("✅ Synced latest INTIBUTTA orders & rates from Google Sheets!");
         }
@@ -1207,6 +1244,47 @@
         body: JSON.stringify({ action: "syncPromo", promo })
       }).catch(() => {});
       alert("✅ Promo code saved!");
+    });
+
+    function updateAdminStatusBadge(isOpen) {
+      const badge = document.getElementById("storeStatusBadge");
+      if (!badge) return;
+      if (isOpen) {
+        badge.textContent = "🟢 STORE IS OPEN";
+        badge.style.background = "#dcfce7";
+        badge.style.color = "#15803d";
+      } else {
+        badge.textContent = "🔴 STORE IS CLOSED";
+        badge.style.background = "#fee2e2";
+        badge.style.color = "#dc2626";
+      }
+    }
+
+    function loadAdminStoreStatus() {
+      const s = JSON.parse(localStorage.getItem("intibutta_store_status") || '{"isOpen":true,"message":"We are closed today — no deliveries available. Orders resume tomorrow morning!"}');
+      const isOpen = s.isOpen !== false;
+      document.getElementById("adminStoreOpenSelect").value = isOpen ? "open" : "closed";
+      document.getElementById("adminStoreClosedNote").value = s.message || "We are closed today — no deliveries available. Orders resume tomorrow morning!";
+      updateAdminStatusBadge(isOpen);
+    }
+
+    document.getElementById("adminStoreStatusForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const isOpen = document.getElementById("adminStoreOpenSelect").value === "open";
+      const message = document.getElementById("adminStoreClosedNote").value.trim() || "We are closed today — no deliveries available. Orders resume tomorrow morning!";
+      const statusObj = { isOpen, message };
+
+      localStorage.setItem("intibutta_store_status", JSON.stringify(statusObj));
+      updateAdminStatusBadge(isOpen);
+
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "syncStoreStatus", storeStatus: statusObj })
+      }).catch(() => {});
+
+      alert(isOpen ? "🟢 Store is now OPEN for Amalapuram orders!" : "🔴 Store is now CLOSED. Checkout is paused on the home page.");
     });
 
     document.getElementById("adminChangePinForm").addEventListener("submit", async (e) => {
