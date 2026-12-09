@@ -1488,6 +1488,60 @@ setInterval(() => {
   document.body.style.overflow = anyModalOpen ? "hidden" : "";
 }, 150);
 
+// Remove/hide Self Pickup options from the Amalapuram order form so customers use doorstep delivery
+function hideSelfPickupInOrderForm() {
+  const checkoutRoot = document.getElementById("checkoutModal") || document.body;
+  const candidates = checkoutRoot.querySelectorAll("label, option, button, div, span");
+
+  candidates.forEach((el) => {
+    const text = (el.textContent || "").trim().toLowerCase();
+    const val = (el.value || "").toString().toLowerCase();
+    const isPickupMatch =
+      text.includes("self pickup") ||
+      text.includes("store pickup") ||
+      text.includes("pick up") ||
+      val.includes("pickup");
+
+    if (!isPickupMatch) return;
+
+    if (el.tagName === "OPTION") {
+      if (el.selected) {
+        const selectEl = el.parentElement;
+        if (selectEl) {
+          const firstValid = Array.from(selectEl.options).find((o) => o !== el && !o.disabled);
+          if (firstValid) selectEl.value = firstValid.value;
+        }
+      }
+      el.remove();
+      return;
+    }
+
+    const radioOrCheckbox = el.querySelector('input[type="radio"], input[type="checkbox"]') || (el.matches('input[type="radio"], input[type="checkbox"]') ? el : null);
+    if (radioOrCheckbox) {
+      if (radioOrCheckbox.checked) {
+        radioOrCheckbox.checked = false;
+        const groupName = radioOrCheckbox.name;
+        if (groupName) {
+          const fallback = checkoutRoot.querySelector(`input[name="${groupName}"]:not([value*="pickup" i])`);
+          if (fallback) {
+            fallback.checked = true;
+            fallback.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        }
+      }
+      const wrapper = el.closest("label, .custom-chip-label, .delivery-option, .option-card") || el;
+      wrapper.style.display = "none";
+      return;
+    }
+
+    if (text.length < 45) {
+      el.style.display = "none";
+    }
+  });
+}
+
+setInterval(hideSelfPickupInOrderForm, 300);
+
 let intibuttaModalHistoryPushed = false;
 let closingFromPopstate = false;
 
