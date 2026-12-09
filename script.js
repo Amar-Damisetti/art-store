@@ -1481,3 +1481,9 @@ saveCartToStorage();
 syncStorePromoVisibility();
 applyStoreAvailabilityUI();
 syncStorefrontFromCloud();
+
+// Automatically freeze background page scrolling whenever any full-screen view is open
+setInterval(() => {
+  const anyModalOpen = document.querySelector(".modal-overlay.active, #productModal.active, #checkoutModal.active, #cartDrawerModal.active");
+  document.body.style.overflow = anyModalOpen ? "hidden" : "";
+}, 150);
