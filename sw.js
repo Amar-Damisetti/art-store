@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vyora-v4-network-first';
+const CACHE_NAME = 'intibutta-cache-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
