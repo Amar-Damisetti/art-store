@@ -838,7 +838,7 @@ body {
     margin-bottom: 0 !important;
   }
 }
-/* Full-Page Product View & Checkout */
+/* True Full-Page Product View & Checkout */
 .modal-overlay.active,
 #productModal.active,
 #checkoutModal.active,
@@ -857,39 +857,37 @@ body {
   display: block !important;
 }
 
-.modal-overlay.active > .modal-content,
-.modal-overlay.active > .modal-card,
-#productModal.active > .modal-content,
-#productModal.active > .modal-card,
-#checkoutModal.active > .modal-content,
-#checkoutModal.active > .modal-card,
-#cartDrawerModal.active > .modal-content,
-#cartDrawerModal.active > .modal-card {
+.modal-overlay.active .modal-box,
+.modal-overlay.active .modal-content,
+.modal-overlay.active .modal-card,
+#productModal.active .modal-box,
+#checkoutModal.active .modal-box,
+#cartDrawerModal.active .modal-box {
   position: relative !important;
   inset: auto !important;
   transform: none !important;
   width: 100% !important;
   max-width: 100% !important;
   min-height: 100vh !important;
+  max-height: none !important;
   height: auto !important;
   margin: 0 !important;
-  padding: 20px 24px 48px !important;
+  padding: 24px 32px 48px !important;
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   background: #ffffff !important;
   box-sizing: border-box !important;
+  overflow: visible !important;
 }
 
 @media (max-width: 768px) {
-  .modal-overlay.active > .modal-content,
-  .modal-overlay.active > .modal-card,
-  #productModal.active > .modal-content,
-  #productModal.active > .modal-card,
-  #checkoutModal.active > .modal-content,
-  #checkoutModal.active > .modal-card,
-  #cartDrawerModal.active > .modal-content,
-  #cartDrawerModal.active > .modal-card {
-    padding: 14px 14px 40px !important;
+  .modal-overlay.active .modal-box,
+  .modal-overlay.active .modal-content,
+  .modal-overlay.active .modal-card,
+  #productModal.active .modal-box,
+  #checkoutModal.active .modal-box,
+  #cartDrawerModal.active .modal-box {
+    padding: 16px 14px 40px !important;
   }
 }
