@@ -1382,52 +1382,58 @@ function getStoreAvailability() {
 function applyStoreAvailabilityUI() {
   const status = getStoreAvailability();
   const isTe = currentLang === "te";
-  const banner = document.getElementById("storeClosedBanner");
-  const bannerText = document.getElementById("storeClosedBannerText");
+  const overlay = document.getElementById("storeClosedOverlay");
+  const modalTitle = document.getElementById("storeClosedModalTitle");
+  const overlayText = document.getElementById("storeClosedOverlayText");
   const buyNowBtn = document.getElementById("openCheckoutModalBtn");
   const addCartBtn = document.getElementById("addToCartModalBtn");
   const cartCheckoutBtn = document.getElementById("proceedCartCheckoutBtn");
 
+  // Dim background page sections when store is closed
+  const pageSections = document.querySelectorAll("header, main, section, footer");
+
   if (!status.isOpen) {
-    if (banner) banner.style.display = "block";
-    if (bannerText) {
-      bannerText.textContent = isTe
-        ? `ఈరోజు ఇంటిబుట్ట సెలవు (డెలివరీ లేదు) — ${status.message}`
+    pageSections.forEach((el) => {
+      if (!el.closest("#storeClosedOverlay")) {
+        el.style.opacity = "0.35";
+        el.style.pointerEvents = "none";
+      }
+    });
+
+    if (overlay) overlay.style.display = "flex";
+    if (modalTitle) {
+      modalTitle.textContent = isTe ? "ఈరోజు ఇంటిబుట్ట మూసివేయబడింది" : "Store Closed Today";
+    }
+    if (overlayText) {
+      overlayText.textContent = isTe
+        ? `ఈరోజు డెలివరీ అందుబాటులో లేదు — ${status.message}`
         : status.message;
     }
-    const closedLabel = isTe ? "🔴 ఈరోజు స్టోర్ మూసివేయబడింది (రేపు తెరవబడుతుంది)" : "🔴 Store Closed Today (Opens Tomorrow)";
+
+    const closedLabel = isTe ? "🔴 ఈరోజు స్టోర్ మూసివేయబడింది" : "🔴 Store Closed Today";
     if (buyNowBtn) {
       buyNowBtn.disabled = true;
-      buyNowBtn.style.background = "#94a3b8";
-      buyNowBtn.style.cursor = "not-allowed";
       buyNowBtn.textContent = closedLabel;
     }
-    if (addCartBtn) {
-      addCartBtn.disabled = true;
-      addCartBtn.style.opacity = "0.55";
-      addCartBtn.style.cursor = "not-allowed";
-    }
+    if (addCartBtn) addCartBtn.disabled = true;
     if (cartCheckoutBtn) {
       cartCheckoutBtn.disabled = true;
-      cartCheckoutBtn.style.background = "#94a3b8";
       cartCheckoutBtn.textContent = closedLabel;
     }
   } else {
-    if (banner) banner.style.display = "none";
+    pageSections.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.pointerEvents = "";
+    });
+
+    if (overlay) overlay.style.display = "none";
     if (buyNowBtn) {
       buyNowBtn.disabled = false;
-      buyNowBtn.style.background = "";
-      buyNowBtn.style.cursor = "pointer";
       buyNowBtn.textContent = isTe ? "⚡ ఇప్పుడే ఆర్డర్ చేయండి" : "⚡ Order Now (Single Item Checkout)";
     }
-    if (addCartBtn) {
-      addCartBtn.disabled = false;
-      addCartBtn.style.opacity = "1";
-      addCartBtn.style.cursor = "pointer";
-    }
+    if (addCartBtn) addCartBtn.disabled = false;
     if (cartCheckoutBtn) {
       cartCheckoutBtn.disabled = false;
-      cartCheckoutBtn.style.background = "";
       cartCheckoutBtn.textContent = isTe ? "ఆర్డర్ పూర్తి చేయండి 🛵" : "Proceed to Checkout 🛵";
     }
   }
