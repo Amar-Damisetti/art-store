@@ -1487,3 +1487,46 @@ setInterval(() => {
   const anyModalOpen = document.querySelector(".modal-overlay.active, #productModal.active, #checkoutModal.active, #cartDrawerModal.active");
   document.body.style.overflow = anyModalOpen ? "hidden" : "";
 }, 150);
+
+let intibuttaModalHistoryPushed = false;
+let closingFromPopstate = false;
+
+function getActiveIntibuttaModals() {
+  return Array.from(document.querySelectorAll(".modal-overlay.active, #productModal.active, #checkoutModal.active, #cartDrawerModal.active"));
+}
+
+function syncModalBackHistory() {
+  const openModals = getActiveIntibuttaModals();
+  if (openModals.length > 0 && !intibuttaModalHistoryPushed) {
+    history.pushState({ intibuttaModal: true }, "", window.location.href);
+    intibuttaModalHistoryPushed = true;
+  } else if (openModals.length === 0) {
+    intibuttaModalHistoryPushed = false;
+  }
+}
+
+window.addEventListener("popstate", () => {
+  const openModals = getActiveIntibuttaModals();
+  if (openModals.length > 0) {
+    closingFromPopstate = true;
+    intibuttaModalHistoryPushed = false;
+    openModals.forEach((modal) => {
+      modal.classList.remove("active");
+      modal.style.display = "none";
+    });
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      closingFromPopstate = false;
+    }, 50);
+  } else {
+    intibuttaModalHistoryPushed = false;
+  }
+});
+
+setInterval(() => {
+  const anyModalOpen = document.querySelector(".modal-overlay.active, #productModal.active, #checkoutModal.active, #cartDrawerModal.active");
+  document.body.style.overflow = anyModalOpen ? "hidden" : "";
+  if (!closingFromPopstate) {
+    syncModalBackHistory();
+  }
+}, 150);
