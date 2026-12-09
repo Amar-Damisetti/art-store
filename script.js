@@ -548,24 +548,34 @@ const ITEMS_PER_PAGE = 6;
 function renderPaginationControls(totalItems) {
   const container = document.getElementById("paginationControls");
   if (!container) return;
+
   const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
   if (totalItems === 0) {
     container.style.display = "none";
     container.innerHTML = "";
     return;
   }
-  container.style.display = "flex";
-  const isTe = currentLang === "te";
-  const prevLabel = isTe ? "← మునుపటి పేజీ (Prev)" : "← Previous Page";
-  const nextLabel = isTe ? "తదుపరి పేజీ (Next) →" : "Next Page →";
 
-  let html = `<button type="button" onclick="goToStorePage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""} style="padding: 9px 14px; border-radius: 10px; border: 1.5px solid #bbf7d0; background: ${currentPage === 1 ? "#f1f5f9" : "#ffffff"}; color: ${currentPage === 1 ? "#94a3b8" : "#15803d"}; font-weight: 700; font-size: 0.84rem; cursor: ${currentPage === 1 ? "not-allowed" : "pointer"};">${prevLabel}</button>`;
+  container.style.display = "flex";
+  container.style.flexWrap = "nowrap";
+  container.style.overflowX = "auto";
+  container.style.justifyContent = "center";
+  container.style.gap = "6px";
+
+  const isTe = currentLang === "te";
+  const prevLabel = isTe ? "← మునుపటి" : "← Prev";
+  const nextLabel = isTe ? "తదుపరి →" : "Next →";
+  const btnBase = "flex: 0 0 auto; white-space: nowrap; padding: 7px 11px; border-radius: 9px; font-weight: 700; font-size: 0.8rem; cursor: pointer;";
+
+  let html = `<button type="button" onclick="goToStorePage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""} style="${btnBase} border: 1.5px solid #bbf7d0; background: ${currentPage === 1 ? "#f1f5f9" : "#ffffff"}; color: ${currentPage === 1 ? "#94a3b8" : "#15803d"}; cursor: ${currentPage === 1 ? "not-allowed" : "pointer"};">${prevLabel}</button>`;
+
   for (let i = 1; i <= totalPages; i++) {
     const isActive = i === currentPage;
-    const pageText = isTe ? `పేజీ ${i}` : `Page ${i}`;
-    html += `<button type="button" onclick="goToStorePage(${i})" style="padding: 9px 15px; border-radius: 10px; border: 1.5px solid ${isActive ? "#15803d" : "#cbd5e1"}; background: ${isActive ? "#15803d" : "#ffffff"}; color: ${isActive ? "#ffffff" : "#1e293b"}; font-weight: 700; font-size: 0.84rem; cursor: pointer;">${pageText}</button>`;
+    html += `<button type="button" onclick="goToStorePage(${i})" style="${btnBase} border: 1.5px solid ${isActive ? "#15803d" : "#cbd5e1"}; background: ${isActive ? "#15803d" : "#ffffff"}; color: ${isActive ? "#ffffff" : "#1e293b"};">${i}</button>`;
   }
-  html += `<button type="button" onclick="goToStorePage(${currentPage + 1})" ${currentPage >= totalPages ? "disabled" : ""} style="padding: 9px 14px; border-radius: 10px; border: 1.5px solid #bbf7d0; background: ${currentPage >= totalPages ? "#f1f5f9" : "#ffffff"}; color: ${currentPage >= totalPages ? "#94a3b8" : "#15803d"}; font-weight: 700; font-size: 0.84rem; cursor: ${currentPage >= totalPages ? "not-allowed" : "pointer"};">${nextLabel}</button>`;
+
+  html += `<button type="button" onclick="goToStorePage(${currentPage + 1})" ${currentPage >= totalPages ? "disabled" : ""} style="${btnBase} border: 1.5px solid #bbf7d0; background: ${currentPage >= totalPages ? "#f1f5f9" : "#ffffff"}; color: ${currentPage >= totalPages ? "#94a3b8" : "#15803d"}; cursor: ${currentPage >= totalPages ? "not-allowed" : "pointer"};">${nextLabel}</button>`;
+
   container.innerHTML = html;
 }
 
