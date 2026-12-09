@@ -1240,22 +1240,105 @@ if (document.getElementById("proceedCartCheckoutBtn")) {
 }
 
 function getStorePromoSettings() {
-  try { return JSON.parse(localStorage.getItem("intibutta_promo_settings") || '{"enabled":true,"code":"BUTTA10","type":"percent","value":10}'); } catch (e) { return { enabled: true, code: "BUTTA10", type: "percent", value: 10 }; }
+  try {
+    const saved = JSON.parse(localStorage.getItem("intibutta_promo_settings") || "null");
+    if (saved && typeof saved === "object") {
+      return {
+        enabled: saved.enabled !== false,
+        code: saved.code || "BUTTA10",
+        type: saved.type || "percent",
+        value: Number(saved.value) || 10,
+        label: saved.label || ""
+      };
+    }
+  } catch (e) {}
+  return {
+    enabled: true,
+    code: "BUTTA10",
+    type: "percent",
+    value: 10,
+    label: "10% OFF on your first Amalapuram basket"
+  };
 }
+
+function syncStorePromoVisibility() {
+  const settings = getStorePromoSettings();
+  const isEnabled = settings.enabled === true;
+  const couponContainer = document.querySelector(".coupon-box");
+  const surpriseOfferPill = document.getElementById("surpriseOfferPill");
+
+  if (couponContainer) couponContainer.style.display = isEnabled ? "block" : "none";
+  if (surpriseOfferPill) surpriseOfferPill.style.display = isEnabled ? "flex" : "none";
+}
+
 let activeAppliedPromo = null;
-function resetCheckoutPromoState() { activeAppliedPromo = null; }
-function applyActiveDiscountToSummary() {}
+
+function resetCheckoutPromoState() {
+  activeAppliedPromo = null;
+  const input = document.getElementById("couponInput");
+  const fb = document.getElementById("couponFeedback");
+  const row = document.getElementById("discountRow");
+  if (input) input.value = "";
+  if (fb) fb.style.display = "none";
+  if (row) row.style.display = "none";
+}
+
+function applyActiveDiscountToSummary() {
+  const discountRow = document.getElementById("discountRow");
+  const discountDisplay = document.getElementById("discountValueDisplay");
+  if (!activeAppliedPromo || activeAppliedPromo.enabled !== true) {
+    if (discountRow) discountRow.style.display = "none";
+    return;
+  }
+
+  let discountAmount = 0;
+  if (activeAppliedPromo.type === "percent") {
+    discountAmount = Math.round((currentCalculatedTotal * activeAppliedPromo.value) / 100);
+  } else if (activeAppliedPromo.type === "flat") {
+    discountAmount = activeAppliedPromo.value;
+  }
+
+  currentCalculatedTotal = Math.max(0, currentCalculatedTotal - discountAmount);
+  if (discountRow && discountDisplay) {
+    discountDisplay.textContent = `-₹${discountAmount}`;
+    discountRow.style.display = discountAmount > 0 ? "flex" : "none";
+  }
+  if (summaryGrandTotal) summaryGrandTotal.textContent = `₹${currentCalculatedTotal.toLocaleString("en-IN")}`;
+  if (modalArtPrice) modalArtPrice.textContent = `₹${currentCalculatedTotal.toLocaleString("en-IN")}`;
+}
+
 function applyStorePromo(code) {
   const s = getStorePromoSettings();
   const fb = document.getElementById("couponFeedback");
-  if ((code || "").trim().toUpperCase() === s.code.toUpperCase()) {
-    activeAppliedPromo = s;
-    if (fb) { fb.textContent = "✅ Applied!"; fb.style.color = "#15803d"; fb.style.display = "block"; }
-  } else if (fb) {
-    fb.textContent = "Invalid code"; fb.style.color = "#dc2626"; fb.style.display = "block";
+  const isTe = currentLang === "te";
+  const clean = (code || "").trim().toUpperCase();
+
+  if (s.enabled !== true || !clean || clean !== s.code.toUpperCase()) {
+    activeAppliedPromo = null;
+    if (fb) {
+      fb.textContent = isTe ? "చెల్లని లేదా నిలిపివేయబడిన కూపన్ కోడ్." : "Invalid or inactive promo code.";
+      fb.style.color = "#dc2626";
+      fb.style.display = "block";
+    }
+    recalculateCheckoutTotals();
+    return;
   }
+
+  activeAppliedPromo = s;
+  const offerText = s.type === "flat" ? `₹${s.value} OFF` : `${s.value}% OFF`;
+  if (fb) {
+    fb.textContent = isTe ? `✅ కూపన్ వర్తించబడింది! (${offerText})` : `✅ Applied! (${offerText})`;
+    fb.style.color = "#15803d";
+    fb.style.display = "block";
+  }
+  recalculateCheckoutTotals();
 }
-if (document.getElementById("applyCouponBtn")) document.getElementById("applyCouponBtn").addEventListener("click", () => applyStorePromo(document.getElementById("couponInput").value));
+
+if (document.getElementById("applyCouponBtn")) {
+  document.getElementById("applyCouponBtn").addEventListener("click", () => {
+    applyStorePromo(document.getElementById("couponInput").value);
+  });
+}
 
 function renderReviews() {
   const container = document.getElementById("reviewsDisplayGrid");
@@ -1293,12 +1376,26 @@ async function syncStorefrontFromCloud() {
         renderProductGrid();
         seedStarterCatalogToSheet(defaultStarterProducts);
       }
+      if (data.promo && typeof data.promo === "object") {
+        localStorage.setItem("intibutta_promo_settings", JSON.stringify(data.promo));
+        syncStorePromoVisibility();
+      }
+      if (data.deliveryRule && typeof data.deliveryRule === "object") {
+        localStorage.setItem("intibutta_delivery_rule", JSON.stringify(data.deliveryRule));
+      }
     }
   } catch (err) {}
 }
+
+window.addEventListener("storage", (e) => {
+  if (e.key === "intibutta_promo_settings") {
+    syncStorePromoVisibility();
+  }
+});
 
 applyStoreLanguage();
 renderProductGrid();
 renderReviews();
 saveCartToStorage();
+syncStorePromoVisibility();
 syncStorefrontFromCloud();

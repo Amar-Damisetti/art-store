@@ -844,6 +844,10 @@
             localStorage.setItem("intibutta_reviews", JSON.stringify(data.reviews));
             loadAdminReviewsTable();
           }
+          if (data.promo && typeof data.promo === "object") {
+            localStorage.setItem("intibutta_promo_settings", JSON.stringify(data.promo));
+            loadAdminPromoSettings();
+          }
           if (showAlert) alert("✅ Synced latest INTIBUTTA orders & rates from Google Sheets!");
         }
       } catch (err) {
