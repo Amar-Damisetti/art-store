@@ -1539,7 +1539,25 @@ function hideSelfPickupInOrderForm() {
     }
   });
 }
+function formatDeliveryMetaStrip() {
+  document.querySelectorAll("div, span, p").forEach((el) => {
+    if (el.children.length > 2) return;
+    const raw = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (raw === "📍 Amalapuram" || raw === "Amalapuram") {
+      el.classList.add("location-pill-badge");
+      if (el.parentElement && el.parentElement.textContent.includes("Morning") && el.parentElement.textContent.includes("Evening")) {
+        el.parentElement.classList.add("delivery-meta-strip");
+      }
+    } else if (raw.includes("Morning") && raw.includes("Evening") && raw.length < 40) {
+      el.classList.add("delivery-slot-pill");
+      if (el.parentElement) {
+        el.parentElement.classList.add("delivery-meta-strip");
+      }
+    }
+  });
+}
 
+setInterval(formatDeliveryMetaStrip, 300);
 setInterval(hideSelfPickupInOrderForm, 300);
 
 let intibuttaModalHistoryPushed = false;
