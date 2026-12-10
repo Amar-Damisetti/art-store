@@ -891,3 +891,10 @@ body {
     padding: 16px 14px 40px !important;
   }
 }
+/* Remove location, slot, and secondary discount pills from product grid cards */
+.art-card .location-pill-badge,
+.art-card .delivery-slot-pill,
+.art-card .delivery-meta-strip,
+.art-card .slot-location-row {
+  display: none !important;
+}

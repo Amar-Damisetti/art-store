@@ -1584,3 +1584,20 @@ setInterval(() => {
     syncModalBackHistory();
   }
 }, 150);
+
+function removeCardAmalapuramAndSlots() {
+  document.querySelectorAll(".art-card").forEach((card) => {
+    card.querySelectorAll("div, span, p").forEach((el) => {
+      if (el.closest(".img-wrapper, .price-box, .category-labels, .view-details-btn")) return;
+      const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (t === "📍 Amalapuram" || t === "Amalapuram" || t === "⏰ Morning / Evening" || (t.includes("Morning") && t.includes("Evening") && t.length < 30)) {
+        const target = el.parentElement && el.parentElement.children.length <= 2 && !el.parentElement.classList.contains("art-info")
+          ? el.parentElement
+          : el;
+        target.style.display = "none";
+      }
+    });
+  });
+}
+
+setInterval(removeCardAmalapuramAndSlots, 250);
