@@ -1605,24 +1605,18 @@ setInterval(() => {
 
 function trimProductCardClutter() {
   document.querySelectorAll(".art-card").forEach((card) => {
-    card.querySelectorAll("span, div, p, small").forEach((el) => {
-      if (el.closest(".img-wrapper, .price-box, .category-labels, .view-details-btn")) return;
-      const t = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
-      if (
-        t.includes("amalapuram") ||
-        t.includes("morning") ||
-        t.includes("evening") ||
-        t.includes("morning pick") ||
-        t.startsWith("save ")
-      ) {
-        el.style.display = "none";
-      }
+    card.querySelectorAll(".location-pill-badge, .delivery-slot-pill, .delivery-meta-strip, .slot-location-row, .discount-badge").forEach((el) => {
+      el.style.display = "none";
     });
+    const info = card.querySelector(".art-info");
+    if (info) {
+      info.style.display = "flex";
+      info.style.visibility = "visible";
+      info.style.opacity = "1";
+    }
     const btn = card.querySelector(".view-details-btn");
     if (btn && btn.textContent.trim().length > 18) {
       btn.textContent = "View & Order";
     }
   });
 }
-
-setInterval(trimProductCardClutter, 250);
