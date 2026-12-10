@@ -1539,25 +1539,7 @@ function hideSelfPickupInOrderForm() {
     }
   });
 }
-function formatDeliveryMetaStrip() {
-  document.querySelectorAll("div, span, p").forEach((el) => {
-    if (el.children.length > 2) return;
-    const raw = (el.textContent || "").replace(/\s+/g, " ").trim();
-    if (raw === "📍 Amalapuram" || raw === "Amalapuram") {
-      el.classList.add("location-pill-badge");
-      if (el.parentElement && el.parentElement.textContent.includes("Morning") && el.parentElement.textContent.includes("Evening")) {
-        el.parentElement.classList.add("delivery-meta-strip");
-      }
-    } else if (raw.includes("Morning") && raw.includes("Evening") && raw.length < 40) {
-      el.classList.add("delivery-slot-pill");
-      if (el.parentElement) {
-        el.parentElement.classList.add("delivery-meta-strip");
-      }
-    }
-  });
-}
 
-setInterval(formatDeliveryMetaStrip, 300);
 setInterval(hideSelfPickupInOrderForm, 300);
 
 let intibuttaModalHistoryPushed = false;
@@ -1602,21 +1584,3 @@ setInterval(() => {
     syncModalBackHistory();
   }
 }, 150);
-
-function trimProductCardClutter() {
-  document.querySelectorAll(".art-card").forEach((card) => {
-    card.querySelectorAll(".location-pill-badge, .delivery-slot-pill, .delivery-meta-strip, .slot-location-row, .discount-badge").forEach((el) => {
-      el.style.display = "none";
-    });
-    const info = card.querySelector(".art-info");
-    if (info) {
-      info.style.display = "flex";
-      info.style.visibility = "visible";
-      info.style.opacity = "1";
-    }
-    const btn = card.querySelector(".view-details-btn");
-    if (btn && btn.textContent.trim().length > 18) {
-      btn.textContent = "View & Order";
-    }
-  });
-}
