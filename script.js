@@ -1602,3 +1602,27 @@ setInterval(() => {
     syncModalBackHistory();
   }
 }, 150);
+
+function trimProductCardClutter() {
+  document.querySelectorAll(".art-card").forEach((card) => {
+    card.querySelectorAll("span, div, p, small").forEach((el) => {
+      if (el.closest(".img-wrapper, .price-box, .category-labels, .view-details-btn")) return;
+      const t = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (
+        t.includes("amalapuram") ||
+        t.includes("morning") ||
+        t.includes("evening") ||
+        t.includes("morning pick") ||
+        t.startsWith("save ")
+      ) {
+        el.style.display = "none";
+      }
+    });
+    const btn = card.querySelector(".view-details-btn");
+    if (btn && btn.textContent.trim().length > 18) {
+      btn.textContent = "View & Order";
+    }
+  });
+}
+
+setInterval(trimProductCardClutter, 250);
