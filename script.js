@@ -1602,167 +1602,325 @@ function removeCardAmalapuramAndSlots() {
 
 setInterval(removeCardAmalapuramAndSlots, 250);
 /* ==========================================================================
-   OUT-OF-STOCK / NEXT SLOT HANDLING & MORNING SLOT CUT-OFF TIMER
+   ADMIN PANEL: DAILY PRICE & STOCK QUICK-EDIT + SALES & PACKING LIST EXPORT
    ========================================================================== */
-/* ==========================================================================
-   ADMIN PANEL SOLD-OUT TOGGLE + STOREFRONT SOLD-OUT & MORNING CUTOFF SYNC
-   ========================================================================== */
-(function initAdminProductStockControl() {
-  const MORNING_CUTOFF_HOUR = 8; // Morning slot closes after 8:00 AM
-  const LOCAL_STOCK_CACHE_KEY = "intibutta_admin_sold_out_map";
+(function initAdminOperationsSuite() {
+  const MORNING_CUTOFF_HOUR = 8;
 
- function getScriptEndpoint() {
-  return typeof GOOGLE_SHEET_WEBHOOK_URL !== "undefined" ? GOOGLE_SHEET_WEBHOOK_URL : "";
-}
+  function getWebhook() {
+    return typeof GOOGLE_SHEET_WEBHOOK_URL !== "undefined" ? GOOGLE_SHEET_WEBHOOK_URL : "";
+  }
 
-  function getSoldOutMap() {
+  function parseNumeric(val) {
+    return parseInt(String(val || "0").replace(/[^0-9]/g, ""), 10) || 0;
+  }
+
+  // 1. Build Today's Sales KPIs + Grouped Packing List
+  function computeTodaySalesAndPacking() {
+    let orders = [];
     try {
-      return JSON.parse(localStorage.getItem(LOCAL_STOCK_CACHE_KEY) || "{}");
-    } catch (_) {
-      return {};
-    }
+      orders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
+    } catch (_) {}
+
+    const todayStr = new Date().toLocaleDateString("en-IN");
+    const todayOrders = orders.filter((o) => !o.orderDate || String(o.orderDate).trim() === todayStr);
+    const activeOrders = todayOrders.length > 0 ? todayOrders : orders;
+
+    let totalRevenue = 0;
+    let pendingCount = 0;
+    let codCount = 0;
+    let upiCount = 0;
+    const packingMap = {};
+
+    activeOrders.forEach((ord) => {
+      totalRevenue += parseNumeric(ord.price);
+      const status = String(ord.status || "Pending").toLowerCase();
+      if (status !== "delivered" && status !== "cancelled") pendingCount += 1;
+
+      const pay = String(ord.payment || "").toLowerCase();
+      if (pay.includes("upi") || pay.includes("paid")) upiCount += 1;
+      else codCount += 1;
+
+      // Group items & weights for morning/evening kitchen & butcher packing
+      const rawItem = String(ord.item || "Item").trim();
+      const slot = String(ord.customDeliveryDate || "All Slots").includes("Evening") ? "Evening" : "Morning";
+      const key = `${rawItem}__${slot}`;
+      if (!packingMap[key]) {
+        packingMap[key] = { item: rawItem, slot, orderCount: 0, totalQty: 0 };
+      }
+      const qtyMatch = rawItem.match(/^(\d+)x\s+/i);
+      const qty = qtyMatch ? parseInt(qtyMatch[1], 10) : 1;
+      packingMap[key].orderCount += 1;
+      packingMap[key].totalQty += qty;
+    });
+
+    return {
+      isTodayFiltered: todayOrders.length > 0,
+      totalOrders: activeOrders.length,
+      totalRevenue,
+      pendingCount,
+      codCount,
+      upiCount,
+      packingRows: Object.values(packingMap)
+    };
   }
 
-  function saveSoldOutMap(map) {
-    localStorage.setItem(LOCAL_STOCK_CACHE_KEY, JSON.stringify(map));
+  function exportPackingCsv(rows) {
+    const csvLines = [["Item & Pack Weight", "Delivery Slot", "Orders Count", "Total Units / Packs"].join(",")];
+    rows.forEach((r) => {
+      csvLines.push([
+        `"${r.item.replace(/"/g, '""')}"`,
+        `"${r.slot}"`,
+        r.orderCount,
+        r.totalQty
+      ].join(","));
+    });
+    const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `INTIBUTTA-Packing-List-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
-  // 1. Render Product Stock Toggles inside the Admin Panel whenever it is open
-  function renderAdminStockControls() {
-    const adminContainer =
-      document.querySelector("#adminDashboard, #adminPanelModal .modal-box, .admin-panel-body, #adminContent");
+  function printPackingSlip(summary) {
+    const win = window.open("", "_blank", "width=720,height=800");
+    if (!win) return;
+    const rowsHtml = summary.packingRows.length
+      ? summary.packingRows.map((r) => `<tr><td style="padding:8px;border:1px solid #cbd5e1;">${r.item}</td><td style="padding:8px;border:1px solid #cbd5e1;">${r.slot}</td><td style="padding:8px;border:1px solid #cbd5e1;text-align:center;">${r.orderCount}</td><td style="padding:8px;border:1px solid #cbd5e1;text-align:center;font-weight:bold;">${r.totalQty}</td></tr>`).join("")
+      : `<tr><td colspan="4" style="padding:12px;text-align:center;">No active orders to pack yet.</td></tr>`;
+
+    win.document.write(`
+      <html><head><title>INTIBUTTA Batch Packing List</title></head>
+      <body style="font-family:Arial,sans-serif;padding:24px;color:#1e293b;">
+        <h2 style="margin:0 0 4px;">INTIBUTTA — Batch Packing & Prep List</h2>
+        <p style="margin:0 0 16px;color:#475569;">Date: ${new Date().toLocaleDateString("en-IN")} • Total Orders: ${summary.totalOrders} • Pending: ${summary.pendingCount} • COD: ${summary.codCount} | UPI: ${summary.upiCount}</p>
+        <table style="width:100%;border-collapse:collapse;font-size:14px;">
+          <thead>
+            <tr style="background:#f1f5f9;">
+              <th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">Item & Weight</th>
+              <th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">Slot</th>
+              <th style="padding:8px;border:1px solid #cbd5e1;">Orders</th>
+              <th style="padding:8px;border:1px solid #cbd5e1;">Total Packs</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <script>window.onload = function() { window.print(); };<\/script>
+      </body></html>
+    `);
+    win.document.close();
+  }
+
+  // 2. Render Sales Summary + Quick Price & Stock Table inside Admin Panel
+  function renderAdminOpsSuite() {
+    const adminContainer = document.querySelector("#adminDashboard, #adminPanelModal .modal-box, .admin-panel-body, #adminContent");
     if (!adminContainer) return;
 
-    let panel = document.getElementById("adminProductStockPanel");
-    if (!panel) {
-      panel = document.createElement("div");
-      panel.id = "adminProductStockPanel";
-      panel.className = "admin-stock-panel";
-      panel.innerHTML = `<h4>📦 Product Availability (Sold Out Control)</h4><div id="adminStockRows"></div>`;
-      adminContainer.appendChild(panel);
+    // Remove legacy stock-only panel if present
+    const legacyPanel = document.getElementById("adminProductStockPanel");
+    if (legacyPanel) legacyPanel.remove();
+
+    let suite = document.getElementById("adminOpsSuiteContainer");
+    if (!suite) {
+      suite = document.createElement("div");
+      suite.id = "adminOpsSuiteContainer";
+      adminContainer.appendChild(suite);
     }
 
-    const rowsWrap = document.getElementById("adminStockRows");
-    const cards = Array.from(document.querySelectorAll(".art-card"));
-    if (!rowsWrap || cards.length === 0) return;
+    const products = typeof getProducts === "function" ? getProducts() : [];
+    const summary = computeTodaySalesAndPacking();
 
-    const currentSignature = cards.map((c) => (c.querySelector("h3")?.textContent || "").trim()).join("|");
-    if (rowsWrap.dataset.renderedSig === currentSignature) return;
-    rowsWrap.dataset.renderedSig = currentSignature;
+    const sig = JSON.stringify({
+      p: products.map((x) => [x.id, x.discountPrice, x.inStock]),
+      o: [summary.totalOrders, summary.pendingCount, summary.codCount, summary.upiCount]
+    });
+    if (suite.dataset.renderedSig === sig) return;
+    suite.dataset.renderedSig = sig;
 
-    const localMap = getSoldOutMap();
-    rowsWrap.innerHTML = "";
+    const packingBodyHtml = summary.packingRows.length
+      ? summary.packingRows.map((r) => `
+          <tr>
+            <td><strong>${r.item}</strong></td>
+            <td>${r.slot}</td>
+            <td>${r.orderCount}</td>
+            <td><strong>${r.totalQty}</strong></td>
+          </tr>
+        `).join("")
+      : `<tr><td colspan="4" style="text-align:center;color:#64748b;">No orders recorded yet.</td></tr>`;
 
-    cards.forEach((card) => {
-      const titleEl = card.querySelector("h3");
-      const name = (titleEl ? titleEl.textContent : "").trim();
-      if (!name) return;
-
-      const rawText = (card.textContent || "").toLowerCase();
-      const sheetSoldOut =
-        (card.dataset.stock || "").trim() === "0" ||
-        rawText.includes("sold out") ||
-        rawText.includes("out of stock");
-      const isSoldOut = typeof localMap[name] === "boolean" ? localMap[name] : sheetSoldOut;
-
-      const row = document.createElement("div");
-      row.className = "admin-stock-row";
-      row.innerHTML = `
-        <span class="admin-stock-name">${name}</span>
-        <button type="button" class="admin-stock-toggle-btn ${isSoldOut ? "sold-out" : "in-stock"}">
-          ${isSoldOut ? "Sold Out" : "In Stock"}
-        </button>
+    const quickEditRowsHtml = products.map((prod) => {
+      const numPrice = parseNumeric(prod.discountPrice);
+      const isSoldOut = prod.inStock === false;
+      return `
+        <tr data-prod-id="${prod.id}">
+          <td>
+            <div style="font-weight:700;color:#1e293b;">${prod.title}</div>
+            <div style="font-size:0.72rem;color:#64748b;">${prod.mainCategoryName || ""}</div>
+          </td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span>₹</span>
+              <input type="number" class="admin-price-input" value="${numPrice}" min="1" aria-label="Price for ${prod.title}">
+              <button type="button" class="admin-save-row-btn" data-action="save-price">Save</button>
+            </div>
+          </td>
+          <td>
+            <button type="button" class="admin-stock-toggle-btn ${isSoldOut ? "sold-out" : "in-stock"}" data-action="toggle-stock">
+              ${isSoldOut ? "Sold Out" : "In Stock"}
+            </button>
+          </td>
+        </tr>
       `;
+    }).join("");
 
-      const toggleBtn = row.querySelector("button");
-      toggleBtn.addEventListener("click", async () => {
-        const nextSoldOut = !toggleBtn.classList.contains("sold-out");
-        toggleBtn.disabled = true;
-        toggleBtn.textContent = "Saving...";
+    suite.innerHTML = `
+      <div class="admin-ops-card">
+        <div class="admin-ops-header">
+          <h4>📊 ${summary.isTodayFiltered ? "Today's" : "Store"} Sales Summary & Batch Packing</h4>
+          <div class="admin-export-actions">
+            <button type="button" class="admin-action-btn" id="adminExportCsvBtn">⬇️ Export Packing CSV</button>
+            <button type="button" class="admin-action-btn primary" id="adminPrintPackingBtn">🖨️ Print Batch List</button>
+          </div>
+        </div>
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-box">
+            <span class="admin-kpi-label">Total Orders</span>
+            <span class="admin-kpi-val">${summary.totalOrders} (₹${summary.totalRevenue.toLocaleString("en-IN")})</span>
+          </div>
+          <div class="admin-kpi-box">
+            <span class="admin-kpi-label">Pending Delivery</span>
+            <span class="admin-kpi-val" style="color:#ea580c;">${summary.pendingCount}</span>
+          </div>
+          <div class="admin-kpi-box">
+            <span class="admin-kpi-label">COD Orders</span>
+            <span class="admin-kpi-val" style="color:#1e293b;">${summary.codCount}</span>
+          </div>
+          <div class="admin-kpi-box">
+            <span class="admin-kpi-label">UPI Paid Orders</span>
+            <span class="admin-kpi-val">${summary.upiCount}</span>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-packing-table">
+            <thead>
+              <tr>
+                <th>Item & Pack Weight</th>
+                <th>Slot</th>
+                <th>Orders</th>
+                <th>Total Packs</th>
+              </tr>
+            </thead>
+            <tbody>${packingBodyHtml}</tbody>
+          </table>
+        </div>
+      </div>
 
-        const updatedMap = getSoldOutMap();
-        updatedMap[name] = nextSoldOut;
-        saveSoldOutMap(updatedMap);
-        applyCardSoldOutState(card, nextSoldOut);
+      <div class="admin-ops-card">
+        <div class="admin-ops-header">
+          <h4>⚡ One-Click Daily Price & Stock Quick-Edit</h4>
+          <span style="font-size:0.75rem;color:#64748b;">Updates storefront & Google Sheet immediately</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-quick-edit-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Today's Price</th>
+                <th>Availability</th>
+              </tr>
+            </thead>
+            <tbody id="adminQuickEditBody">${quickEditRowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
 
-        const endpoint = getScriptEndpoint();
-        if (endpoint) {
-          try {
-            await fetch(endpoint, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                action: "updateProductStock",
-                productName: name,
-                soldOut: nextSoldOut
-              })
-            });
-          } catch (err) {
-            console.warn("Google Sheet stock sync warning:", err);
-          }
+    document.getElementById("adminExportCsvBtn").addEventListener("click", () => exportPackingCsv(summary.packingRows));
+    document.getElementById("adminPrintPackingBtn").addEventListener("click", () => printPackingSlip(summary));
+
+    document.getElementById("adminQuickEditBody").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const tr = btn.closest("tr");
+      const prodId = tr ? tr.dataset.prodId : "";
+      if (!prodId) return;
+
+      const list = typeof getProducts === "function" ? getProducts() : [];
+      const item = list.find((p) => String(p.id) === String(prodId));
+      if (!item) return;
+
+      if (btn.dataset.action === "save-price") {
+        const input = tr.querySelector(".admin-price-input");
+        const newPriceNum = parseNumeric(input ? input.value : 0);
+        if (newPriceNum <= 0) return;
+
+        const oldBase = parseNumeric(item.discountPrice) || newPriceNum;
+        item.discountPrice = `₹${newPriceNum}`;
+        if (Array.isArray(item.packSizes) && item.packSizes.length > 0 && oldBase > 0) {
+          const ratio = newPriceNum / oldBase;
+          item.packSizes = item.packSizes.map((ps, i) => ({
+            label: ps.label,
+            price: i === 0 ? newPriceNum : Math.max(1, Math.round(ps.price * ratio))
+          }));
         }
 
-        toggleBtn.className = `admin-stock-toggle-btn ${nextSoldOut ? "sold-out" : "in-stock"}`;
-        toggleBtn.textContent = nextSoldOut ? "Sold Out" : "In Stock";
-        toggleBtn.disabled = false;
-      });
+        localStorage.setItem("intibutta_products", JSON.stringify(list));
+        if (typeof renderProductGrid === "function") renderProductGrid();
 
-      rowsWrap.appendChild(row);
+        btn.textContent = "Saved ✓";
+        setTimeout(() => { btn.textContent = "Save"; }, 1200);
+
+        const hook = getWebhook();
+        if (hook) {
+          fetch(hook, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "quickUpdateProduct",
+              productId: item.id,
+              discountPrice: item.discountPrice,
+              packSizes: item.packSizes,
+              inStock: item.inStock !== false
+            })
+          }).catch(() => {});
+        }
+      }
+
+      if (btn.dataset.action === "toggle-stock") {
+        const nextInStock = item.inStock === false;
+        item.inStock = nextInStock;
+        localStorage.setItem("intibutta_products", JSON.stringify(list));
+        if (typeof renderProductGrid === "function") renderProductGrid();
+        suite.dataset.renderedSig = "";
+        renderAdminOpsSuite();
+
+        const hook = getWebhook();
+        if (hook) {
+          fetch(hook, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "quickUpdateProduct",
+              productId: item.id,
+              inStock: nextInStock
+            })
+          }).catch(() => {});
+        }
+      }
     });
   }
 
-  // 2. Apply or remove the Sold Out • Next Slot badge on a product card
-  function applyCardSoldOutState(card, isSoldOut) {
-    const imgWrap = card.querySelector(".img-wrapper");
-    const btn = card.querySelector(".view-details-btn");
-
-    if (isSoldOut) {
-      card.classList.add("is-sold-out");
-      if (imgWrap && !imgWrap.querySelector(".sold-out-pill")) {
-        const pill = document.createElement("span");
-        pill.className = "sold-out-pill";
-        pill.textContent = "Sold Out • Next Slot";
-        imgWrap.appendChild(pill);
-      }
-      if (btn) btn.textContent = "Next Slot Available";
-    } else {
-      card.classList.remove("is-sold-out");
-      const pill = imgWrap ? imgWrap.querySelector(".sold-out-pill") : null;
-      if (pill) pill.remove();
-      if (btn && btn.textContent.trim() === "Next Slot Available") {
-        btn.textContent = "Select Weight & Order";
-      }
-    }
-  }
-
-  // 3. Sync storefront cards + Morning cutoff timer
-  function syncStorefrontStockAndCutoff() {
-    const localMap = getSoldOutMap();
-
-    document.querySelectorAll(".art-card").forEach((card) => {
-      const name = (card.querySelector("h3")?.textContent || "").trim();
-      const raw = (card.textContent || "").toLowerCase();
-      const sheetSoldOut =
-        (card.dataset.stock || "").trim() === "0" ||
-        raw.includes("out of stock") ||
-        raw.includes("sold out");
-
-      const isSoldOut = typeof localMap[name] === "boolean" ? localMap[name] : sheetSoldOut;
-      applyCardSoldOutState(card, isSoldOut);
-    });
-
-    renderAdminStockControls();
-
-    const now = new Date();
-    if (now.getHours() < MORNING_CUTOFF_HOUR) return;
-
-    const checkoutRoot = document.getElementById("checkoutModal") || document.body;
+  // 3. Morning Slot Cut-Off Timer
+  function enforceMorningSlotCutoff() {
+    if (new Date().getHours() < MORNING_CUTOFF_HOUR) return;
+    const checkoutRoot = document.getElementById("checkoutModal") || document.getElementById("orderModal") || document.body;
     checkoutRoot.querySelectorAll("option, label, input[type='radio']").forEach((el) => {
       const labelText = (el.textContent || el.value || "").toLowerCase();
-      if (!labelText.includes("morning")) return;
-      if (labelText.includes("morning / evening") || labelText.includes("morning & evening")) return;
-
+      if (!labelText.includes("morning") || labelText.includes("morning / evening")) return;
       if (el.tagName === "OPTION") {
         el.disabled = true;
         if (!el.textContent.includes("Closed")) {
@@ -1772,24 +1930,14 @@ setInterval(removeCardAmalapuramAndSlots, 250);
           const eveningOpt = Array.from(el.parentElement.options).find((o) => !o.disabled);
           if (eveningOpt) el.parentElement.value = eveningOpt.value;
         }
-      } else if (el.tagName === "INPUT") {
-        el.disabled = true;
-        if (el.checked) {
-          el.checked = false;
-          const fallback = checkoutRoot.querySelector(`input[name="${el.name}"]:not(:disabled)`);
-          if (fallback) {
-            fallback.checked = true;
-            fallback.dispatchEvent(new Event("change", { bubbles: true }));
-          }
-        }
-      } else {
-        el.style.opacity = "0.5";
-        el.style.pointerEvents = "none";
       }
     });
   }
 
-  setInterval(syncStorefrontStockAndCutoff, 350);
+  setInterval(() => {
+    renderAdminOpsSuite();
+    enforceMorningSlotCutoff();
+  }, 400);
 })();
 /* ==========================================================================
    ZERO-CODE REBRANDING ENGINE (READS Store_Config TAB FROM GOOGLE SHEET)
