@@ -1604,33 +1604,199 @@ setInterval(removeCardAmalapuramAndSlots, 250);
 /* ==========================================================================
    OUT-OF-STOCK / NEXT SLOT HANDLING & MORNING SLOT CUT-OFF TIMER
    ========================================================================== */
-(function initStockAndMorningCutoff() {
-  const MORNING_CUTOFF_HOUR = 8; // Morning slot closes after 8:00 AM (24-hour format)
+/* ==========================================================================
+   ADMIN PANEL SOLD-OUT TOGGLE + STOREFRONT SOLD-OUT & MORNING CUTOFF SYNC
+   ========================================================================== */
+(function initAdminProductStockControl() {
+  const MORNING_CUTOFF_HOUR = 8; // Morning slot closes after 8:00 AM
+  const LOCAL_STOCK_CACHE_KEY = "intibutta_admin_sold_out_map";
 
-  function syncStockAndMorningCutoff() {
-    // 1. Mark cards whose Google Sheet stock/status indicates 0 or Sold Out
-    document.querySelectorAll(".art-card").forEach((card) => {
-      const raw = (card.textContent || "").toLowerCase();
-      const stockAttr = (card.dataset.stock || "").trim();
-      const isOut =
-        stockAttr === "0" ||
-        raw.includes("out of stock") ||
-        raw.includes("sold out") ||
-        raw.includes("stock: 0");
+  function getScriptEndpoint() {
+    return (
+      window.SCRIPT_URL ||
+      window.WEB_APP_URL ||
+      window.APPS_SCRIPT_URL ||
+      (typeof SCRIPT_URL !== "undefined" ? SCRIPT_URL : "") ||
+      (typeof WEB_APP_URL !== "undefined" ? WEB_APP_URL : "")
+    );
+  }
 
-      if (isOut && !card.classList.contains("is-sold-out")) {
-        card.classList.add("is-sold-out");
-        const imgWrap = card.querySelector(".img-wrapper");
-        if (imgWrap && !imgWrap.querySelector(".sold-out-pill")) {
-          const pill = document.createElement("span");
-          pill.className = "sold-out-pill";
-          pill.textContent = "Sold Out • Next Slot";
-          imgWrap.appendChild(pill);
+  function getSoldOutMap() {
+    try {
+      return JSON.parse(localStorage.getItem(LOCAL_STOCK_CACHE_KEY) || "{}");
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveSoldOutMap(map) {
+    localStorage.setItem(LOCAL_STOCK_CACHE_KEY, JSON.stringify(map));
+  }
+
+  // 1. Render Product Stock Toggles inside the Admin Panel whenever it is open
+  function renderAdminStockControls() {
+    const adminContainer =
+      document.querySelector("#adminDashboard, #adminPanelModal .modal-box, .admin-panel-body, #adminContent");
+    if (!adminContainer) return;
+
+    let panel = document.getElementById("adminProductStockPanel");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "adminProductStockPanel";
+      panel.className = "admin-stock-panel";
+      panel.innerHTML = `<h4>📦 Product Availability (Sold Out Control)</h4><div id="adminStockRows"></div>`;
+      adminContainer.appendChild(panel);
+    }
+
+    const rowsWrap = document.getElementById("adminStockRows");
+    const cards = Array.from(document.querySelectorAll(".art-card"));
+    if (!rowsWrap || cards.length === 0) return;
+
+    const currentSignature = cards.map((c) => (c.querySelector("h3")?.textContent || "").trim()).join("|");
+    if (rowsWrap.dataset.renderedSig === currentSignature) return;
+    rowsWrap.dataset.renderedSig = currentSignature;
+
+    const localMap = getSoldOutMap();
+    rowsWrap.innerHTML = "";
+
+    cards.forEach((card) => {
+      const titleEl = card.querySelector("h3");
+      const name = (titleEl ? titleEl.textContent : "").trim();
+      if (!name) return;
+
+      const rawText = (card.textContent || "").toLowerCase();
+      const sheetSoldOut =
+        (card.dataset.stock || "").trim() === "0" ||
+        rawText.includes("sold out") ||
+        rawText.includes("out of stock");
+      const isSoldOut = typeof localMap[name] === "boolean" ? localMap[name] : sheetSoldOut;
+
+      const row = document.createElement("div");
+      row.className = "admin-stock-row";
+      row.innerHTML = `
+        <span class="admin-stock-name">${name}</span>
+        <button type="button" class="admin-stock-toggle-btn ${isSoldOut ? "sold-out" : "in-stock"}">
+          ${isSoldOut ? "Sold Out" : "In Stock"}
+        </button>
+      `;
+
+      const toggleBtn = row.querySelector("button");
+      toggleBtn.addEventListener("click", async () => {
+        const nextSoldOut = !toggleBtn.classList.contains("sold-out");
+        toggleBtn.disabled = true;
+        toggleBtn.textContent = "Saving...";
+
+        const updatedMap = getSoldOutMap();
+        updatedMap[name] = nextSoldOut;
+        saveSoldOutMap(updatedMap);
+        applyCardSoldOutState(card, nextSoldOut);
+
+        const endpoint = getScriptEndpoint();
+        if (endpoint) {
+          try {
+            await fetch(endpoint, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "updateProductStock",
+                productName: name,
+                soldOut: nextSoldOut
+              })
+            });
+          } catch (err) {
+            console.warn("Google Sheet stock sync warning:", err);
+          }
         }
-        const btn = card.querySelector(".view-details-btn");
-        if (btn) btn.textContent = "Next Slot Available";
+
+        toggleBtn.className = `admin-stock-toggle-btn ${nextSoldOut ? "sold-out" : "in-stock"}`;
+        toggleBtn.textContent = nextSoldOut ? "Sold Out" : "In Stock";
+        toggleBtn.disabled = false;
+      });
+
+      rowsWrap.appendChild(row);
+    });
+  }
+
+  // 2. Apply or remove the Sold Out • Next Slot badge on a product card
+  function applyCardSoldOutState(card, isSoldOut) {
+    const imgWrap = card.querySelector(".img-wrapper");
+    const btn = card.querySelector(".view-details-btn");
+
+    if (isSoldOut) {
+      card.classList.add("is-sold-out");
+      if (imgWrap && !imgWrap.querySelector(".sold-out-pill")) {
+        const pill = document.createElement("span");
+        pill.className = "sold-out-pill";
+        pill.textContent = "Sold Out • Next Slot";
+        imgWrap.appendChild(pill);
+      }
+      if (btn) btn.textContent = "Next Slot Available";
+    } else {
+      card.classList.remove("is-sold-out");
+      const pill = imgWrap ? imgWrap.querySelector(".sold-out-pill") : null;
+      if (pill) pill.remove();
+      if (btn && btn.textContent.trim() === "Next Slot Available") {
+        btn.textContent = "Select Weight & Order";
+      }
+    }
+  }
+
+  // 3. Sync storefront cards + Morning cutoff timer
+  function syncStorefrontStockAndCutoff() {
+    const localMap = getSoldOutMap();
+
+    document.querySelectorAll(".art-card").forEach((card) => {
+      const name = (card.querySelector("h3")?.textContent || "").trim();
+      const raw = (card.textContent || "").toLowerCase();
+      const sheetSoldOut =
+        (card.dataset.stock || "").trim() === "0" ||
+        raw.includes("out of stock") ||
+        raw.includes("sold out");
+
+      const isSoldOut = typeof localMap[name] === "boolean" ? localMap[name] : sheetSoldOut;
+      applyCardSoldOutState(card, isSoldOut);
+    });
+
+    renderAdminStockControls();
+
+    const now = new Date();
+    if (now.getHours() < MORNING_CUTOFF_HOUR) return;
+
+    const checkoutRoot = document.getElementById("checkoutModal") || document.body;
+    checkoutRoot.querySelectorAll("option, label, input[type='radio']").forEach((el) => {
+      const labelText = (el.textContent || el.value || "").toLowerCase();
+      if (!labelText.includes("morning")) return;
+      if (labelText.includes("morning / evening") || labelText.includes("morning & evening")) return;
+
+      if (el.tagName === "OPTION") {
+        el.disabled = true;
+        if (!el.textContent.includes("Closed")) {
+          el.textContent = `${el.textContent.trim()} (Closed for today — book Evening)`;
+        }
+        if (el.selected && el.parentElement) {
+          const eveningOpt = Array.from(el.parentElement.options).find((o) => !o.disabled);
+          if (eveningOpt) el.parentElement.value = eveningOpt.value;
+        }
+      } else if (el.tagName === "INPUT") {
+        el.disabled = true;
+        if (el.checked) {
+          el.checked = false;
+          const fallback = checkoutRoot.querySelector(`input[name="${el.name}"]:not(:disabled)`);
+          if (fallback) {
+            fallback.checked = true;
+            fallback.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        }
+      } else {
+        el.style.opacity = "0.5";
+        el.style.pointerEvents = "none";
       }
     });
+  }
+
+  setInterval(syncStorefrontStockAndCutoff, 350);
+})();
 
     // 2. Disable/gray out Morning slot in checkout once MORNING_CUTOFF_HOUR passes
     const now = new Date();

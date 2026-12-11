@@ -898,3 +898,81 @@ body {
 .art-card .slot-location-row {
   display: none !important;
 }
+/* ==========================================================================
+   OUT-OF-STOCK / NEXT SLOT BADGE ON PRODUCT CARDS
+   ========================================================================== */
+.art-card.is-sold-out {
+  opacity: 0.85;
+}
+
+.art-card.is-sold-out .img-wrapper img {
+  filter: grayscale(45%);
+}
+
+.sold-out-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  z-index: 3;
+}
+/* ==========================================================================
+   ADMIN PANEL: PRODUCT STOCK / SOLD OUT TOGGLE LIST
+   ========================================================================== */
+.admin-stock-panel {
+  margin-top: 18px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.admin-stock-panel h4 {
+  font-size: 0.95rem;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.admin-stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.admin-stock-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.admin-stock-toggle-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.admin-stock-toggle-btn.in-stock {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.admin-stock-toggle-btn.sold-out {
+  background: #fee2e2;
+  color: #b91c1c;
+}
