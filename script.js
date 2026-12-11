@@ -1601,3 +1601,72 @@ function removeCardAmalapuramAndSlots() {
 }
 
 setInterval(removeCardAmalapuramAndSlots, 250);
+/* ==========================================================================
+   OUT-OF-STOCK / NEXT SLOT HANDLING & MORNING SLOT CUT-OFF TIMER
+   ========================================================================== */
+(function initStockAndMorningCutoff() {
+  const MORNING_CUTOFF_HOUR = 8; // Morning slot closes after 8:00 AM (24-hour format)
+
+  function syncStockAndMorningCutoff() {
+    // 1. Mark cards whose Google Sheet stock/status indicates 0 or Sold Out
+    document.querySelectorAll(".art-card").forEach((card) => {
+      const raw = (card.textContent || "").toLowerCase();
+      const stockAttr = (card.dataset.stock || "").trim();
+      const isOut =
+        stockAttr === "0" ||
+        raw.includes("out of stock") ||
+        raw.includes("sold out") ||
+        raw.includes("stock: 0");
+
+      if (isOut && !card.classList.contains("is-sold-out")) {
+        card.classList.add("is-sold-out");
+        const imgWrap = card.querySelector(".img-wrapper");
+        if (imgWrap && !imgWrap.querySelector(".sold-out-pill")) {
+          const pill = document.createElement("span");
+          pill.className = "sold-out-pill";
+          pill.textContent = "Sold Out • Next Slot";
+          imgWrap.appendChild(pill);
+        }
+        const btn = card.querySelector(".view-details-btn");
+        if (btn) btn.textContent = "Next Slot Available";
+      }
+    });
+
+    // 2. Disable/gray out Morning slot in checkout once MORNING_CUTOFF_HOUR passes
+    const now = new Date();
+    if (now.getHours() < MORNING_CUTOFF_HOUR) return;
+
+    const checkoutRoot = document.getElementById("checkoutModal") || document.body;
+    checkoutRoot.querySelectorAll("option, label, input[type='radio']").forEach((el) => {
+      const labelText = (el.textContent || el.value || "").toLowerCase();
+      if (!labelText.includes("morning")) return;
+      if (labelText.includes("morning / evening") || labelText.includes("morning & evening")) return;
+
+      if (el.tagName === "OPTION") {
+        el.disabled = true;
+        if (!el.textContent.includes("Closed")) {
+          el.textContent = `${el.textContent.trim()} (Closed for today — book Evening)`;
+        }
+        if (el.selected && el.parentElement) {
+          const eveningOpt = Array.from(el.parentElement.options).find((o) => !o.disabled);
+          if (eveningOpt) el.parentElement.value = eveningOpt.value;
+        }
+      } else if (el.tagName === "INPUT") {
+        el.disabled = true;
+        if (el.checked) {
+          el.checked = false;
+          const fallback = checkoutRoot.querySelector(`input[name="${el.name}"]:not(:disabled)`);
+          if (fallback) {
+            fallback.checked = true;
+            fallback.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        }
+      } else {
+        el.style.opacity = "0.5";
+        el.style.pointerEvents = "none";
+      }
+    });
+  }
+
+  setInterval(syncStockAndMorningCutoff, 300);
+})();
