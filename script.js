@@ -1611,15 +1611,9 @@ setInterval(removeCardAmalapuramAndSlots, 250);
   const MORNING_CUTOFF_HOUR = 8; // Morning slot closes after 8:00 AM
   const LOCAL_STOCK_CACHE_KEY = "intibutta_admin_sold_out_map";
 
-  function getScriptEndpoint() {
-    return (
-      window.SCRIPT_URL ||
-      window.WEB_APP_URL ||
-      window.APPS_SCRIPT_URL ||
-      (typeof SCRIPT_URL !== "undefined" ? SCRIPT_URL : "") ||
-      (typeof WEB_APP_URL !== "undefined" ? WEB_APP_URL : "")
-    );
-  }
+ function getScriptEndpoint() {
+  return typeof GOOGLE_SHEET_WEBHOOK_URL !== "undefined" ? GOOGLE_SHEET_WEBHOOK_URL : "";
+}
 
   function getSoldOutMap() {
     try {
@@ -1796,43 +1790,4 @@ setInterval(removeCardAmalapuramAndSlots, 250);
   }
 
   setInterval(syncStorefrontStockAndCutoff, 350);
-})();
-
-    // 2. Disable/gray out Morning slot in checkout once MORNING_CUTOFF_HOUR passes
-    const now = new Date();
-    if (now.getHours() < MORNING_CUTOFF_HOUR) return;
-
-    const checkoutRoot = document.getElementById("checkoutModal") || document.body;
-    checkoutRoot.querySelectorAll("option, label, input[type='radio']").forEach((el) => {
-      const labelText = (el.textContent || el.value || "").toLowerCase();
-      if (!labelText.includes("morning")) return;
-      if (labelText.includes("morning / evening") || labelText.includes("morning & evening")) return;
-
-      if (el.tagName === "OPTION") {
-        el.disabled = true;
-        if (!el.textContent.includes("Closed")) {
-          el.textContent = `${el.textContent.trim()} (Closed for today — book Evening)`;
-        }
-        if (el.selected && el.parentElement) {
-          const eveningOpt = Array.from(el.parentElement.options).find((o) => !o.disabled);
-          if (eveningOpt) el.parentElement.value = eveningOpt.value;
-        }
-      } else if (el.tagName === "INPUT") {
-        el.disabled = true;
-        if (el.checked) {
-          el.checked = false;
-          const fallback = checkoutRoot.querySelector(`input[name="${el.name}"]:not(:disabled)`);
-          if (fallback) {
-            fallback.checked = true;
-            fallback.dispatchEvent(new Event("change", { bubbles: true }));
-          }
-        }
-      } else {
-        el.style.opacity = "0.5";
-        el.style.pointerEvents = "none";
-      }
-    });
-  }
-
-  setInterval(syncStockAndMorningCutoff, 300);
 })();
