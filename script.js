@@ -1791,3 +1791,132 @@ setInterval(removeCardAmalapuramAndSlots, 250);
 
   setInterval(syncStorefrontStockAndCutoff, 350);
 })();
+/* ==========================================================================
+   ZERO-CODE REBRANDING ENGINE (READS Store_Config TAB FROM GOOGLE SHEET)
+   ========================================================================== */
+(function initZeroCodeStoreConfig() {
+  const CONFIG_CACHE_KEY = "intibutta_store_config_v1";
+
+  function applyStoreConfigToPage(cfg) {
+    if (!cfg || typeof cfg !== "object") return;
+
+    // 1. Store Name, Telugu Subtitle & Page Title
+    if (cfg.storeName) {
+      const name = String(cfg.storeName).trim();
+      document.title = `${name} — Fresh Daily Market`;
+      document.querySelectorAll(".brand-title-large, [data-i18n='brandTitle']").forEach((el) => {
+        el.textContent = name;
+      });
+      if (typeof I18N_DICT !== "undefined") {
+        I18N_DICT.en.brandTitle = name;
+        I18N_DICT.en.pwaTitle = `Install ${name} App`;
+      }
+      window.DYNAMIC_UPI_NAME = String(cfg.upiName || name).trim();
+    }
+
+    if (cfg.teluguSubtitle) {
+      const sub = String(cfg.teluguSubtitle).trim();
+      document.querySelectorAll(".brand-tagline-sub, [data-i18n='brandTagline']").forEach((el) => {
+        el.textContent = sub;
+      });
+      if (typeof I18N_DICT !== "undefined") {
+        I18N_DICT.en.brandTagline = sub;
+      }
+    }
+
+    // 2. Store Logo URL
+    if (cfg.logoUrl) {
+      const logo = String(cfg.logoUrl).trim();
+      document.querySelectorAll(".brand-logo-img").forEach((img) => {
+        if (img.src !== logo) img.src = logo;
+      });
+    }
+
+    // 3. WhatsApp Number & UPI ID
+    if (cfg.whatsappNumber) {
+      const wa = String(cfg.whatsappNumber).replace(/[^0-9]/g, "");
+      if (wa) {
+        window.DYNAMIC_WHATSAPP_NUMBER = wa;
+        document.querySelectorAll("a[href*='wa.me/']").forEach((a) => {
+          a.href = a.href.replace(/wa\.me\/[0-9]+/, `wa.me/${wa}`);
+        });
+      }
+    }
+
+    if (cfg.upiId) {
+      window.DYNAMIC_UPI_ID = String(cfg.upiId).trim();
+    }
+
+    // 4. Delivery Pincodes, Area Fees & Free-Delivery Threshold
+    if (cfg.allowedPincodes) {
+      const pins = String(cfg.allowedPincodes)
+        .split(",")
+        .map((p) => p.trim())
+        .filter(Boolean);
+      if (pins.length > 0 && typeof AMALAPURAM_LOCAL_PINCODES !== "undefined") {
+        AMALAPURAM_LOCAL_PINCODES.length = 0;
+        pins.forEach((p) => AMALAPURAM_LOCAL_PINCODES.push(p));
+      }
+    }
+
+    const zoneSelect = document.getElementById("deliveryZoneSelect");
+    if (zoneSelect && (cfg.townFee !== undefined || cfg.villageFee !== undefined)) {
+      const townFee = Number(cfg.townFee ?? 25);
+      const villageFee = Number(cfg.villageFee ?? 40);
+      const city = String(cfg.cityLocation || "Local").trim();
+      Array.from(zoneSelect.options).forEach((opt) => {
+        if (opt.value === "25" || opt.dataset.zone === "town") {
+          opt.dataset.zone = "town";
+          opt.value = String(townFee);
+          opt.textContent = `🛵 ${city} Town — +₹${townFee}`;
+        } else if (opt.value === "40" || opt.dataset.zone === "village") {
+          opt.dataset.zone = "village";
+          opt.value = String(villageFee);
+          opt.textContent = `🏍️ Nearby Villages — +₹${villageFee}`;
+        }
+      });
+    }
+
+    if (cfg.freeDeliveryThreshold !== undefined && cfg.freeDeliveryThreshold !== "") {
+      const threshold = Number(cfg.freeDeliveryThreshold) || 299;
+      localStorage.setItem("intibutta_delivery_rule", JSON.stringify({ enabled: true, threshold }));
+    }
+
+    // 5. Morning & Evening Slot Timings
+    if (cfg.morningSlot) {
+      const mSlot = `🌅 Morning Slot (${String(cfg.morningSlot).trim()})`;
+      document.querySelectorAll("[data-i18n='morningSlotTitle'], [data-i18n='coSlotMorning']").forEach((el) => {
+        el.textContent = mSlot;
+      });
+    }
+
+    if (cfg.eveningSlot) {
+      const eSlot = `🌆 Evening Slot (${String(cfg.eveningSlot).trim()})`;
+      document.querySelectorAll("[data-i18n='eveningSlotTitle'], [data-i18n='coSlotEvening']").forEach((el) => {
+        el.textContent = eSlot;
+      });
+    }
+  }
+
+  // Apply cached config immediately on load so there is zero flash of old branding
+  try {
+    const cached = JSON.parse(localStorage.getItem(CONFIG_CACHE_KEY) || "null");
+    if (cached) applyStoreConfigToPage(cached);
+  } catch (_) {}
+
+  // Fetch latest Store_Config from Google Sheet Web App
+  async function fetchLiveStoreConfig() {
+    const url = typeof GOOGLE_SHEET_WEBHOOK_URL !== "undefined" ? GOOGLE_SHEET_WEBHOOK_URL : "";
+    if (!url) return;
+    try {
+      const res = await fetch(`${url}?action=getConfig&t=${Date.now()}`);
+      const data = await res.json();
+      if (data && data.storeConfig) {
+        localStorage.setItem(CONFIG_CACHE_KEY, JSON.stringify(data.storeConfig));
+        applyStoreConfigToPage(data.storeConfig);
+      }
+    } catch (_) {}
+  }
+
+  fetchLiveStoreConfig();
+})();
