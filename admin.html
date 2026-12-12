@@ -360,51 +360,26 @@
       </form>
     </div>
 
-    <div class="table-container" id="quickPriceStockSection" style="border-left: 5px solid #15803d;">
-  <h3 style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #1e293b; margin-bottom: 6px;">
-    ⚡ One-Click Daily Price &amp; Stock Quick-Edit
-  </h3>
-  <p style="color: #64748b; font-size: 0.85rem; margin-bottom: 14px;">
-    Change today's price and click <strong>Save</strong>, or click <strong>In Stock / Sold Out</strong> to toggle availability immediately.
-  </p>
-  <div style="overflow-x: auto;">
-    <table>
-      <thead>
-        <tr>
-          <th>Item</th>
-          <th>Today's Price (₹)</th>
-          <th>Stock Status</th>
-        </tr>
-      </thead>
-      <tbody id="quickPriceStockTbody"></tbody>
-    </table>
-  </div>
-</div>
-
-    <!-- 3. Current Market Inventory Table -->
-    <div class="table-container">
-      <div class="table-toolbar" style="margin-bottom: 12px;">
-        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #1e293b;">
-          📋 Today's Active INTIBUTTA Catalog
-        </h3>
-        <button type="button" onclick="restoreSampleProductsToSheet()" class="btn" style="background: #f0fdf4; color: #15803d; border: 1.5px solid #86efac;">
-          🌱 Load 9 Sample Products &amp; Sync Sheet
-        </button>
+    <!-- Category-Grouped Quick-Edit & Active Catalog -->
+    <div class="table-container" id="categoryCatalogSection" style="border-left: 5px solid #15803d;">
+      <div class="table-toolbar">
+        <div>
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #1e293b;">
+            🗂️ Market Catalog &amp; Daily Price / Stock Quick-Edit (By Category)
+          </h3>
+          <p style="color: #64748b; font-size: 0.85rem;">
+            Tap a category below to expand its items, update today's price, toggle In Stock / Sold Out, or edit full details.
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <input type="text" id="adminCatalogSearchInput" class="search-input" placeholder="🔍 Search item across categories..." style="min-width: 220px;" />
+          <button type="button" onclick="restoreSampleProductsToSheet()" class="btn" style="background: #f0fdf4; color: #15803d; border: 1.5px solid #86efac;">
+            🌱 Load 9 Sample Products &amp; Sync Sheet
+          </button>
+        </div>
       </div>
-      <table id="artworksTable">
-        <thead>
-          <tr>
-            <th>Photo</th>
-            <th>Item Name</th>
-            <th>Department</th>
-            <th>MRP</th>
-            <th>Selling Price</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="artworksTbody"></tbody>
-      </table>
+
+      <div id="adminCategoryAccordions" style="display: flex; flex-direction: column; gap: 10px;"></div>
     </div>
 
     <!-- 4. Free Amalapuram Delivery Rule & Promo Settings -->
@@ -778,7 +753,6 @@
       adminContent.style.display = "block";
       loadAdminDashboard();
       loadArtworksTable();
-      renderQuickPriceStockTable();
       loadAdminReviewsTable();
       loadAdminPromoSettings();
       loadAdminDeliveryRule();
@@ -925,89 +899,138 @@
       return list;
     }
 
+    let openAdminCategories = {};
+
+    function toggleAdminCategory(catKey) {
+      openAdminCategories[catKey] = !openAdminCategories[catKey];
+      loadArtworksTable();
+    }
+
     function loadArtworksTable() {
       const products = getArtworks();
-      const tbody = document.getElementById("artworksTbody");
+      const container = document.getElementById("adminCategoryAccordions");
       document.getElementById("totalArtworksCount").textContent = products.length;
-      tbody.innerHTML = "";
+      if (!container) return;
 
-      products.forEach((prod, index) => {
-        const tr = document.createElement("tr");
-        const img = (prod.images && prod.images[0]) || "images/logo1.png?v=2";
-        tr.innerHTML = `
-          <td><img src="${img}" class="admin-art-thumb" onerror="this.src='images/logo1.png?v=2'"></td>
-          <td><strong>${prod.title}</strong>${prod.titleTe ? `<br><small style="color:#15803d;">${prod.titleTe}</small>` : ""}</td>
-          <td>${prod.mainCategoryName || prod.mainCategory}</td>
-          <td style="text-decoration:line-through; color:#94a3b8;">${prod.originalPrice}</td>
-          <td style="color:#15803d; font-weight:700;">${prod.discountPrice}</td>
-          <td>${prod.inStock === false ? "🚫 Sold Out" : "🟢 In Stock"}</td>
-          <td>
-            <div class="actions-cell">
-              <button class="btn-edit" onclick="startEditArtwork(${index})">Edit Rate</button>
-              <button class="btn-delete" onclick="deleteArtwork(${index})">Remove</button>
-            </div>
-          </td>
+      const query = (document.getElementById("adminCatalogSearchInput")?.value || "").trim().toLowerCase();
+      container.innerHTML = "";
+
+      const categoryDefs = [
+        { key: "vegetables", label: "🥬 Fresh Vegetables & Leafy Greens" },
+        { key: "fruits", label: "🍎 Fresh Fruits" },
+        { key: "meat", label: "🍗 Fresh Meat & Seafood" },
+        { key: "groceries", label: "🛒 Daily Groceries & Staples" }
+      ];
+
+      categoryDefs.forEach((cat) => {
+        const matched = products
+          .map((prod, idx) => ({ prod, idx }))
+          .filter(({ prod }) => {
+            const matchesCat = (prod.mainCategory || "vegetables").toLowerCase() === cat.key;
+            if (!matchesCat) return false;
+            if (!query) return true;
+            return `${prod.title} ${prod.titleTe || ""} ${prod.subCategoryName || ""}`.toLowerCase().includes(query);
+          });
+
+        const isExpanded = query.length > 0 ? matched.length > 0 : !!openAdminCategories[cat.key];
+        const soldOutCount = matched.filter(({ prod }) => prod.inStock === false).length;
+
+        const rowsHtml = matched.length === 0
+          ? `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:16px;">No items in this category yet.</td></tr>`
+          : matched.map(({ prod, idx }) => {
+              const priceNum = parseInt(String(prod.discountPrice || "0").replace(/[^0-9]/g, ""), 10) || 0;
+              const isSoldOut = prod.inStock === false;
+              const img = (prod.images && prod.images[0]) || "images/logo1.png?v=2";
+              return `
+                <tr>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <img src="${img}" class="admin-art-thumb" onerror="this.src='images/logo1.png?v=2'">
+                      <div>
+                        <strong>${prod.title}</strong>
+                        ${prod.titleTe ? `<br><small style="color:#15803d;">${prod.titleTe}</small>` : ""}
+                      </div>
+                    </div>
+                  </td>
+                  <td style="text-decoration:line-through; color:#94a3b8;">${prod.originalPrice}</td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <span>₹</span>
+                      <input type="number" id="quickPriceInput_${idx}" value="${priceNum}" min="1" style="width:82px; padding:6px 8px;" />
+                      <button type="button" class="btn-edit" onclick="quickSavePrice(${idx})">Save</button>
+                    </div>
+                  </td>
+                  <td>
+                    <button type="button" onclick="quickToggleStock(${idx})" style="padding:6px 12px; border-radius:999px; border:none; font-weight:700; cursor:pointer; background:${isSoldOut ? "#fee2e2" : "#dcfce7"}; color:${isSoldOut ? "#b91c1c" : "#15803d"};">
+                      ${isSoldOut ? "Sold Out" : "In Stock"}
+                    </button>
+                  </td>
+                  <td>
+                    <div class="actions-cell">
+                      <button type="button" class="btn-edit" onclick="startEditArtwork(${idx})">Full Edit</button>
+                      <button type="button" class="btn-delete" onclick="deleteArtwork(${idx})">Remove</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join("");
+
+        const section = document.createElement("div");
+        section.style.cssText = "border: 1.5px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #ffffff;";
+        section.innerHTML = `
+          <button type="button" onclick="toggleAdminCategory('${cat.key}')" style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:13px 16px; background:${isExpanded ? "#f0fdf4" : "#f8fafc"}; border:none; cursor:pointer; text-align:left; font-size:0.95rem; font-weight:700; color:#1e293b;">
+            <span>${cat.label} <span style="color:#15803d; font-size:0.82rem;">(${matched.length} items${soldOutCount > 0 ? ` • ${soldOutCount} sold out` : ""})</span></span>
+            <span style="font-size:0.85rem; color:#475569;">${isExpanded ? "▲ Hide" : "▼ Open"}</span>
+          </button>
+          <div style="display:${isExpanded ? "block" : "none"}; overflow-x:auto; border-top:1px solid #e2e8f0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>MRP</th>
+                  <th>Today's Price (₹)</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
         `;
-        tbody.appendChild(tr);
+        container.appendChild(section);
       });
     }
 
-    function renderQuickPriceStockTable() {
-  const tbody = document.getElementById("quickPriceStockTbody");
-  if (!tbody) return;
-  const products = getArtworks();
-  tbody.innerHTML = "";
+    const adminCatalogSearchInput = document.getElementById("adminCatalogSearchInput");
+    if (adminCatalogSearchInput) {
+      adminCatalogSearchInput.addEventListener("input", loadArtworksTable);
+    }
 
-  products.forEach((prod, index) => {
-    const priceNum = parseInt(String(prod.discountPrice || "0").replace(/[^0-9]/g, ""), 10) || 0;
-    const isSoldOut = prod.inStock === false;
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td><strong>${prod.title}</strong></td>
-      <td>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span>₹</span>
-          <input type="number" id="quickPriceInput_${index}" value="${priceNum}" min="1" style="width:84px; padding:6px 8px;" />
-          <button type="button" class="btn-edit" onclick="quickSavePrice(${index})">Save</button>
-        </div>
-      </td>
-      <td>
-        <button type="button" onclick="quickToggleStock(${index})" style="padding:6px 12px; border-radius:999px; border:none; font-weight:700; cursor:pointer; background:${isSoldOut ? "#fee2e2" : "#dcfce7"}; color:${isSoldOut ? "#b91c1c" : "#15803d"};">
-          ${isSoldOut ? "Sold Out" : "In Stock"}
-        </button>
-      </td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
+    window.quickSavePrice = function(index) {
+      const products = getArtworks();
+      const item = products[index];
+      const input = document.getElementById(`quickPriceInput_${index}`);
+      if (!item || !input) return;
+      const newVal = parseInt(input.value, 10) || 0;
+      if (newVal <= 0) return;
 
-window.quickSavePrice = function(index) {
-  const products = getArtworks();
-  const item = products[index];
-  const input = document.getElementById(`quickPriceInput_${index}`);
-  if (!item || !input) return;
-  const newVal = parseInt(input.value, 10) || 0;
-  if (newVal <= 0) return;
+      item.discountPrice = `₹${newVal}`;
+      localStorage.setItem("intibutta_products", JSON.stringify(products));
+      pushProductsToGoogleSheet(products);
+      loadArtworksTable();
+      alert(`✅ Updated ${item.title} price to ₹${newVal}`);
+    };
 
-  item.discountPrice = `₹${newVal}`;
-  localStorage.setItem("intibutta_products", JSON.stringify(products));
-  pushProductsToGoogleSheet(products);
-  loadArtworksTable();
-  renderQuickPriceStockTable();
-  alert(`✅ Updated ${item.title} price to ₹${newVal}`);
-};
+    window.quickToggleStock = function(index) {
+      const products = getArtworks();
+      const item = products[index];
+      if (!item) return;
 
-window.quickToggleStock = function(index) {
-  const products = getArtworks();
-  const item = products[index];
-  if (!item) return;
-
-  item.inStock = item.inStock === false ? true : false;
-  localStorage.setItem("intibutta_products", JSON.stringify(products));
-  pushProductsToGoogleSheet(products);
-  loadArtworksTable();
-  renderQuickPriceStockTable();
-};
+      item.inStock = item.inStock === false ? true : false;
+      localStorage.setItem("intibutta_products", JSON.stringify(products));
+      pushProductsToGoogleSheet(products);
+      loadArtworksTable();
+    };
 
     window.startEditArtwork = function(index) {
       const item = getArtworks()[index];
