@@ -360,6 +360,27 @@
       </form>
     </div>
 
+    <div class="table-container" id="quickPriceStockSection" style="border-left: 5px solid #15803d;">
+  <h3 style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: #1e293b; margin-bottom: 6px;">
+    ⚡ One-Click Daily Price &amp; Stock Quick-Edit
+  </h3>
+  <p style="color: #64748b; font-size: 0.85rem; margin-bottom: 14px;">
+    Change today's price and click <strong>Save</strong>, or click <strong>In Stock / Sold Out</strong> to toggle availability immediately.
+  </p>
+  <div style="overflow-x: auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Today's Price (₹)</th>
+          <th>Stock Status</th>
+        </tr>
+      </thead>
+      <tbody id="quickPriceStockTbody"></tbody>
+    </table>
+  </div>
+</div>
+
     <!-- 3. Current Market Inventory Table -->
     <div class="table-container">
       <div class="table-toolbar" style="margin-bottom: 12px;">
@@ -757,6 +778,7 @@
       adminContent.style.display = "block";
       loadAdminDashboard();
       loadArtworksTable();
+      renderQuickPriceStockTable();
       loadAdminReviewsTable();
       loadAdminPromoSettings();
       loadAdminDeliveryRule();
@@ -929,6 +951,63 @@
         tbody.appendChild(tr);
       });
     }
+
+    function renderQuickPriceStockTable() {
+  const tbody = document.getElementById("quickPriceStockTbody");
+  if (!tbody) return;
+  const products = getArtworks();
+  tbody.innerHTML = "";
+
+  products.forEach((prod, index) => {
+    const priceNum = parseInt(String(prod.discountPrice || "0").replace(/[^0-9]/g, ""), 10) || 0;
+    const isSoldOut = prod.inStock === false;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><strong>${prod.title}</strong></td>
+      <td>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span>₹</span>
+          <input type="number" id="quickPriceInput_${index}" value="${priceNum}" min="1" style="width:84px; padding:6px 8px;" />
+          <button type="button" class="btn-edit" onclick="quickSavePrice(${index})">Save</button>
+        </div>
+      </td>
+      <td>
+        <button type="button" onclick="quickToggleStock(${index})" style="padding:6px 12px; border-radius:999px; border:none; font-weight:700; cursor:pointer; background:${isSoldOut ? "#fee2e2" : "#dcfce7"}; color:${isSoldOut ? "#b91c1c" : "#15803d"};">
+          ${isSoldOut ? "Sold Out" : "In Stock"}
+        </button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+window.quickSavePrice = function(index) {
+  const products = getArtworks();
+  const item = products[index];
+  const input = document.getElementById(`quickPriceInput_${index}`);
+  if (!item || !input) return;
+  const newVal = parseInt(input.value, 10) || 0;
+  if (newVal <= 0) return;
+
+  item.discountPrice = `₹${newVal}`;
+  localStorage.setItem("intibutta_products", JSON.stringify(products));
+  pushProductsToGoogleSheet(products);
+  loadArtworksTable();
+  renderQuickPriceStockTable();
+  alert(`✅ Updated ${item.title} price to ₹${newVal}`);
+};
+
+window.quickToggleStock = function(index) {
+  const products = getArtworks();
+  const item = products[index];
+  if (!item) return;
+
+  item.inStock = item.inStock === false ? true : false;
+  localStorage.setItem("intibutta_products", JSON.stringify(products));
+  pushProductsToGoogleSheet(products);
+  loadArtworksTable();
+  renderQuickPriceStockTable();
+};
 
     window.startEditArtwork = function(index) {
       const item = getArtworks()[index];
