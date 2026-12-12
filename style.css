@@ -1040,3 +1040,44 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+@keyframes ibRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.art-card {
+  animation: ibRiseIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.img-wrapper img {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.art-card:hover .img-wrapper img {
+  transform: scale(1.05);
+}
+
+.view-details-btn,
+.btn-primary,
+.category-bubble-card .bubble-avatar {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.view-details-btn:active,
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.modal-overlay.active .modal-box,
+#productModal.active .modal-box,
+#orderModal.active .modal-box,
+#checkoutModal.active .modal-box,
+#cartDrawerModal.active .modal-box {
+  animation: ibRiseIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
