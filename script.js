@@ -1348,6 +1348,79 @@ function renderReviews() {
   container.innerHTML = reviews.map(r => `<div style="background:#fff; padding:18px; border-radius:14px; border:1px solid #e2e8f0;"><div style="color:#f59e0b;">★★★★★</div><p style="font-size:0.88rem; margin:8px 0;">"${r.comment}"</p><strong>${r.author}</strong></div>`).join("");
 }
 
+const toggleReviewFormBtn = document.getElementById("toggleReviewFormBtn");
+const reviewSubmissionForm = document.getElementById("reviewSubmissionForm");
+const cancelReviewBtn = document.getElementById("cancelReviewBtn");
+const reviewStarValue = document.getElementById("reviewStarValue");
+
+if (toggleReviewFormBtn && reviewSubmissionForm) {
+  toggleReviewFormBtn.addEventListener("click", () => {
+    const isHidden = reviewSubmissionForm.style.display === "none" || !reviewSubmissionForm.style.display;
+    reviewSubmissionForm.style.display = isHidden ? "block" : "none";
+  });
+}
+
+if (cancelReviewBtn && reviewSubmissionForm) {
+  cancelReviewBtn.addEventListener("click", () => {
+    reviewSubmissionForm.style.display = "none";
+    reviewSubmissionForm.reset();
+    if (reviewStarValue) reviewStarValue.value = "5";
+    document.querySelectorAll("#starRatingPicker span").forEach((s) => {
+      s.style.color = "#f59e0b";
+    });
+  });
+}
+
+document.querySelectorAll("#starRatingPicker span").forEach((starEl) => {
+  starEl.addEventListener("click", () => {
+    const picked = parseInt(starEl.getAttribute("data-star") || "5", 10);
+    if (reviewStarValue) reviewStarValue.value = String(picked);
+    document.querySelectorAll("#starRatingPicker span").forEach((s) => {
+      const val = parseInt(s.getAttribute("data-star") || "5", 10);
+      s.style.color = val <= picked ? "#f59e0b" : "#cbd5e1";
+    });
+  });
+});
+
+if (reviewSubmissionForm) {
+  reviewSubmissionForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const author = (document.getElementById("reviewAuthor")?.value || "").trim();
+    const item = (document.getElementById("reviewItemPurchased")?.value || "").trim();
+    const comment = (document.getElementById("reviewComment")?.value || "").trim();
+    const stars = parseInt(reviewStarValue?.value || "5", 10) || 5;
+    if (!author || !comment) return;
+
+    const existing = JSON.parse(localStorage.getItem("intibutta_reviews") || "[]");
+    const newReview = {
+      author,
+      item: item || "INTIBUTTA Fresh Order",
+      comment,
+      stars,
+      date: new Date().toLocaleDateString("en-IN")
+    };
+    existing.unshift(newReview);
+    localStorage.setItem("intibutta_reviews", JSON.stringify(existing));
+
+    if (typeof GOOGLE_SHEET_WEBHOOK_URL !== "undefined" && GOOGLE_SHEET_WEBHOOK_URL) {
+      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "syncReviews", reviews: existing })
+      }).catch(() => {});
+    }
+
+    reviewSubmissionForm.reset();
+    reviewSubmissionForm.style.display = "none";
+    if (reviewStarValue) reviewStarValue.value = "5";
+    document.querySelectorAll("#starRatingPicker span").forEach((s) => {
+      s.style.color = "#f59e0b";
+    });
+    renderReviews();
+  });
+}
+
 if (document.getElementById("storeSearchInput")) {
   document.getElementById("storeSearchInput").addEventListener("input", (e) => {
     currentSearchQuery = e.target.value;
