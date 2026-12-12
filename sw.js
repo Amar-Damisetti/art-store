@@ -1,4 +1,4 @@
-const CACHE_NAME = "intibutta-pwa-v5";
+const CACHE_NAME = "intibutta-pwa-v7";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
