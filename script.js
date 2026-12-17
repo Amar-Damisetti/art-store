@@ -2141,3 +2141,156 @@ setInterval(removeCardAmalapuramAndSlots, 250);
 
   fetchLiveStoreConfig();
 })();
+/* ==========================================================================
+   INTIBUTTA — REPEAT-CUSTOMER AUTO-FILL (localStorage)
+   Saves Name, Phone, Amalapuram Locality/Address, Pincode & Delivery Slot
+   ========================================================================== */
+(function initRepeatCustomerAutofill() {
+  const PROFILE_KEY = "intibutta_customer_profile";
+
+  function getSavedProfile() {
+    try {
+      return JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function findCheckoutFields(root = document) {
+    const scope =
+      root.querySelector("#orderModal.active, #checkoutModal.active, #cartDrawerModal.active") ||
+      root.querySelector("#orderModal, #checkoutModal, #cartDrawerModal") ||
+      root;
+
+    const nameEl =
+      scope.querySelector("#custName, #customerName, #orderName, #buyerName, input[name*='name' i], input[placeholder*='Name' i], input[placeholder*='పేరు' i]");
+    const phoneEl =
+      scope.querySelector("#custPhone, #customerPhone, #orderPhone, #buyerPhone, input[type='tel'], input[name*='phone' i], input[name*='mobile' i], input[placeholder*='Phone' i], input[placeholder*='Mobile' i], input[placeholder*='ఫోన్' i]");
+    const localityEl =
+      scope.querySelector("#custLocality, #locality, #area, #village, select[name*='locality' i], select[name*='area' i], input[name*='locality' i]");
+    const addressEl =
+      scope.querySelector("#custAddress, #customerAddress, #orderAddress, #address, textarea[name*='address' i], input[name*='address' i], textarea[placeholder*='Address' i], input[placeholder*='Address' i], textarea[placeholder*='చిరునామా' i]");
+    const pincodeEl =
+      scope.querySelector("#custPincode, #pincode, #zip, input[name*='pin' i], input[placeholder*='Pincode' i], input[placeholder*='533201' i]");
+    const slotEl =
+      scope.querySelector("#deliverySlot, #orderSlot, #slotSelect, select[name*='slot' i], select[id*='slot' i]");
+    const slotRadioEl =
+      scope.querySelector("input[type='radio'][name*='slot' i]:checked");
+
+    return { nameEl, phoneEl, localityEl, addressEl, pincodeEl, slotEl, slotRadioEl, scope };
+  }
+
+  function saveCustomerProfile() {
+    const { nameEl, phoneEl, localityEl, addressEl, pincodeEl, slotEl, slotRadioEl } = findCheckoutFields();
+    const existing = getSavedProfile() || {};
+
+    const name = (nameEl?.value || existing.name || "").trim();
+    const phone = (phoneEl?.value || existing.phone || "").trim();
+    const locality = (localityEl?.value || existing.locality || "").trim();
+    const address = (addressEl?.value || existing.address || "").trim();
+    const pincode = (pincodeEl?.value || existing.pincode || "").trim();
+    const slot = (slotEl?.value || slotRadioEl?.value || existing.slot || "").trim();
+
+    if (!name && !phone && !address && !locality) return;
+
+    localStorage.setItem(
+      PROFILE_KEY,
+      JSON.stringify({
+        name,
+        phone,
+        locality,
+        address,
+        pincode,
+        slot,
+        updatedAt: new Date().toISOString()
+      })
+    );
+  }
+
+  function applySavedCustomerProfile() {
+    const saved = getSavedProfile();
+    if (!saved) return;
+
+    const { nameEl, phoneEl, localityEl, addressEl, pincodeEl, slotEl, scope } = findCheckoutFields();
+
+    if (nameEl && !nameEl.value && saved.name) {
+      nameEl.value = saved.name;
+      nameEl.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (phoneEl && !phoneEl.value && saved.phone) {
+      phoneEl.value = saved.phone;
+      phoneEl.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (localityEl && saved.locality) {
+      const hasOption =
+        localityEl.tagName !== "SELECT" ||
+        Array.from(localityEl.options).some((opt) => opt.value === saved.locality);
+      if (hasOption) {
+        localityEl.value = saved.locality;
+        localityEl.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+    if (addressEl && !addressEl.value && saved.address) {
+      addressEl.value = saved.address;
+      addressEl.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (pincodeEl && !pincodeEl.value && saved.pincode) {
+      pincodeEl.value = saved.pincode;
+      pincodeEl.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (slotEl && saved.slot) {
+      const hasSlot = Array.from(slotEl.options).some((opt) => opt.value === saved.slot);
+      if (hasSlot) {
+        slotEl.value = saved.slot;
+        slotEl.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    } else if (saved.slot) {
+      const matchingRadio = scope.querySelector(
+        `input[type="radio"][name*="slot" i][value="${CSS.escape(saved.slot)}"]`
+      );
+      if (matchingRadio && !matchingRadio.checked) {
+        matchingRadio.checked = true;
+        matchingRadio.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+  }
+
+  // Save whenever any form submits or an order/WhatsApp/UPI confirm button is clicked
+  document.addEventListener("submit", () => saveCustomerProfile(), true);
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      const btn = e.target.closest("button, a");
+      if (!btn) return;
+      const label = (btn.textContent || "").toLowerCase();
+      if (
+        label.includes("place order") ||
+        label.includes("confirm order") ||
+        label.includes("whatsapp") ||
+        label.includes("upi") ||
+        label.includes("ఆర్డర్")
+      ) {
+        saveCustomerProfile();
+      }
+      // Re-run autofill shortly after opening any product/order/cart modal
+      setTimeout(applySavedCustomerProfile, 120);
+      setTimeout(applySavedCustomerProfile, 350);
+    },
+    true
+  );
+
+  // Also watch for modals opening dynamically
+  const observer = new MutationObserver(() => {
+    applySavedCustomerProfile();
+  });
+
+  if (document.body) {
+    observer.observe(document.body, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ["class", "style"]
+    });
+    applySavedCustomerProfile();
+  }
+})();
