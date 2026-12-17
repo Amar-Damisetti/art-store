@@ -1232,3 +1232,15 @@ body {
     animation: none !important;
   }
 }
+/* Hide location & morning/evening slot badges inside product cards in BOTH English & Telugu */
+.art-card .location-pill-badge,
+.art-card .delivery-slot-pill,
+.art-card .delivery-meta-strip,
+.art-card .slot-location-row,
+.art-card [class*="location"],
+.art-card [class*="slot"],
+.art-card [class*="delivery"],
+.art-card .art-info > div:has(span[style*="15803d"]),
+.art-card .art-info > div:has(span[style*="ea580c"]) {
+  display: none !important;
+}
