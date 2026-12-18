@@ -1277,4 +1277,15 @@ body {
     margin: 0 auto;
   }
 }
-
+/* Hide floating WhatsApp button on home page (desktop & mobile) */
+.whatsapp-float,
+.whatsapp-fab,
+.floating-whatsapp,
+#whatsappFloat,
+#whatsappBtn,
+a[href*="wa.me"],
+a[href*="api.whatsapp.com"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
