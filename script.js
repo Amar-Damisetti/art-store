@@ -2294,3 +2294,106 @@ setInterval(removeCardAmalapuramAndSlots, 250);
     applySavedCustomerProfile();
   }
 })();
+/* ==========================================================================
+   INTIBUTTA — TRACK ORDER POPUP CONTROLLER (DESKTOP & MOBILE)
+   ========================================================================== */
+(function initTrackOrderPopup() {
+  function setupTrackPopup() {
+    const existingTrackBox =
+      document.querySelector("#trackOrderSection, #trackSection, #orderTrackSection, #track-order, .track-order-section");
+
+    if (!existingTrackBox || document.getElementById("trackPopupBackdrop")) return;
+
+    // Create backdrop + clean modal shell
+    const backdrop = document.createElement("div");
+    backdrop.id = "trackPopupBackdrop";
+    backdrop.className = "track-popup-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+
+    const card = document.createElement("div");
+    card.className = "track-popup-card";
+
+    card.innerHTML = `
+      <div class="track-popup-header">
+        <div class="track-popup-title-wrap">
+          <div class="track-popup-icon">📦</div>
+          <div>
+            <h3 class="track-popup-title">Track Your Order</h3>
+            <p class="track-popup-subtitle">Enter your Order ID or mobile number for live status</p>
+          </div>
+        </div>
+        <button type="button" class="track-popup-close" id="closeTrackPopupBtn" aria-label="Close">&times;</button>
+      </div>
+    `;
+
+    // Move existing track order form/results inside the modal card
+    existingTrackBox.style.display = "block";
+    existingTrackBox.style.margin = "0";
+    existingTrackBox.style.padding = "0";
+    existingTrackBox.style.boxShadow = "none";
+    existingTrackBox.style.border = "none";
+    existingTrackBox.style.maxWidth = "100%";
+
+    card.appendChild(existingTrackBox);
+    backdrop.appendChild(card);
+    document.body.appendChild(backdrop);
+
+    function openTrackPopup(e) {
+      if (e) e.preventDefault();
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      const input = card.querySelector("input");
+      if (input) setTimeout(() => input.focus(), 100);
+    }
+
+    function closeTrackPopup() {
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Close on X button, backdrop click, or Escape key
+    document.getElementById("closeTrackPopupBtn").addEventListener("click", closeTrackPopup);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeTrackPopup();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && backdrop.classList.contains("open")) closeTrackPopup();
+    });
+
+    // Intercept both Track Order triggers (top bar + beside Shop Today's Market)
+    document.addEventListener(
+      "click",
+      (e) => {
+        const trigger = e.target.closest("a, button");
+        if (!trigger || backdrop.contains(trigger)) return;
+
+        const text = (trigger.textContent || "").toLowerCase();
+        const href = (trigger.getAttribute("href") || "").toLowerCase();
+        const onclick = (trigger.getAttribute("onclick") || "").toLowerCase();
+
+        if (
+          text.includes("track order") ||
+          text.includes("ఆర్డర్ ట్రాక్") ||
+          href.includes("track") ||
+          onclick.includes("track")
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          openTrackPopup();
+        }
+      },
+      true
+    );
+
+    // Expose globally in case inline onclick="openTrackOrder()" is used
+    window.openTrackOrderPopup = openTrackPopup;
+    window.closeTrackOrderPopup = closeTrackPopup;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupTrackPopup);
+  } else {
+    setupTrackPopup();
+  }
+})();
