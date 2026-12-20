@@ -1231,6 +1231,7 @@
       if (!orders[idx]) return;
       orders[idx].status = newStatus;
       localStorage.setItem("intibutta_orders", JSON.stringify(orders));
+      localStorage.setItem("intibutta_status_ping", String(Date.now()));
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "application/json" },

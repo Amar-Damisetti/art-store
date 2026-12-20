@@ -2295,14 +2295,107 @@ setInterval(removeCardAmalapuramAndSlots, 250);
   }
 })();
 /* ==========================================================================
-   INTIBUTTA — WORKING TRACK ORDER POPUP (INPUT + BUTTON + RESULTS)
+   INTIBUTTA — LIVE-SYNCED TRACK ORDER POPUP + BUTTON ANIMATION
    ========================================================================== */
 (function initTrackOrderPopup() {
-  const API_URL =
-    window.APPS_SCRIPT_URL ||
-    window.SCRIPT_URL ||
-    window.GOOGLE_SCRIPT_URL ||
-    "";
+  // Paste your Google Apps Script /exec URL here if not already on window
+  const FALLBACK_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHfZ1iBj5eNPNeZi_hBTSLijoKjAnsFTbd0m54dS5fFxYAhYDdD9M2w4ezQJjI5vFVUg/exec";
+
+  function getApiUrl() {
+    return (
+      window.APPS_SCRIPT_URL ||
+      window.SCRIPT_URL ||
+      window.GOOGLE_SCRIPT_URL ||
+      window.API_URL ||
+      FALLBACK_APPS_SCRIPT_URL ||
+      ""
+    );
+  }
+
+  let livePollTimer = null;
+  let lastTrackedQuery = "";
+  let lastRenderedStatus = "";
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderOrderCard(ord, fallbackQuery) {
+    const id = ord.id || ord.orderId || ord.OrderID || ord["Order ID"] || fallbackQuery;
+    const status = ord.status || ord.Status || ord.orderStatus || "Confirmed";
+    const slot = ord.slot || ord.Slot || ord.deliverySlot || "";
+    const total = ord.total || ord.Total || ord.amount || "";
+
+    return `
+      <div class="track-status-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:0.76rem;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:0.4px;">
+            <span class="track-live-dot"></span>Live Order Status
+          </span>
+          <span style="font-size:0.78rem;color:#475569;font-weight:600;">#${escapeHtml(id)}</span>
+        </div>
+        <div style="font-size:1.12rem;font-weight:800;color:#0f172a;margin-bottom:4px;">
+          ${escapeHtml(status)}
+        </div>
+        ${slot ? `<div style="font-size:0.84rem;color:#334155;">Slot: <strong>${escapeHtml(slot)}</strong></div>` : ""}
+        ${total ? `<div style="font-size:0.84rem;color:#334155;">Total: <strong>₹${escapeHtml(total)}</strong></div>` : ""}
+      </div>
+    `;
+  }
+
+  async function lookupOrderEverywhere(query) {
+    const clean = query.trim().toLowerCase();
+    const apiUrl = getApiUrl();
+
+    // 1. Fetch fresh orders list or single order from Google Apps Script (with cache-busting timestamp)
+    if (apiUrl) {
+      try {
+        const sep = apiUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${apiUrl}${sep}action=getOrders&t=${Date.now()}`, {
+          cache: "no-store"
+        });
+        const data = await res.json();
+        const list = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.orders)
+          ? data.orders
+          : Array.isArray(data?.data)
+          ? data.data
+          : data?.order
+          ? [data.order]
+          : [];
+
+        const match = list.find((o) => {
+          const oid = String(o.id || o.orderId || o.OrderID || o["Order ID"] || "").trim().toLowerCase();
+          const ph = String(o.phone || o.mobile || o.Phone || o.Mobile || "").trim().toLowerCase();
+          return oid === clean || (clean.length >= 6 && ph.includes(clean));
+        });
+
+        if (match) return match;
+      } catch (_) {}
+    }
+
+    // 2. Check all localStorage keys (instant sync when admin is open in another tab)
+    for (const key of ["intibutta_orders", "orders", "admin_orders"]) {
+      try {
+        const arr = JSON.parse(localStorage.getItem(key) || "[]");
+        if (Array.isArray(arr)) {
+          const match = arr.find((o) => {
+            const oid = String(o.id || o.orderId || o.OrderID || "").trim().toLowerCase();
+            const ph = String(o.phone || o.mobile || o.Phone || "").trim().toLowerCase();
+            return oid === clean || (clean.length >= 6 && ph.includes(clean));
+          });
+          if (match) return match;
+        }
+      } catch (_) {}
+    }
+
+    return null;
+  }
 
   function ensurePopupExists() {
     if (document.getElementById("trackPopupBackdrop")) {
@@ -2348,12 +2441,84 @@ setInterval(removeCardAmalapuramAndSlots, 250);
     const closeBtn = document.getElementById("closeTrackPopupBtn");
     const form = document.getElementById("intibuttaTrackForm");
     const input = document.getElementById("intibuttaTrackInput");
+    const submitBtn = document.getElementById("intibuttaTrackSubmit");
     const resultBox = document.getElementById("intibuttaTrackResult");
+
+    function stopLivePolling() {
+      if (livePollTimer) {
+        clearInterval(livePollTimer);
+        livePollTimer = null;
+      }
+    }
 
     function closePopup() {
       backdrop.classList.remove("open");
       document.body.style.overflow = "";
+      stopLivePolling();
     }
+
+    async function runTrackLookup(query, isSilentRefresh = false) {
+      if (!isSilentRefresh) {
+        submitBtn.classList.add("is-tracking");
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span class="track-spinner"></span>Checking Live Status...`;
+      }
+
+      const found = await lookupOrderEverywhere(query);
+
+      if (!isSilentRefresh) {
+        submitBtn.classList.remove("is-tracking");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `Track Order →`;
+      }
+
+      if (found) {
+        const currentStatus = String(found.status || found.Status || found.orderStatus || "");
+        if (!isSilentRefresh || currentStatus !== lastRenderedStatus) {
+          lastRenderedStatus = currentStatus;
+          resultBox.innerHTML = renderOrderCard(found, query);
+        }
+      } else if (!isSilentRefresh) {
+        lastRenderedStatus = "";
+        resultBox.innerHTML = `
+          <div style="padding:12px;border-radius:12px;background:#fefce8;border:1px solid #fef08a;color:#854d0e;">
+            No order found for <strong>${escapeHtml(query)}</strong>. Please check the Order ID and try again.
+          </div>
+        `;
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const query = (input.value || "").trim();
+      if (!query) {
+        input.focus();
+        return;
+      }
+      lastTrackedQuery = query;
+      lastRenderedStatus = "";
+      stopLivePolling();
+
+      await runTrackLookup(query, false);
+
+      // Keep checking every 2 seconds while popup stays open so admin updates appear right away
+      livePollTimer = setInterval(() => {
+        if (backdrop.classList.contains("open") && lastTrackedQuery) {
+          runTrackLookup(lastTrackedQuery, true);
+        }
+      }, 2000);
+    });
+
+    // Instant cross-tab update when admin.html updates localStorage on the same browser
+    window.addEventListener("storage", (e) => {
+      if (
+        backdrop.classList.contains("open") &&
+        lastTrackedQuery &&
+        (e.key === "intibutta_orders" || e.key === "orders" || e.key === "intibutta_status_ping")
+      ) {
+        runTrackLookup(lastTrackedQuery, true);
+      }
+    });
 
     closeBtn.addEventListener("click", closePopup);
     backdrop.addEventListener("click", (e) => {
@@ -2363,92 +2528,7 @@ setInterval(removeCardAmalapuramAndSlots, 250);
       if (e.key === "Escape" && backdrop.classList.contains("open")) closePopup();
     });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const query = (input.value || "").trim();
-      if (!query) {
-        input.focus();
-        return;
-      }
-
-      resultBox.innerHTML = `<div style="padding:10px;border-radius:10px;background:#f8fafc;">Searching for <strong>${escapeHtml(query)}</strong>...</div>`;
-
-      // 1. Try any existing global tracker function if your app defines one
-      const existingFn =
-        window.trackOrderByQuery ||
-        window.lookupOrder ||
-        window.fetchOrderStatus;
-
-      if (typeof existingFn === "function") {
-        try {
-          const out = await existingFn(query);
-          if (out) {
-            resultBox.innerHTML = typeof out === "string"
-              ? out
-              : `<div style="padding:12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;">${escapeHtml(JSON.stringify(out))}</div>`;
-            return;
-          }
-        } catch (_) {}
-      }
-
-      // 2. Try Apps Script endpoint if configured on window
-      if (API_URL) {
-        try {
-          const sep = API_URL.includes("?") ? "&" : "?";
-          const res = await fetch(`${API_URL}${sep}action=track&query=${encodeURIComponent(query)}`);
-          const data = await res.json();
-          if (data && (data.order || data.status || data.found)) {
-            const ord = data.order || data;
-            resultBox.innerHTML = `
-              <div style="padding:12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;">
-                <div><strong>Order:</strong> ${escapeHtml(ord.id || ord.orderId || query)}</div>
-                <div><strong>Status:</strong> ${escapeHtml(ord.status || "Confirmed")}</div>
-                ${ord.slot ? `<div><strong>Slot:</strong> ${escapeHtml(ord.slot)}</div>` : ""}
-              </div>
-            `;
-            return;
-          }
-        } catch (_) {}
-      }
-
-      // 3. Check local orders saved in localStorage as fallback
-      try {
-        const raw = localStorage.getItem("intibutta_orders") || localStorage.getItem("orders") || "[]";
-        const orders = JSON.parse(raw);
-        if (Array.isArray(orders)) {
-          const match = orders.find((o) =>
-            String(o.id || o.orderId || "").toLowerCase() === query.toLowerCase() ||
-            String(o.phone || o.mobile || "").includes(query)
-          );
-          if (match) {
-            resultBox.innerHTML = `
-              <div style="padding:12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;">
-                <div><strong>Order ID:</strong> ${escapeHtml(match.id || match.orderId || query)}</div>
-                <div><strong>Status:</strong> ${escapeHtml(match.status || "Received")}</div>
-                ${match.total ? `<div><strong>Total:</strong> ₹${escapeHtml(String(match.total))}</div>` : ""}
-              </div>
-            `;
-            return;
-          }
-        }
-      } catch (_) {}
-
-      resultBox.innerHTML = `
-        <div style="padding:12px;border-radius:12px;background:#fefce8;border:1px solid #fef08a;color:#854d0e;">
-          No order found for <strong>${escapeHtml(query)}</strong> on this device yet. Check your Order ID or contact the store with your receipt.
-        </div>
-      `;
-    });
-
     return backdrop;
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
   }
 
   function openTrackPopup(e) {
