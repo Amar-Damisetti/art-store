@@ -2324,24 +2324,24 @@ setInterval(removeCardAmalapuramAndSlots, 250);
       .replace(/"/g, "&quot;");
   }
 
-  function formatOrderStatus(rawStatus) {
-  const key = String(rawStatus || "Pending").trim().toLowerCase();
-  const map = {
-    pending: "Pending",
-    crafting: "Packing / Cutting",
-    packing: "Packing / Cutting",
-    shipped: "Out for Delivery",
-    delivered: "Delivered"
-  };
-  return map[key] || rawStatus || "Confirmed";
-}
-
+    function formatOrderStatus(rawStatus) {
+    const key = String(rawStatus || "Pending").trim().toLowerCase();
+    const map = {
+      pending: "Pending",
+      crafting: "Packing / Cutting",
+      packing: "Packing / Cutting",
+      shipped: "Out for Delivery",
+      delivered: "Delivered"
+    };
+    return map[key] || rawStatus || "Confirmed";
+  }
 
   function renderOrderCard(ord, fallbackQuery) {
     const id = ord.id || ord.orderId || ord.OrderID || ord["Order ID"] || fallbackQuery;
-    const status = ord.status || ord.Status || ord.orderStatus || "Confirmed";
-    const slot = ord.slot || ord.Slot || ord.deliverySlot || "";
-    const total = ord.total || ord.Total || ord.amount || "";
+    const rawStatus = ord.status || ord.Status || ord.orderStatus || "Confirmed";
+    const status = formatOrderStatus(rawStatus);
+    const slot = ord.customDeliveryDate || ord.slot || ord.Slot || ord.deliverySlot || "";
+    const total = ord.price || ord.total || ord.Total || ord.amount || "";
 
     return `
       <div class="track-status-card">
@@ -2355,7 +2355,7 @@ setInterval(removeCardAmalapuramAndSlots, 250);
           ${escapeHtml(status)}
         </div>
         ${slot ? `<div style="font-size:0.84rem;color:#334155;">Slot: <strong>${escapeHtml(slot)}</strong></div>` : ""}
-        ${total ? `<div style="font-size:0.84rem;color:#334155;">Total: <strong>₹${escapeHtml(total)}</strong></div>` : ""}
+        ${total ? `<div style="font-size:0.84rem;color:#334155;">Total: <strong>${escapeHtml(String(total).startsWith("₹") ? total : "₹" + total)}</strong></div>` : ""}
       </div>
     `;
   }
@@ -2364,13 +2364,10 @@ setInterval(removeCardAmalapuramAndSlots, 250);
     const clean = query.trim().toLowerCase();
     const apiUrl = getApiUrl();
 
-    // 1. Fetch fresh orders list or single order from Google Apps Script (with cache-busting timestamp)
     if (apiUrl) {
       try {
         const sep = apiUrl.includes("?") ? "&" : "?";
-        const res = await fetch(`${apiUrl}${sep}action=getOrders&t=${Date.now()}`, {
-          cache: "no-store"
-        });
+        const res = await fetch(`${apiUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
         const list = Array.isArray(data)
           ? data
@@ -2387,12 +2384,10 @@ setInterval(removeCardAmalapuramAndSlots, 250);
           const ph = String(o.phone || o.mobile || o.Phone || o.Mobile || "").trim().toLowerCase();
           return oid === clean || (clean.length >= 6 && ph.includes(clean));
         });
-
         if (match) return match;
       } catch (_) {}
     }
 
-    // 2. Check all localStorage keys (instant sync when admin is open in another tab)
     for (const key of ["intibutta_orders", "orders", "admin_orders"]) {
       try {
         const arr = JSON.parse(localStorage.getItem(key) || "[]");
@@ -2406,9 +2401,9 @@ setInterval(removeCardAmalapuramAndSlots, 250);
         }
       } catch (_) {}
     }
-
     return null;
   }
+
 
   function ensurePopupExists() {
     if (document.getElementById("trackPopupBackdrop")) {
