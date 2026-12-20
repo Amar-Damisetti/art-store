@@ -2295,144 +2295,211 @@ setInterval(removeCardAmalapuramAndSlots, 250);
   }
 })();
 /* ==========================================================================
-   INTIBUTTA — FORCE TRACK ORDER INTO POPUP MODAL (DESKTOP & MOBILE)
+   INTIBUTTA — WORKING TRACK ORDER POPUP (INPUT + BUTTON + RESULTS)
    ========================================================================== */
 (function initTrackOrderPopup() {
-  function findTrackContainer() {
-    // 1. Check common IDs/classes first
-    const bySelector = document.querySelector(
-      "#trackOrderSection, #trackSection, #orderTrackSection, #track-order, #trackModal, #orderTracker, .track-order-section, .track-section"
-    );
-    if (bySelector) return bySelector;
+  const API_URL =
+    window.APPS_SCRIPT_URL ||
+    window.SCRIPT_URL ||
+    window.GOOGLE_SCRIPT_URL ||
+    "";
 
-    // 2. Fallback: find the input box used for tracking orders and grab its outer section/card
-    const trackInput = Array.from(document.querySelectorAll("input")).find((inp) => {
-      const ph = (inp.placeholder || "").toLowerCase();
-      const id = (inp.id || "").toLowerCase();
-      return (
-        ph.includes("order id") ||
-        ph.includes("track") ||
-        ph.includes("ఆర్డర్") ||
-        id.includes("track")
-      );
-    });
-
-    if (trackInput) {
-      return (
-        trackInput.closest("section, .modal-content, .track-card, .card, div[id*='track' i], div[class*='track' i]") ||
-        trackInput.parentElement?.parentElement
-      );
+  function ensurePopupExists() {
+    if (document.getElementById("trackPopupBackdrop")) {
+      return document.getElementById("trackPopupBackdrop");
     }
-    return null;
-  }
-
-  function buildTrackPopup() {
-    if (document.getElementById("trackPopupBackdrop")) return;
-    const targetBox = findTrackContainer();
-    if (!targetBox) return;
-
-    // If targetBox was already inside an old full-screen modal, hide that old wrapper
-    const oldModalWrapper = targetBox.closest(".modal, .modal-overlay, [id*='modal' i]");
 
     const backdrop = document.createElement("div");
     backdrop.id = "trackPopupBackdrop";
     backdrop.className = "track-popup-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
 
-    const card = document.createElement("div");
-    card.className = "track-popup-card";
-    card.innerHTML = `
-      <div class="track-popup-header">
-        <div class="track-popup-title-wrap">
-          <div class="track-popup-icon">📦</div>
-          <div>
-            <h3 class="track-popup-title">Track Your Order</h3>
-            <p class="track-popup-subtitle">Enter your Order ID or mobile number</p>
+    backdrop.innerHTML = `
+      <div class="track-popup-card" onclick="event.stopPropagation()">
+        <div class="track-popup-header">
+          <div class="track-popup-title-wrap">
+            <div class="track-popup-icon">📦</div>
+            <div>
+              <h3 class="track-popup-title">Track Your Order</h3>
+              <p class="track-popup-subtitle">Enter your Order ID or mobile number</p>
+            </div>
           </div>
+          <button type="button" class="track-popup-close" id="closeTrackPopupBtn" aria-label="Close">&times;</button>
         </div>
-        <button type="button" class="track-popup-close" id="closeTrackPopupBtn" aria-label="Close">&times;</button>
+
+        <form id="intibuttaTrackForm" style="display:flex;flex-direction:column;gap:10px;">
+          <input
+            type="text"
+            id="intibuttaTrackInput"
+            placeholder="e.g. IB-1042 or 9876543210"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="intibuttaTrackSubmit">Track Order →</button>
+        </form>
+
+        <div id="intibuttaTrackResult" style="margin-top:14px;font-size:0.9rem;color:#334155;"></div>
       </div>
     `;
 
-    // Strip full-page inline styles and move the tracker inside the popup card
-    targetBox.removeAttribute("hidden");
-    targetBox.style.cssText = "display: block !important; position: static !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; background: transparent !important;";
-
-    // Hide duplicate heading inside targetBox if one exists
-    const innerHeading = targetBox.querySelector("h1, h2, h3");
-    if (innerHeading && /track/i.test(innerHeading.textContent || "")) {
-      innerHeading.style.display = "none";
-    }
-
-    card.appendChild(targetBox);
-    backdrop.appendChild(card);
     document.body.appendChild(backdrop);
 
-    if (oldModalWrapper && oldModalWrapper !== backdrop) {
-      oldModalWrapper.style.display = "none";
-    }
+    const closeBtn = document.getElementById("closeTrackPopupBtn");
+    const form = document.getElementById("intibuttaTrackForm");
+    const input = document.getElementById("intibuttaTrackInput");
+    const resultBox = document.getElementById("intibuttaTrackResult");
 
-    function openTrackPopup(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      backdrop.classList.add("open");
-      document.body.style.overflow = "hidden";
-      const input = card.querySelector("input");
-      if (input) setTimeout(() => input.focus(), 80);
-    }
-
-    function closeTrackPopup() {
+    function closePopup() {
       backdrop.classList.remove("open");
       document.body.style.overflow = "";
     }
 
-    document.getElementById("closeTrackPopupBtn").addEventListener("click", closeTrackPopup);
+    closeBtn.addEventListener("click", closePopup);
     backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeTrackPopup();
+      if (e.target === backdrop) closePopup();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && backdrop.classList.contains("open")) closeTrackPopup();
+      if (e.key === "Escape" && backdrop.classList.contains("open")) closePopup();
     });
 
-    // Override any existing global openTrackOrder / toggleTrackOrder functions
-    window.openTrackOrder = openTrackPopup;
-    window.openTrackModal = openTrackPopup;
-    window.toggleTrackOrder = openTrackPopup;
-    window.showTrackOrder = openTrackPopup;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const query = (input.value || "").trim();
+      if (!query) {
+        input.focus();
+        return;
+      }
 
-    // Intercept clicks on both Track Order triggers in capture phase
-    document.addEventListener(
-      "click",
-      (e) => {
-        const trigger = e.target.closest("a, button, span, div");
-        if (!trigger || backdrop.contains(trigger)) return;
+      resultBox.innerHTML = `<div style="padding:10px;border-radius:10px;background:#f8fafc;">Searching for <strong>${escapeHtml(query)}</strong>...</div>`;
 
-        // Only match clickable controls, not big layout wrappers
-        if (trigger.children.length > 3) return;
+      // 1. Try any existing global tracker function if your app defines one
+      const existingFn =
+        window.trackOrderByQuery ||
+        window.lookupOrder ||
+        window.fetchOrderStatus;
 
-        const text = (trigger.textContent || "").trim().toLowerCase();
-        const onclick = (trigger.getAttribute("onclick") || "").toLowerCase();
-        const href = (trigger.getAttribute("href") || "").toLowerCase();
+      if (typeof existingFn === "function") {
+        try {
+          const out = await existingFn(query);
+          if (out) {
+            resultBox.innerHTML = typeof out === "string"
+              ? out
+              : `<div style="padding:12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;">${escapeHtml(JSON.stringify(out))}</div>`;
+            return;
+          }
+        } catch (_) {}
+      }
 
-        if (
-          text === "track order" ||
-          text === "📦 track order" ||
-          text.includes("track order") ||
-          text.includes("ఆర్డర్ ట్రాక్") ||
-          onclick.includes("track") ||
-          href.includes("track")
-        ) {
-          openTrackPopup(e);
+      // 2. Try Apps Script endpoint if configured on window
+      if (API_URL) {
+        try {
+          const sep = API_URL.includes("?") ? "&" : "?";
+          const res = await fetch(`${API_URL}${sep}action=track&query=${encodeURIComponent(query)}`);
+          const data = await res.json();
+          if (data && (data.order || data.status || data.found)) {
+            const ord = data.order || data;
+            resultBox.innerHTML = `
+              <div style="padding:12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;">
+                <div><strong>Order:</strong> ${escapeHtml(ord.id || ord.orderId || query)}</div>
+                <div><strong>Status:</strong> ${escapeHtml(ord.status || "Confirmed")}</div>
+                ${ord.slot ? `<div><strong>Slot:</strong> ${escapeHtml(ord.slot)}</div>` : ""}
+              </div>
+            `;
+            return;
+          }
+        } catch (_) {}
+      }
+
+      // 3. Check local orders saved in localStorage as fallback
+      try {
+        const raw = localStorage.getItem("intibutta_orders") || localStorage.getItem("orders") || "[]";
+        const orders = JSON.parse(raw);
+        if (Array.isArray(orders)) {
+          const match = orders.find((o) =>
+            String(o.id || o.orderId || "").toLowerCase() === query.toLowerCase() ||
+            String(o.phone || o.mobile || "").includes(query)
+          );
+          if (match) {
+            resultBox.innerHTML = `
+              <div style="padding:12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;">
+                <div><strong>Order ID:</strong> ${escapeHtml(match.id || match.orderId || query)}</div>
+                <div><strong>Status:</strong> ${escapeHtml(match.status || "Received")}</div>
+                ${match.total ? `<div><strong>Total:</strong> ₹${escapeHtml(String(match.total))}</div>` : ""}
+              </div>
+            `;
+            return;
+          }
         }
-      },
-      true
-    );
+      } catch (_) {}
+
+      resultBox.innerHTML = `
+        <div style="padding:12px;border-radius:12px;background:#fefce8;border:1px solid #fef08a;color:#854d0e;">
+          No order found for <strong>${escapeHtml(query)}</strong> on this device yet. Check your Order ID or contact the store with your receipt.
+        </div>
+      `;
+    });
+
+    return backdrop;
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function openTrackPopup(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const backdrop = ensurePopupExists();
+    backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+    const input = document.getElementById("intibuttaTrackInput");
+    if (input) {
+      setTimeout(() => {
+        input.focus();
+        input.click();
+      }, 60);
+    }
+  }
+
+  window.openTrackOrder = openTrackPopup;
+  window.openTrackModal = openTrackPopup;
+  window.toggleTrackOrder = openTrackPopup;
+  window.showTrackOrder = openTrackPopup;
+  window.openTrackOrderPopup = openTrackPopup;
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      const backdrop = document.getElementById("trackPopupBackdrop");
+      const trigger = e.target.closest("a, button");
+      if (!trigger || (backdrop && backdrop.contains(trigger))) return;
+
+      const text = (trigger.textContent || "").trim().toLowerCase();
+      const onclick = (trigger.getAttribute("onclick") || "").toLowerCase();
+      const href = (trigger.getAttribute("href") || "").toLowerCase();
+
+      if (
+        text.includes("track order") ||
+        text.includes("ఆర్డర్ ట్రాక్") ||
+        onclick.includes("track") ||
+        href.includes("track")
+      ) {
+        openTrackPopup(e);
+      }
+    },
+    true
+  );
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", buildTrackPopup);
+    document.addEventListener("DOMContentLoaded", ensurePopupExists);
   } else {
-    buildTrackPopup();
+    ensurePopupExists();
   }
 })();
