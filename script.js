@@ -2324,6 +2324,19 @@ setInterval(removeCardAmalapuramAndSlots, 250);
       .replace(/"/g, "&quot;");
   }
 
+  function formatOrderStatus(rawStatus) {
+  const key = String(rawStatus || "Pending").trim().toLowerCase();
+  const map = {
+    pending: "Pending",
+    crafting: "Packing / Cutting",
+    packing: "Packing / Cutting",
+    shipped: "Out for Delivery",
+    delivered: "Delivered"
+  };
+  return map[key] || rawStatus || "Confirmed";
+}
+
+
   function renderOrderCard(ord, fallbackQuery) {
     const id = ord.id || ord.orderId || ord.OrderID || ord["Order ID"] || fallbackQuery;
     const status = ord.status || ord.Status || ord.orderStatus || "Confirmed";
