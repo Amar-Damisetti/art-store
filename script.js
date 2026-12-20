@@ -2295,56 +2295,91 @@ setInterval(removeCardAmalapuramAndSlots, 250);
   }
 })();
 /* ==========================================================================
-   INTIBUTTA — TRACK ORDER POPUP CONTROLLER (DESKTOP & MOBILE)
+   INTIBUTTA — FORCE TRACK ORDER INTO POPUP MODAL (DESKTOP & MOBILE)
    ========================================================================== */
 (function initTrackOrderPopup() {
-  function setupTrackPopup() {
-    const existingTrackBox =
-      document.querySelector("#trackOrderSection, #trackSection, #orderTrackSection, #track-order, .track-order-section");
+  function findTrackContainer() {
+    // 1. Check common IDs/classes first
+    const bySelector = document.querySelector(
+      "#trackOrderSection, #trackSection, #orderTrackSection, #track-order, #trackModal, #orderTracker, .track-order-section, .track-section"
+    );
+    if (bySelector) return bySelector;
 
-    if (!existingTrackBox || document.getElementById("trackPopupBackdrop")) return;
+    // 2. Fallback: find the input box used for tracking orders and grab its outer section/card
+    const trackInput = Array.from(document.querySelectorAll("input")).find((inp) => {
+      const ph = (inp.placeholder || "").toLowerCase();
+      const id = (inp.id || "").toLowerCase();
+      return (
+        ph.includes("order id") ||
+        ph.includes("track") ||
+        ph.includes("ఆర్డర్") ||
+        id.includes("track")
+      );
+    });
 
-    // Create backdrop + clean modal shell
+    if (trackInput) {
+      return (
+        trackInput.closest("section, .modal-content, .track-card, .card, div[id*='track' i], div[class*='track' i]") ||
+        trackInput.parentElement?.parentElement
+      );
+    }
+    return null;
+  }
+
+  function buildTrackPopup() {
+    if (document.getElementById("trackPopupBackdrop")) return;
+    const targetBox = findTrackContainer();
+    if (!targetBox) return;
+
+    // If targetBox was already inside an old full-screen modal, hide that old wrapper
+    const oldModalWrapper = targetBox.closest(".modal, .modal-overlay, [id*='modal' i]");
+
     const backdrop = document.createElement("div");
     backdrop.id = "trackPopupBackdrop";
     backdrop.className = "track-popup-backdrop";
-    backdrop.setAttribute("role", "dialog");
-    backdrop.setAttribute("aria-modal", "true");
 
     const card = document.createElement("div");
     card.className = "track-popup-card";
-
     card.innerHTML = `
       <div class="track-popup-header">
         <div class="track-popup-title-wrap">
           <div class="track-popup-icon">📦</div>
           <div>
             <h3 class="track-popup-title">Track Your Order</h3>
-            <p class="track-popup-subtitle">Enter your Order ID or mobile number for live status</p>
+            <p class="track-popup-subtitle">Enter your Order ID or mobile number</p>
           </div>
         </div>
         <button type="button" class="track-popup-close" id="closeTrackPopupBtn" aria-label="Close">&times;</button>
       </div>
     `;
 
-    // Move existing track order form/results inside the modal card
-    existingTrackBox.style.display = "block";
-    existingTrackBox.style.margin = "0";
-    existingTrackBox.style.padding = "0";
-    existingTrackBox.style.boxShadow = "none";
-    existingTrackBox.style.border = "none";
-    existingTrackBox.style.maxWidth = "100%";
+    // Strip full-page inline styles and move the tracker inside the popup card
+    targetBox.removeAttribute("hidden");
+    targetBox.style.cssText = "display: block !important; position: static !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; background: transparent !important;";
 
-    card.appendChild(existingTrackBox);
+    // Hide duplicate heading inside targetBox if one exists
+    const innerHeading = targetBox.querySelector("h1, h2, h3");
+    if (innerHeading && /track/i.test(innerHeading.textContent || "")) {
+      innerHeading.style.display = "none";
+    }
+
+    card.appendChild(targetBox);
     backdrop.appendChild(card);
     document.body.appendChild(backdrop);
 
+    if (oldModalWrapper && oldModalWrapper !== backdrop) {
+      oldModalWrapper.style.display = "none";
+    }
+
     function openTrackPopup(e) {
-      if (e) e.preventDefault();
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
       backdrop.classList.add("open");
       document.body.style.overflow = "hidden";
       const input = card.querySelector("input");
-      if (input) setTimeout(() => input.focus(), 100);
+      if (input) setTimeout(() => input.focus(), 80);
     }
 
     function closeTrackPopup() {
@@ -2352,7 +2387,6 @@ setInterval(removeCardAmalapuramAndSlots, 250);
       document.body.style.overflow = "";
     }
 
-    // Close on X button, backdrop click, or Escape key
     document.getElementById("closeTrackPopupBtn").addEventListener("click", closeTrackPopup);
     backdrop.addEventListener("click", (e) => {
       if (e.target === backdrop) closeTrackPopup();
@@ -2361,39 +2395,44 @@ setInterval(removeCardAmalapuramAndSlots, 250);
       if (e.key === "Escape" && backdrop.classList.contains("open")) closeTrackPopup();
     });
 
-    // Intercept both Track Order triggers (top bar + beside Shop Today's Market)
+    // Override any existing global openTrackOrder / toggleTrackOrder functions
+    window.openTrackOrder = openTrackPopup;
+    window.openTrackModal = openTrackPopup;
+    window.toggleTrackOrder = openTrackPopup;
+    window.showTrackOrder = openTrackPopup;
+
+    // Intercept clicks on both Track Order triggers in capture phase
     document.addEventListener(
       "click",
       (e) => {
-        const trigger = e.target.closest("a, button");
+        const trigger = e.target.closest("a, button, span, div");
         if (!trigger || backdrop.contains(trigger)) return;
 
-        const text = (trigger.textContent || "").toLowerCase();
-        const href = (trigger.getAttribute("href") || "").toLowerCase();
+        // Only match clickable controls, not big layout wrappers
+        if (trigger.children.length > 3) return;
+
+        const text = (trigger.textContent || "").trim().toLowerCase();
         const onclick = (trigger.getAttribute("onclick") || "").toLowerCase();
+        const href = (trigger.getAttribute("href") || "").toLowerCase();
 
         if (
+          text === "track order" ||
+          text === "📦 track order" ||
           text.includes("track order") ||
           text.includes("ఆర్డర్ ట్రాక్") ||
-          href.includes("track") ||
-          onclick.includes("track")
+          onclick.includes("track") ||
+          href.includes("track")
         ) {
-          e.preventDefault();
-          e.stopPropagation();
-          openTrackPopup();
+          openTrackPopup(e);
         }
       },
       true
     );
-
-    // Expose globally in case inline onclick="openTrackOrder()" is used
-    window.openTrackOrderPopup = openTrackPopup;
-    window.closeTrackOrderPopup = closeTrackPopup;
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setupTrackPopup);
+    document.addEventListener("DOMContentLoaded", buildTrackPopup);
   } else {
-    setupTrackPopup();
+    buildTrackPopup();
   }
 })();
