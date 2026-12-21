@@ -1445,13 +1445,6 @@ if (document.getElementById("storeSearchInput")) {
     renderProductGrid();
   });
 }
-if (document.getElementById("storeSortSelect")) {
-  document.getElementById("storeSortSelect").addEventListener("change", (e) => {
-    currentSortOrder = e.target.value;
-    currentPage = 1;
-    renderProductGrid();
-  });
-}
 
 function getStoreAvailability() {
   try {
