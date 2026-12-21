@@ -1344,9 +1344,25 @@ if (document.getElementById("applyCouponBtn")) {
 function renderReviews() {
   const container = document.getElementById("reviewsDisplayGrid");
   if (!container) return;
-  const reviews = JSON.parse(localStorage.getItem("intibutta_reviews") || '[{"author":"Srinivas K. (Edarapalli)","stars":5,"item":"Sunday Chicken & Veg Butta","comment":"Fresh skinless chicken and leafy greens at 8:15 AM sharp!","date":"2 days ago"}]');
-  container.innerHTML = reviews.map(r => `<div style="background:#fff; padding:18px; border-radius:14px; border:1px solid #e2e8f0;"><div style="color:#f59e0b;">★★★★★</div><p style="font-size:0.88rem; margin:8px 0;">"${r.comment}"</p><strong>${r.author}</strong></div>`).join("");
+  let reviews = [];
+  try {
+    const raw = localStorage.getItem("intibutta_reviews");
+    reviews = raw === null ? [] : JSON.parse(raw);
+  } catch (e) {
+    reviews = [];
+  }
+
+  if (!Array.isArray(reviews) || reviews.length === 0) {
+    container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:20px; color:#64748b;">No customer reviews yet. Be the first to share your feedback!</div>`;
+    return;
+  }
+
+  container.innerHTML = reviews.map(r => {
+    const stars = "★".repeat(Number(r.stars) || 5);
+    return `<div style="background:#fff; padding:18px; border-radius:14px; border:1px solid #e2e8f0;"><div style="color:#f59e0b;">${stars}</div><p style="font-size:0.88rem; margin:8px 0;">"${r.comment}"</p><strong>${r.author}</strong></div>`;
+  }).join("");
 }
+
 
 const toggleReviewFormBtn = document.getElementById("toggleReviewFormBtn");
 const reviewSubmissionForm = document.getElementById("reviewSubmissionForm");
@@ -1401,6 +1417,7 @@ if (reviewSubmissionForm) {
     };
     existing.unshift(newReview);
     localStorage.setItem("intibutta_reviews", JSON.stringify(existing));
+    localStorage.setItem("intibutta_reviews_ping", String(Date.now()));
 
     if (typeof GOOGLE_SHEET_WEBHOOK_URL !== "undefined" && GOOGLE_SHEET_WEBHOOK_URL) {
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
@@ -1534,12 +1551,32 @@ async function syncStorefrontFromCloud() {
         localStorage.setItem("intibutta_store_status", JSON.stringify(data.storeStatus));
         applyStoreAvailabilityUI();
       }
-      if (data.deliveryRule && typeof data.deliveryRule === "object") {
+            if (data.deliveryRule && typeof data.deliveryRule === "object") {
         localStorage.setItem("intibutta_delivery_rule", JSON.stringify(data.deliveryRule));
+      }
+      if (Array.isArray(data.reviews)) {
+        const nextStr = JSON.stringify(data.reviews);
+        if (localStorage.getItem("intibutta_reviews") !== nextStr) {
+          localStorage.setItem("intibutta_reviews", nextStr);
+          renderReviews();
+        }
       }
     }
   } catch (err) {}
 }
+
+window.addEventListener("storage", (e) => {
+  if (e.key === "intibutta_reviews" || e.key === "intibutta_reviews_ping") {
+    renderReviews();
+  }
+});
+
+setInterval(() => {
+  if (document.visibilityState === "visible") {
+    syncStorefrontFromCloud();
+  }
+}, 2000);
+
 
 window.addEventListener("storage", (e) => {
   if (e.key === "intibutta_promo_settings") {

@@ -1460,11 +1460,12 @@
       });
     }
 
-    window.deleteCustomerReview = function(idx) {
+       window.deleteCustomerReview = function(idx) {
       const reviews = JSON.parse(localStorage.getItem("intibutta_reviews") || "[]");
       if (!confirm("Delete this review?")) return;
       reviews.splice(idx, 1);
       localStorage.setItem("intibutta_reviews", JSON.stringify(reviews));
+      localStorage.setItem("intibutta_reviews_ping", String(Date.now()));
       fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "application/json" },
@@ -1472,6 +1473,19 @@
       }).catch(() => {});
       loadAdminReviewsTable();
     };
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "intibutta_reviews" || e.key === "intibutta_reviews_ping") {
+        loadAdminReviewsTable();
+      }
+    });
+
+    setInterval(() => {
+      if (document.visibilityState === "visible" && sessionStorage.getItem("intibutta_admin_logged") === "true") {
+        syncOrdersFromGoogleSheet(false);
+      }
+    }, 2000);
+
 
     document.getElementById("exportBtn").addEventListener("click", () => {
       const orders = JSON.parse(localStorage.getItem("intibutta_orders") || "[]");
