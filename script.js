@@ -1529,18 +1529,28 @@ function applyStoreAvailabilityUI() {
   }
 }
 
+let lastProductsSnapshot = JSON.stringify(getProducts());
+
 async function syncStorefrontFromCloud() {
   if (!GOOGLE_SHEET_WEBHOOK_URL) return;
   try {
-    const res = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?t=${Date.now()}`);
+    const res = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?t=${Date.now()}`, { cache: "no-store" });
     const data = await res.json();
     if (data && data.result === "success") {
       if (isValidIntibuttaCatalog(data.products)) {
-        localStorage.setItem("intibutta_products", JSON.stringify(data.products));
-        renderProductGrid();
+        const nextProductsStr = JSON.stringify(data.products);
+        if (nextProductsStr !== lastProductsSnapshot) {
+          lastProductsSnapshot = nextProductsStr;
+          localStorage.setItem("intibutta_products", nextProductsStr);
+          renderProductGrid();
+        }
       } else if (Array.isArray(data.products) && data.products.length === 0) {
-        localStorage.setItem("intibutta_products", JSON.stringify(defaultStarterProducts));
-        renderProductGrid();
+        const starterStr = JSON.stringify(defaultStarterProducts);
+        if (starterStr !== lastProductsSnapshot) {
+          lastProductsSnapshot = starterStr;
+          localStorage.setItem("intibutta_products", starterStr);
+          renderProductGrid();
+        }
         seedStarterCatalogToSheet(defaultStarterProducts);
       }
       if (data.promo && typeof data.promo === "object") {
@@ -1551,19 +1561,20 @@ async function syncStorefrontFromCloud() {
         localStorage.setItem("intibutta_store_status", JSON.stringify(data.storeStatus));
         applyStoreAvailabilityUI();
       }
-            if (data.deliveryRule && typeof data.deliveryRule === "object") {
+      if (data.deliveryRule && typeof data.deliveryRule === "object") {
         localStorage.setItem("intibutta_delivery_rule", JSON.stringify(data.deliveryRule));
       }
       if (Array.isArray(data.reviews)) {
-        const nextStr = JSON.stringify(data.reviews);
-        if (localStorage.getItem("intibutta_reviews") !== nextStr) {
-          localStorage.setItem("intibutta_reviews", nextStr);
+        const nextReviewsStr = JSON.stringify(data.reviews);
+        if (localStorage.getItem("intibutta_reviews") !== nextReviewsStr) {
+          localStorage.setItem("intibutta_reviews", nextReviewsStr);
           renderReviews();
         }
       }
     }
   } catch (err) {}
 }
+
 
 window.addEventListener("storage", (e) => {
   if (e.key === "intibutta_reviews" || e.key === "intibutta_reviews_ping") {
@@ -1575,7 +1586,7 @@ setInterval(() => {
   if (document.visibilityState === "visible") {
     syncStorefrontFromCloud();
   }
-}, 2000);
+}, 10000);
 
 
 window.addEventListener("storage", (e) => {

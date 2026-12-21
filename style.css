@@ -1544,3 +1544,11 @@ a[href*="api.whatsapp.com"] {
   from { opacity: 0; transform: translateY(6px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+/* Stop product cards from blinking/re-animating on background syncs */
+.art-card,
+.art-card .img-wrapper,
+.art-card .card-badge,
+.art-card .highlight-icon {
+  animation: none !important;
+  opacity: 1 !important;
+}
