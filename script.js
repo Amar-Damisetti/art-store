@@ -2076,16 +2076,6 @@ setInterval(removeCardAmalapuramAndSlots, 250);
       window.DYNAMIC_UPI_NAME = String(cfg.upiName || name).trim();
     }
 
-    if (cfg.teluguSubtitle) {
-      const sub = String(cfg.teluguSubtitle).trim();
-      document.querySelectorAll(".brand-tagline-sub, [data-i18n='brandTagline']").forEach((el) => {
-        el.textContent = sub;
-      });
-      if (typeof I18N_DICT !== "undefined") {
-        I18N_DICT.en.brandTagline = sub;
-      }
-    }
-
     // 2. Store Logo URL
     if (cfg.logoUrl) {
       const logo = String(cfg.logoUrl).trim();
